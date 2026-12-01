@@ -1,0 +1,590 @@
+ChatGPT 说：
+
+[实施复核R2|b-20261127-bms-production-triage/P1]
+
+SHA256 验证通过 REWORK
+
+附件可读取，20 个文件已解包审读。最终结论：REWORK，不批准运行测试。
+
+一、附件完整性验证
+
+ZIP SHA256
+
+与用户提供的摘要完全一致
+
+25c709449bdb8ae2c15e4c98fdc8ce5cfa49387f3387e888edfb4d787198d49a
+
+MANIFEST 验证
+
+19 个材料文件逐一计算 SHA256。
+
+19/19 全部匹配。
+
+文件大小 19/19 匹配。
+
+ZIP 共 20 个文件，包含 MANIFEST。
+
+解包及文件读取正常。
+
+审读范围包括 ACL 两个登录实现、Controller、AuthInterceptor、Token Service、集成测试、单元测试、两个项目的 diff、BMS Cookie 实现、数据库预检和测试执行器。
+
+没有运行 Maven，没有连接数据库，没有执行任何测试。
+
+二、R2 修订内容审查
+
+先说通过的部分，避免把正确工作全部推翻。
+
+R1 要求
+
+	
+
+R2 源码审查
+
+
+
+
+P1-1 单 Token logout
+
+	
+
+实现方向正确
+
+
+
+
+P1-2 双登录持久化验证
+
+	
+
+测试设计基本正确
+
+
+
+
+P1-3 并发事务
+
+	
+
+设计正确，但清理存在缺口
+
+
+
+
+P1-4 NULL 边界
+
+	
+
+PASS
+
+
+
+
+P1-5 UUID 与 30 天
+
+	
+
+实现正确，测试有缺陷
+
+
+
+
+P1-6 Cookie 生命周期
+
+	
+
+实现方向正确，调用范围需补证
+
+下面列出必须修订的地方。
+
+三、具体 REWORK
+P1-1：logout 和逻辑删除
+实现方向 PASS
+
+审阅了：
+
+acl-UserController.java:664-675
+
+acl-UserTokenServiceImpl.java:50-54
+
+acl-AuthInterceptor.java:65-75
+
+当前实现：
+
+Java
+Wrapper<UserToken> wrapper = new EntityWrapper();
+wrapper.eq("id", id);
+return this.delete(wrapper);
+
+这一点符合要求：
+
+只按 Token 主键删除。
+
+不按 user_id、app_id 批量删除。
+
+重复删除不会恢复或影响其他 Token。
+
+查询与认证均检查有效期。
+
+但有一个证据缺口：
+
+UserTokenServiceImpl.getById() 使用 selectOne(wrapper)，其对逻辑删除记录的过滤依赖 MyBatis-Plus 的实体及全局逻辑删除配置。
+
+本包没有提供 BaseEntity 和对应逻辑删除配置，尚不能独立确认这一环节。
+
+要求： 补充 BaseEntity 中逻辑删除字段定义及 MyBatis-Plus 逻辑删除配置，或者用实际数据库集成测试证明吊销后查询不到记录。
+
+P1-2：账号登录 30 天断言存在确定性错误
+必须修复
+
+位置：acl-MultiDeviceLoginIntegrationTest.java，账号双登录测试。
+
+当前代码：
+
+Java
+UserLoginDTO loginA = loginAccount(username, password);
+long beforeA = System.currentTimeMillis();
+String tokenA = register(loginA.getAccessToken());
+long afterA = System.currentTimeMillis();
+
+assertThirtyDays(tokenA, beforeA, afterA);
+
+这里存在时间顺序错误。
+
+Token 的过期时间是在 loginAccount() 内部生成的。
+
+但 beforeA 是登录完成之后才取得的。
+
+因此：
+
+𝑒
+𝑥
+𝑝
+𝑖
+𝑟
+𝑒
+𝑇
+𝑖
+𝑚
+𝑒
+<
+𝑏
+𝑒
+𝑓
+𝑜
+𝑟
+𝑒
+𝐴
++
+30
+天
+expireTime<beforeA+30天
+
+而 assertThirtyDays() 要求：
+
+Java
+assertTrue(actual >= start + THIRTY_DAYS_MS);
+
+这个断言会失败。
+
+修订要求：
+
+在调用登录接口之前取得开始时间：
+
+Java
+long beforeA = System.currentTimeMillis();
+UserLoginDTO loginA = loginAccount(username, password);
+long afterA = System.currentTimeMillis();
+
+另外，数据库 DATETIME 可能存在秒级精度截断，不能直接假设数据库保存的毫秒值与 Java 时间戳完全一致。
+
+建议根据实际字段精度设置合理的时间容差。
+
+企微 OAuth 的时间记录顺序正确，但同样需要考虑数据库时间精度。
+
+P1-3：并发测试主体正确，异常清理不完整
+需要修订
+
+位置：concurrentQywxLoginsKeepTwoDistinctValidTokens()。
+
+这部分我认可：
+
+无外层 @Transactional。
+
+两个独立线程。
+
+CountDownLatch 同步启动。
+
+Spring 事务代理执行登录。
+
+Future 等待结果。
+
+主线程查询持久化结果。
+
+没有发现此前 R1 指出的外层事务假阳性问题。
+
+但是当前 finally：
+
+Java
+finally {
+    start.countDown();
+    executor.shutdownNow();
+}
+
+存在一个测试清理竞态：
+
+如果 future.get() 超时，或者某个 Future 抛出异常，shutdownNow() 只是发出中断请求，并不保证数据库操作立即结束。
+
+JUnit 随后可能执行 @After，此时另一个线程仍可能完成 Token 插入。
+
+结果就是：
+
+测试结束后，dev 数据库可能遗留测试 Token。
+
+要求：
+
+finally 中关闭 Executor。
+
+等待线程实际终止，使用 awaitTermination。
+
+超时后继续处理未完成任务，不能直接假定线程已停止。
+
+清理必须在所有工作线程结束之后进行。
+
+确保任何已经提交的 Token 都能被识别和清理。
+
+这不是并发登录算法问题，而是测试环境的数据安全问题。
+
+P1-4：NULL 边界
+PASS
+
+生产字段：
+
+SQL
+expire_time datetime NOT NULL
+
+测试采用固定时间验证：
+
+NULL
+
+now 为 NULL
+
+到期前
+
+恰好到期
+
+到期后
+
+逻辑正确。
+
+没有强行向生产兼容数据库写 NULL，这一点处理得很好。
+
+P1-5：数据库保存失败测试不能证明它声称的结论
+必须修订
+
+位置：persistenceFailureNeverReturnsAnUnusableToken()。
+
+当前：
+
+Java
+try {
+    result = userService.qywxLogin(
+        boundUser, oversizedAppId, 3600
+    );
+} catch (RuntimeException expected) {
+    // Real dev database rejects the oversized key
+}
+assertNull(result);
+
+这个测试存在明显的假阳性可能。
+
+它把所有 RuntimeException 都当作预期的数据库拒绝。
+
+例如：
+
+参数处理异常。
+
+其他业务逻辑异常。
+
+数据源异常。
+
+其他运行时错误。
+
+都可能让 result 保持 null，最终测试通过。
+
+但这并不代表数据库确实拒绝了 Token 持久化。
+
+此外，app_id 超长测试依赖数据库严格模式。当前材料没有提供 dev 数据库的 SQL_MODE 证据。
+
+如果数据库采用非严格模式，可能发生字段截断，而不是插入失败。
+
+还有一个清理问题：
+
+Java
+finally {
+    for (UserToken token : activeTokensByApp(oversizedAppId)) {
+        register(token.getId());
+    }
+}
+
+如果数据库截断了 app_id，使用原始超长 appId 查询未必能找到插入记录。
+
+要求修改：
+
+明确数据库实际 SQL_MODE。
+
+断言具体预期的数据库持久化失败，而不是捕获任意 RuntimeException。
+
+证明失败后没有留下 Token 记录。
+
+如果测试意外成功生成 Token，也必须能够取得 Token ID 并清理。
+
+不得将普通业务异常当作数据库持久化失败。
+
+这项是我认为 R2 最需要加强的测试。
+
+P1-6：Cookie 修改有潜在影响范围扩大问题
+需要补证
+
+审阅：
+
+ui-FrameCookieUtils.java:16-18, 95-97
+
+当前修改：
+
+Java
+public static void addCookie(
+    HttpServletResponse response,
+    String cookieName,
+    String cookieValue,
+    String domain
+) {
+    addCookie(
+        response,
+        cookieName,
+        cookieValue,
+        domain,
+        true,
+        LOGIN_COOKIE_MAX_AGE_SECONDS,
+        "/",
+        false
+    );
+}
+
+问题在于：
+
+你修改的是一个通用 Cookie 工具方法的默认寿命。
+
+而不是某个明确命名的主登录 Cookie 方法。
+
+如果其他业务也使用这个重载，它们的 Cookie 生命周期也会从原来的 10 小时变成 30 天。
+
+R2 材料只证明了账密登录的一处调用，没有证明这个方法全部调用者都是主登录 Cookie。
+
+要求：
+
+提供整个 bms-ui 仓库中该方法所有调用位置。
+
+标明 Cookie 名称、业务用途和原有寿命。
+
+如果存在非登录 Cookie 调用，不能让它们无意间变成 30 天。
+
+优先考虑只在主登录 Cookie 的明确调用位置修改寿命。
+
+另外，两个 OAuth 显式调用的 Max-Age=2592000 修改方向正确。
+
+浏览器实测可以留到后续测试阶段，不要求现在冒充已经完成。
+
+四、额外发现：基线版本存在不一致
+
+这是材料管理问题，需要在下一轮一起解决。
+
+R1 请求提供的 bms-ui 基线：
+
+98c71c017acde67eaafbc5f61d8607ecdb610d19
+
+但是 R2 包内：
+
+task1-bms-cookie-preflight.md
+
+写的是：
+
+1a0742d6caa1471473dd8c917543df43e282f1b5
+
+两者不同。
+
+不排除这是因为 P0 热修期间主分支发生了变化，但目前没有材料说明：
+
+UI diff 实际基于哪个 commit。
+
+哪些 P0 修改已经包含在基线中。
+
+这次未提交 diff 是否混入其他变更。
+
+请按完整 SHA 明确 ACL、UI 各自的 diff 基线，并说明两个版本之间的关系。
+
+我不接受仅用「相关文件相同」代替基线确认。
+
+五、R2 最终裁定
+
+R2 审查结论
+
+REWORK
+
+项目
+
+	
+
+结论
+
+
+
+
+ZIP / MANIFEST
+
+	
+
+PASS
+
+
+
+
+Token 随机生成
+
+	
+
+PASS
+
+
+
+
+30 天签发实现
+
+	
+
+PASS
+
+
+
+
+单 Token logout
+
+	
+
+方向 PASS
+
+
+
+
+双登录测试逻辑
+
+	
+
+REWORK
+
+
+
+
+并发事务设计
+
+	
+
+PASS
+
+
+
+
+并发异常清理
+
+	
+
+REWORK
+
+
+
+
+NULL 边界
+
+	
+
+PASS
+
+
+
+
+保存失败测试
+
+	
+
+REWORK
+
+
+
+
+Cookie 实现
+
+	
+
+REWORK
+
+
+
+
+Git 基线证据
+
+	
+
+REWORK
+
+执行权限
+
+测试运行
+
+禁止
+
+Git Commit
+
+禁止
+
+Push
+
+禁止
+
+发布
+
+禁止
+
+P0
+
+继续 HOLD
+六、可以直接交给智谱的修订指令
+写作
+
+[实施复核R3要求|b-20261127-bms-production-triage/P1]
+
+R2结论：REWORK。
+
+附件task1-r2-review.zip已通过SHA256及MANIFEST完整性验证，源码和测试材料已实际审读。不是摘要审查。
+
+请只针对以下问题修订，不要扩大P1范围：
+
+修复MultiDeviceLoginIntegrationTest账号登录30天断言的时间顺序错误；同时处理MySQL DATETIME秒级精度容差。
+
+修复并发测试Executor异常退出后的清理竞态，确保所有线程结束后再执行@After清理，不能遗留已提交Token。
+
+重写persistenceFailureNeverReturnsAnUnusableToken：不得捕获任意RuntimeException后直接视为PASS；必须证明具体数据库持久化失败、没有遗留Token，并验证dev数据库SQL_MODE。考虑app_id超长被截断的可能。
+
+审计FrameCookieUtils.addCookie(response,name,value,domain)的整个仓库调用范围。当前通用重载修改可能扩大其他Cookie的寿命，必须证明所有调用均属于主登录Cookie，或者改为仅修改明确的登录Cookie调用。
+
+补充BaseEntity及MyBatis-Plus逻辑删除配置证据，证明deleteByToken之后getById无法查询吊销记录。
+
+解决UI基线不一致：R1基线98c71c017acde67eaafbc5f61d8607ecdb610d19，R2预检材料写1a0742d6caa1471473dd8c917543df43e282f1b5。提供实际diff基线完整SHA及差异说明。
+
+修订后重新提供完整diff、修改后的测试源码、相关配置、调用位置审计和Git基线证据，重新申请R3复核。
+
+本轮仍然禁止运行测试、提交、推送和发布。P0继续HOLD。
+
+不需要重新设计已经通过的Token随机生成、30天签发、双Token并存和单Token logout方案。
+
+最后的判断： R2 的主体实现比 R1 明显完整，尤其并发测试已经采用了正确的事务隔离思路。现在的问题集中在测试能否真实证明预期、测试失败后是否会污染数据库，以及 Cookie 修改是否扩大影响范围。
+
+我不建议再大改 ACL 业务代码。把上述问题收敛修复，R3 通过后再授权运行测试。

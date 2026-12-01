@@ -1,0 +1,10 @@
+[2026-11-28T04:47:58.869Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-28T04-47-58
+[2026-11-28T04:47:59.331Z] 会话锁已获取 pid=22980 instance=default lock=gpt-session.lockfile
+[2026-11-28T04:47:59.332Z] === GPT 派单（已有会话，消息 1133 字节）===
+[2026-11-28T04:47:59.333Z] [instance] 实例域就绪: instance=default port=9222 profile=gpt-poc lock=gpt-session.lockfile
+[2026-11-28T04:48:00.375Z] [instance] 清理本实例 Chrome：own=0 foreign(不动)=22 remaining=0
+[2026-11-28T04:48:02.907Z] Chrome 已启动 pid=21052 port=9222
+[2026-11-28T04:48:03.665Z] [tab-hygiene] 选页: 复用既有页#0（既有 1 页）；自建页注册 0 页；既有会话 UUID 0 个
+[2026-11-28T04:48:03.666Z] [tab-hygiene] attach 前页清单 1 页
+[2026-11-28T04:48:03.770Z] 会话锁已释放
+[2026-11-28T04:48:03.770Z] 致命错误: ENOENT: no such file or directory, open 'D:\AIEO\phase0\logs\dispatch-2026-11-28T04-42-25\result.json'

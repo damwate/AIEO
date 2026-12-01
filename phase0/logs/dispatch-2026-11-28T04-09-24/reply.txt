@@ -1,0 +1,505 @@
+ChatGPT 说：
+
+[实施复核R4|b-20261127-bms-production-triage/P1]
+
+GitHub SHA 已核验 REWORK
+
+R4 仍不批准运行测试。
+
+本轮通过 GitHub 连接器直接读取指定完整 SHA 下的材料，不依赖用户提供的摘要，也没有使用 HEAD。
+
+一、版本及材料核验
+
+仓库
+
+damwate/AIEO
+
+指定 Commit
+
+与实际读取的 Commit SHA 完全一致
+
+1fea4259576d8e0c7a3e31fc65ff4f66da15ed59
+
+查看指定 Commit
+
+材料目录
+
+basic/tasks/b-20261127-bms-production-triage/evidence/task1-r4-review/
+
+MANIFEST.txt
+
+成功读取
+
+清单包含 7 个材料文件，另加 MANIFEST 共 8 个。
+
+已直接读取：
+
+r3-response.md
+
+acl-MultiDeviceLoginIntegrationTest.java
+
+acl-UserTokenTest.java
+
+evidence-deletebyuserid-audit.md
+
+task1-acl-uncommitted.diff
+
+task1-ui-uncommitted.diff
+
+task1-r4-testcompile.log
+
+MANIFEST.txt
+
+说明：同名 ZIP 文件没有通过指定 GitHub 路径读取成功，因此没有冒称已完成 ZIP 二进制 SHA256 验证。本次依据指定 Commit 读取了清单及全部 7 个清单材料文件，足以进行源码审查。
+
+二、R4-1：并发线程清理
+REWORK
+
+我重点审阅了完整的 awaitWorkersTermination() 和并发测试 finally。
+
+这次重构的思路是正确的：
+
+将等待线程终止抽成独立助手。
+
+助手不执行 JUnit 断言。
+
+中断后调用 shutdownNow()。
+
+恢复中断状态。
+
+先登记新增 Token，再报告线程终止失败。
+
+但是，仍有一个没有解决的确定性问题。
+
+正常路径：
+
+Java
+if (executor.awaitTermination(60, TimeUnit.SECONDS)) {
+    return true;
+}
+
+executor.shutdownNow();
+
+if (executor.awaitTermination(30, TimeUnit.SECONDS)) {
+    return true;
+}
+
+return false;
+
+如果 90 秒后工作线程仍未结束，助手返回 false。
+
+随后 finally 继续执行：
+
+Java
+for (String tokenId : activeTokenIds(userId)) {
+    if (!baseline.contains(tokenId)) {
+        register(tokenId);
+    }
+}
+
+if (!workersTerminated) {
+    fail(...);
+}
+
+中断路径也存在同样问题：
+
+Java
+long deadline = System.nanoTime()
+        + TimeUnit.SECONDS.toNanos(60);
+
+while (System.nanoTime() < deadline) {
+    // 等待实际终止
+}
+
+return terminated;
+
+60 秒到期仍未终止，就返回 false。
+
+问题在于：
+
+activeTokenIds() 查询发生时，工作线程可能仍在执行数据库插入。
+
+随后 JUnit 执行 @After，清理完已登记 Token，而工作线程可能在此之后提交新 Token。
+
+因此：
+
+仍然存在的竞态
+
+主线程等待超时，工作线程尚未终止
+主线程扫描数据库，登记当前新增 Token
+JUnit finally 抛出失败，进入 @After
+工作线程随后完成数据库提交
+新 Token 没有进入清理集合，遗留 dev 数据
+R3 的核心问题仍未完全消除
+
+注意：R4 的代码已经改善了断言顺序，但没有保证所有返回路径都满足「线程实际终止后才能扫描」。
+
+修订要求
+
+建议采用严格的两阶段方案：
+
+第一阶段：线程终止
+
+shutdown()。
+
+等待超时后 shutdownNow()。
+
+中断后清除当前等待线程的中断状态，继续等待。
+
+必须确认 executor.isTerminated()，才能进入第二阶段。
+
+第二阶段：Token 清理
+
+扫描测试期间新增的非基线 Token。
+
+登记到 testTokens。
+
+然后才允许测试结束和执行 @After。
+
+如果设置硬超时，超时后不能简单返回 false 并继续清理。必须先解决工作线程可能继续提交事务的问题。
+
+我的建议是：这个专门用于保护测试数据的助手，以实际线程终止为完成条件，不以时间到期冒充完成。
+
+三、R4-2：deleteByUserId 全仓审计
+PASS
+
+审阅了 evidence-deletebyuserid-audit.md。
+
+本次证据明确：
+
+位置
+
+	
+
+性质
+
+
+
+
+UserTokenService.java:23
+
+	
+
+方法声明
+
+
+
+
+UserTokenServiceImpl.java:38
+
+	
+
+方法实现
+
+
+
+
+其他位置
+
+	
+
+0 个调用者
+
+Token 服务调用关系：
+
+调用位置
+
+	
+
+方法
+
+	
+
+用途
+
+
+
+
+UserController:251
+
+	
+
+getById
+
+	
+
+Token 查询
+
+
+
+
+UserController:316
+
+	
+
+getById
+
+	
+
+Menu 查询
+
+
+
+
+UserController:346
+
+	
+
+getById
+
+	
+
+Config 查询
+
+
+
+
+UserController:670
+
+	
+
+deleteByToken
+
+	
+
+单 Token logout
+
+
+
+
+AuthInterceptor:70
+
+	
+
+getById
+
+	
+
+认证检查
+
+特别确认：
+
+UserServiceImpl.userLogin() 没有批量删除 Token。
+
+UserServiceImpl.qywxLogin() 没有批量删除 Token。
+
+logout 仍然使用 deleteByToken。
+
+deleteByUserId 按要求原样保留。
+
+接受本项，不要求删除历史方法，也不要求扩大业务修改范围。
+
+四、附加材料审查
+test-compile
+BUILD SUCCESS
+
+实际读取了 task1-r4-testcompile.log。
+
+结果：
+
+ACL reactor BUILD SUCCESS。
+
+common BUILD SUCCESS。
+
+server BUILD SUCCESS。
+
+两个测试源码文件重新编译。
+
+仅 test-compile，没有运行测试。
+
+因此可以确认测试代码编译证据成立。
+
+但不能把 BUILD SUCCESS 解释为测试通过。
+
+ACL/UI diff
+
+实际读取了两个未提交 diff。
+
+本轮 ACL 业务代码没有看到针对 R3 已通过内容的新增业务改动，新增修订集中在测试清理逻辑。
+
+UI diff 仍是之前的 Cookie 生命周期调整。
+
+没有发现本轮擅自扩大业务修改范围的证据。
+
+五、R4 最终裁定
+
+R4 最终结果
+
+REWORK
+
+审查项目
+
+	
+
+结果
+
+
+
+
+指定 Commit SHA
+
+	
+
+PASS
+
+
+
+
+MANIFEST 及材料读取
+
+	
+
+PASS
+
+
+
+
+R4-1 线程终止与清理
+
+	
+
+REWORK
+
+
+
+
+R4-2 批量删除调用审计
+
+	
+
+PASS
+
+
+
+
+test-compile
+
+	
+
+PASS
+
+
+
+
+ACL/UI diff
+
+	
+
+PASS
+
+执行权限
+
+操作
+
+	
+
+裁定
+
+
+
+
+ACL 测试运行
+
+	
+
+禁止
+
+
+
+
+BMS 浏览器测试
+
+	
+
+禁止
+
+
+
+
+Commit
+
+	
+
+禁止
+
+
+
+
+Push
+
+	
+
+禁止
+
+
+
+
+发布
+
+	
+
+禁止
+
+
+
+
+P0
+
+	
+
+继续 HOLD
+
+六、给智谱的 R5 修订指令
+写作
+
+[实施复核R5要求|b-20261127-bms-production-triage/P1]
+
+R4指定Commit=1fea4259576d8e0c7a3e31fc65ff4f66da15ed59，已按SHA直接读取材料。
+
+R4结论：REWORK。
+
+R4-2 deleteByUserId全仓调用审计PASS，不再修改。
+
+R4-1仍有一个明确阻断：
+
+awaitWorkersTermination()在正常路径90秒超时、InterruptedException路径60秒超时后，仍可能返回false。调用方随后扫描activeTokenIds并进入@After清理，此时工作线程可能仍在提交数据库事务，导致扫描后产生新的Token，形成遗留数据。
+
+请修订：
+
+必须保证所有正常、中断、超时路径均不会在工作线程仍运行时开始Token清理。
+
+shutdownNow仅是中断请求，不代表线程终止。
+
+必须确认executor.isTerminated()后才能扫描新增Token。
+
+如果等待超过设定宽限期，不能返回false后照常执行清理。必须明确处理策略，保证工作线程不能在清理完成后继续提交Token。
+
+助手内部继续保持零JUnit断言；终止状态与清理状态分离。
+
+恢复中断标志的处理继续保留。
+
+不得修改已PASS的ACL业务代码，不得删除deleteByUserId历史方法。
+
+修订后只提供：
+
+修改后的完整并发测试源码
+
+对应diff
+
+线程终止与清理顺序说明
+
+test-compile结果
+
+重新申请R5复核。
+
+本轮禁止运行测试、Commit、Push和发布。P0继续HOLD。
+
+R5 PASS后，再授权正式运行测试。
+
+我的最终判断：
+
+现在 ACL 业务改造已经基本收敛。R4-2 也已经解决了最后一个批量吊销路径的疑问。
+
+剩下的不是业务逻辑，而是测试失败时不能污染数据库。
+
+我建议不要再增加任何业务代码修改。R5 只解决这个线程终止问题，通过后就进入实际测试阶段，不再反复增加审查项目。

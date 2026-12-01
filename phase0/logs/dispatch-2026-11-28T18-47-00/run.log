@@ -1,0 +1,10 @@
+[2026-11-28T18:47:00.803Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-28T18-47-00
+[2026-11-28T18:47:01.603Z] 会话锁已获取 pid=2824 instance=default lock=gpt-session.lockfile
+[2026-11-28T18:47:01.604Z] === GPT 派单（已有会话，消息 1106 字节）===
+[2026-11-28T18:47:01.605Z] [instance] 实例域就绪: instance=default port=9222 profile=gpt-poc lock=gpt-session.lockfile
+[2026-11-28T18:47:02.925Z] [instance] 清理本实例 Chrome：own=0 foreign(不动)=0 remaining=0
+[2026-11-28T18:47:05.487Z] Chrome 已启动 pid=6564 port=9222
+[2026-11-28T18:47:06.437Z] [tab-hygiene] 选页: 复用既有页#0（既有 1 页）；自建页注册 0 页；既有会话 UUID 0 个
+[2026-11-28T18:47:06.438Z] [tab-hygiene] attach 前页清单 1 页
+[2026-11-28T18:47:06.556Z] 会话锁已释放
+[2026-11-28T18:47:06.557Z] 致命错误: SESSION_TARGET_INVALID: 会话 URL 与归档身份无效，发送前停止

@@ -1,0 +1,21 @@
+{
+  "at": "2026-11-27T07:08:35.633Z",
+  "outcome": "success",
+  "before": [
+    {
+      "id": "952E3BD6D6E9344094018DB74A4DBDB6",
+      "url": "https://chatgpt.com/"
+    }
+  ],
+  "exit_before_disposal": [
+    {
+      "id": "952E3BD6D6E9344094018DB74A4DBDB6",
+      "url": "https://chatgpt.com/c/6b0928b8-6454-83ec-a62c-eb7ff2e8e8cb"
+    }
+  ],
+  "exit_after_disposal": {
+    "error": "CDP_UNREACHABLE"
+  },
+  "created_pages": 0,
+  "disposal": "browser.close+killProfileChrome（实例 bms-erf profile 精确归属清理=既有成功语义的实例域版，含既有页与自建页）；exit_after_disposal CDP_UNREACHABLE=tab 清零证明"
+}

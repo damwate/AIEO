@@ -1,0 +1,23 @@
+[2026-11-23T07:33:23.918Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-23T07-33-23
+[2026-11-23T07:33:24.375Z] 会话锁已获取 pid=31500 instance=default lock=gpt-session.lockfile
+[2026-11-23T07:33:24.380Z] === GPT 派单（新建会话，消息 1043 字节）===
+[2026-11-23T07:33:24.383Z] [instance] 实例域就绪: instance=default port=9222 profile=gpt-poc lock=gpt-session.lockfile
+[2026-11-23T07:33:25.363Z] [instance] 清理本实例 Chrome：own=0 foreign(不动)=19 remaining=0
+[2026-11-23T07:33:27.887Z] Chrome 已启动 pid=27032 port=9222
+[2026-11-23T07:33:30.511Z] [tab-hygiene] 选页: 复用既有页#0（既有 1 页）；自建页注册 0 页；既有会话 UUID 0 个
+[2026-11-23T07:33:30.512Z] [tab-hygiene] attach 前页清单 1 页
+[2026-11-23T07:34:16.363Z] 新聊天页面就绪
+[2026-11-23T07:34:21.432Z] [dispatch] 基线尾部: null
+[2026-11-23T07:34:25.510Z] [ctx-budget] turn+in_bytes=1043B → 6b03ec7f-d454-83ec-916e-978acb922c0c
+[2026-11-23T07:34:25.510Z] [dispatch] 发送双验通过（polls=2，user_unit_key=fallback-turn-0:0:user，tail 后观察）
+[2026-11-23T07:34:26.070Z] 截图: sent-dispatch.png
+[2026-11-23T07:36:10.288Z] [dispatch] COMPLETED，1 个 assistant unit，回复 4890 UTF-8 字节，区间窗口 2 个
+[2026-11-23T07:36:10.469Z] 截图: reply-dispatch.png
+[2026-11-23T07:36:10.470Z] 会话 URL 已取得且归属校验 PASS，跳过 reviewer 指针写盘: https://chatgpt.com/c/6b03ec7f-d454-83ec-916e-978acb922c0c
+[2026-11-23T07:36:10.475Z] JSON/Schema/绑定校验: NOT_REQUESTED
+[2026-11-23T07:36:10.485Z] [ctx-budget] turn+out_bytes=4890B → 6b03ec7f-d454-83ec-916e-978acb922c0c
+[2026-11-23T07:36:10.486Z] M1 本地登记: NOT_REQUESTED（三 ID 均未提供，通用非登记派单）
+[2026-11-23T07:36:11.627Z] [instance] 清理本实例 Chrome：own=10 foreign(不动)=19 remaining=0
+[2026-11-23T07:36:11.629Z] [tab-hygiene] 成功退出：浏览器连接已关+实例 default Chrome 已清理（精确归属，他实例不动；含本次自建页 0 页）；本实例 tab 清零
+[2026-11-23T07:36:11.630Z] === 派单完成，artifact_sha256=9b45f897d07e4461f75be0691ce3b6861400991edf5bf9160e0d69a46286b3d9 size_bytes=4890 ===
+[2026-11-23T07:36:12.001Z] 会话锁已释放

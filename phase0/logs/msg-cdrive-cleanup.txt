@@ -1,0 +1,11 @@
+【系统咨询】Win11 C盘149G已用145G剩4.3G，求清理方案决策。
+构成GB：Users76.6(AppData56.8=Roaming28[腾讯系8.6/VSCode4.4/WPS3.0]+Local27.5[WSL6.4/npm缓存1.8/Temp1.5]) Windows35.9 pagefile18.5 hiberfil6.4 回收站1.7。
+近45天增长：WSL Ubuntu-24.04 ext4.vhdx 6.36G、Edge158多目录副本约2.5G、企业微信新旧版本并存0.9G、各软件updater安装包0.8G、CodeBuddy日志0.5G。
+已定零风险清理约7G：回收站、Temp、npm缓存、updater pending、CodeBuddy日志、企微旧版cef、VSCode VSIX缓存。
+请逐项给建议（具体命令+风险+顺序）：
+1.WSL vhdx6.4G：compact-vhd标准流程，还是直接unregister？
+2.hiberfil6.4G：powercfg /h off有何副作用？
+3.pagefile18.5G：移D盘(剩110G)还是限8G？
+4.WPS双版本约6G：旧版残留怎么卸干净？
+5.微信QQ记录8.6G迁D盘注意点？
+6.零风险清单有无隐患？优先级怎么排？

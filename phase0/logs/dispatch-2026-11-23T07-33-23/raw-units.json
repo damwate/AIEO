@@ -1,0 +1,94 @@
+{
+  "format_version": "1.1",
+  "extracted_at": "2026-11-23T07:36:10.471Z",
+  "user_unit_key": "f7155b7f-1ff0-51b9-8b71-6510e47501eb:0:user",
+  "start_key_resolved": "f7155b7f-1ff0-51b9-8b71-6510e47501eb:0:user",
+  "start_resolved_by_marker": true,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "f7155b7f-1ff0-51b9-8b71-6510e47501eb:1:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "e9ba2136-a708-45d5-8ba0-d3e305c2e08d",
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "f7155b7f-1ff0-51b9-8b71-6510e47501eb:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:0:user",
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:1:assistant"
+        ],
+        "unit_text_sha256": [
+          "30f01a18cf67070a7486e53dc295ebaec04c6160d37832e97ffe85c3d4d8b1d9",
+          "9b45f897d07e4461f75be0691ce3b6861400991edf5bf9160e0d69a46286b3d9"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:0:user",
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:1:assistant"
+        ],
+        "unit_text_sha256": [
+          "30f01a18cf67070a7486e53dc295ebaec04c6160d37832e97ffe85c3d4d8b1d9",
+          "9b45f897d07e4461f75be0691ce3b6861400991edf5bf9160e0d69a46286b3d9"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:0:user",
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:1:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "f7155b7f-1ff0-51b9-8b71-6510e47501eb:0:user",
+      "f7155b7f-1ff0-51b9-8b71-6510e47501eb:1:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:0:user",
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:1:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:0:user",
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:1:assistant"
+        ],
+        "overlap_keys": [
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:0:user",
+          "f7155b7f-1ff0-51b9-8b71-6510e47501eb:1:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "units": [
+    {
+      "key": "f7155b7f-1ff0-51b9-8b71-6510e47501eb:1:assistant",
+      "role": "assistant",
+      "text": "ChatGPT 说：\n\n[T2TEST|GDC-T1测试方案|gdc-rca-01/T1|首行原样回显标记]\n\nT1 测试方案审议裁定\n\n有条件 PASS 允许进入部署准备，但不等于批准直接部署生产。\n\n我的核心判断：T1 的单测覆盖已经比较充分，五个 E2E 场景也覆盖了主要业务风险。但目前缺少真实浏览器 E2E 证据，不能把测试方案设计通过等同于运行时行为通过。\n\n① 测试方案是否 PASS 到可部署？\n\n裁定：PASS_WITH_CONDITIONS\n\n审查项\n\n\t\n\n裁定\n\n\t\n\n理由\n\n\n\n\n前端单测 217 文件\n\n\t\n\nPASS\n\n\t\n\n3256 通过、0 失败\n\n\n\n\nTypeScript 检查\n\n\t\n\nPASS\n\n\t\n\n已通过\n\n\n\n\nsceneReady 纯逻辑\n\n\t\n\nPASS\n\n\t\n\n覆盖关键资源状态\n\n\n\n\nbillboard\n\n\t\n\nPASS\n\n\t\n\n3 例\n\n\n\n\n接线锁定\n\n\t\n\nPASS\n\n\t\n\nGLB-only、门先于 capture\n\n\n\n\n五场景 E2E 设计\n\n\t\n\nPASS\n\n\t\n\n场景选择合理\n\n\n\n\n负例 A/B\n\n\t\n\nPASS（设计）\n\n\t\n\n能针对缓存与竞态风险\n\n\n\n\nE2E 实际运行\n\n\t\n\nNOT VERIFIED\n\n\t\n\n尚无浏览器实测证据\n\n\n\n\n生产打包门禁\n\n\t\n\nCONDITIONAL\n\n\t\n\n必须合并并使用 clean HEAD\n\n特别强调：\n\n3256 个单测通过，不代表浏览器运行时的资源加载时序已经通过。\n\n本次最重要的风险是 GLB 加载完成与纹理资源真正 ready 之间的时间差。\n\n② 缺少 E2E 实测是否阻断部署？\n\n裁定：不绝对阻断部署准备，但阻断无条件生产放行。\n\n我建议区分两个层次：\n\n部署准备：可以 PASS。\n\n生产发布：需要补充受控验证证据。\n\n五个 E2E 场景的必要性如下：\n\nE2E 场景\n\n\t\n\n重要性\n\n\t\n\n发布要求\n\n\n\n\n冷启动，纹理晚于 GLB\n\n\t\n\nP0\n\n\t\n\n必须验证\n\n\n\n\n热启动缓存命中\n\n\t\n\nP0\n\n\t\n\n必须验证\n\n\n\n\n纹理 404\n\n\t\n\nP0\n\n\t\n\n必须验证\n\n\n\n\n纯白墙\n\n\t\n\nP1\n\n\t\n\n必须验证\n\n\n\n\n旧 revision 缓存\n\n\t\n\nP0\n\n\t\n\n必须验证\n\n其中，旧 revision 缓存不能被普通热启动测试替代。\n\n本机无法做浏览器 E2E 的处理\n\n不建议为了满足形式上的 E2E 要求，在本机搭建复杂浏览器环境，也不建议直接把未验证当作 PASS。\n\n可以采用以下替代验收方式：\n\n合并 T1 到 dev，记录完整 commit SHA。\n\n通过 publish_8870.sh 部署到 8870。\n\n使用能够访问生产测试环境的浏览器执行五场景验证。\n\n保存浏览器控制台、Network 请求、关键状态和最终截图。\n\n每个场景单独记录 PASS/FAIL，不允许只提供一张最终成功截图。\n\n如果确实无法找到浏览器执行环境：\n\n可以进行受控部署验证。\n\n必须明确标记 E2E 为 NOT RUN。\n\n不得将其记为测试 PASS。\n\n不得据此宣称 T1 已完成生产验收。\n\n另外，负例 A/B 应列入部署后的优先验证项。C/D/E 明确属于 T2-T3，本轮不应借机扩大范围。\n\n③ SSH 不通如何处置？\n\n裁定：SSH 不通不构成 8870 部署阻断，前提是部署链路不依赖 SSH。\n\n你提供的事实是：\n\nSSH 22 本机不可达。\n\n当前代理只提供 HTTP/SOCKS。\n\n8870 可以直连并返回 HTTP 200。\n\n需要区分两个问题：\n\n能力\n\n\t\n\n当前结论\n\n\n\n\nSSH 管理服务器\n\n\t\n\n不可用\n\n\n\n\nHTTP 访问 8870\n\n\t\n\n已验证可达\n\n\n\n\n8870 应用正常运行\n\n\t\n\n仅凭 HTTP 200 尚不能确认\n\n\n\n\n发布脚本完整部署能力\n\n\t\n\n尚需验证\n\n建议处置：\n\n不修改 SSH 配置，不为了本次发布强行打通 22。\n\n不把 HTTP 200 当成部署成功证据。\n\n确认 publish_8870.sh 是否通过本机已有部署执行通道工作。\n\n如果发布脚本依赖 SSH，必须先找到替代执行通道，否则阻断部署。\n\n如果部署已经由服务器侧执行，且 8870 健康检查通过，SSH 可以作为独立运维问题处理。\n\n最终部署门禁\n\nT1 部署裁定\n\n测试方案设计\n\nPASS\n\n单测及类型检查\n\nPASS\n\n浏览器 E2E\n\nNOT VERIFIED\n\nclean HEAD 打包\n\n待合并验证\n\nSSH 22\n\n非阻断项\n\n放行条件\n\nb6ac457b 合并 dev 并 push。\n确认最终完整 SHA，工作区 clean。\npublish_8870.sh 确认只从 clean HEAD 打包。\n确认部署目标为 8870，不触碰 8868/8869。\n确认 8870 部署后健康检查。\n五个 E2E 场景取得实际证据，或明确保留受控验证状态，不虚报 PASS。\n我的最终意见\n\nT1：PASS_WITH_CONDITIONS。\n\n允许合并、准备发布及进入 8870 受控部署验证。\n\n但有三个明确限制：\n\n不允许把单测 PASS 升级成 E2E PASS。\n\n不允许在没有 clean HEAD 证据的情况下运行生产打包。\n\n不允许把 SSH 不通误判为应用不可部署，也不允许忽略发布脚本可能依赖 SSH 的事实。\n\n特别建议： 将本次 8870 定义为 T1 受控验收环境，先完成部署后验证，再签署生产放行。这样既不让本机缺少浏览器环境拖死整个流程，也不会牺牲资源加载时序这一核心质量门禁。\n\n本裁定只针对你提供的 T1 证据和测试方案，不代表我已经独立读取或执行了 b6ac457b 的代码。",
+      "text_sha256": "9b45f897d07e4461f75be0691ce3b6861400991edf5bf9160e0d69a46286b3d9",
+      "size_bytes": 4890,
+      "assistant_uuid": "e9ba2136-a708-45d5-8ba0-d3e305c2e08d"
+    }
+  ]
+}

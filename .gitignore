@@ -38,3 +38,7 @@ Thumbs.db
 *.lockfile
 .zcode/
 basic/tasks/b-20261126-bms-change-recv-erf/worktrees/
+
+# 部署包与根运行日志（本地产物，可重建）
+gdc-deploy-pkg/
+/logs/

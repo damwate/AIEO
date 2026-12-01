@@ -1,0 +1,29 @@
+[2026-11-25T08:43:04.207Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-25T08-43-04
+[2026-11-25T08:43:04.673Z] 会话锁已获取 pid=24244 instance=default lock=gpt-session.lockfile
+[2026-11-25T08:43:04.676Z] === GPT 派单（新建会话，消息 1017 字节）===
+[2026-11-25T08:43:04.679Z] [instance] 实例域就绪: instance=default port=9222 profile=gpt-poc lock=gpt-session.lockfile
+(node:24244) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[2026-11-25T08:43:05.721Z] [instance] 清理本实例 Chrome：own=0 foreign(不动)=18 remaining=0
+[2026-11-25T08:43:08.271Z] Chrome 已启动 pid=19700 port=9222
+[2026-11-25T08:43:08.773Z] [tab-hygiene] 选页: 复用既有页#0（既有 1 页）；自建页注册 0 页；既有会话 UUID 0 个
+[2026-11-25T08:43:08.774Z] [tab-hygiene] attach 前页清单 1 页
+[2026-11-25T08:43:50.508Z] 新聊天页面就绪
+[2026-11-25T08:43:55.567Z] [dispatch] 基线尾部: null
+[2026-11-25T08:43:58.402Z] [ctx-budget] turn+in_bytes=1017B → 6b069fcc-e330-83ec-adfd-98416b76667a
+[2026-11-25T08:43:58.403Z] [dispatch] 发送双验通过（polls=2，user_unit_key=fallback-turn-0:0:user，tail 后观察）
+[2026-11-25T08:43:59.016Z] 截图: sent-dispatch.png
+[2026-11-25T08:45:44.907Z] 会话锁已释放
+[2026-11-25T08:45:44.908Z] 致命错误: INBOUND_WINDOW_OVERLAP_CHANGED: 重叠 unit 的角色、UUID 或原文发生变化 details={"unit_key":"80c45406-4b6a-589a-8ef2-a051c1d44b76:2:assistant"}
+[2026-11-25T08:45:44.911Z] [tab-hygiene] 发送已发生：保留现场不关页（禁重发语义依赖现场）；退出后由人工/补采链按 L-018 处置
+Error: INBOUND_WINDOW_OVERLAP_CHANGED: 重叠 unit 的角色、UUID 或原文发生变化
+    at inboundError (file:///D:/AIEO/phase0/tools/inbound_reply.mjs:14:17)
+    at proveAdjacentWindowOverlap (file:///D:/AIEO/phase0/tools/inbound_reply.mjs:82:13)
+    at Object.ingest (file:///D:/AIEO/phase0/tools/inbound_reply.mjs:134:22)
+    at readReplySnapshot (file:///D:/AIEO/phase0/tools/inbound_dom.mjs:163:33)
+    at async sendAndCollect (file:///D:/AIEO/phase0/tools/gpt_dispatch.mjs:373:25)
+    at async mainLocked (file:///D:/AIEO/phase0/tools/gpt_dispatch.mjs:596:76)
+    at async main (file:///D:/AIEO/phase0/tools/gpt_dispatch.mjs:493:5) {
+  code: 'INBOUND_WINDOW_OVERLAP_CHANGED',
+  details: { unit_key: '80c45406-4b6a-589a-8ef2-a051c1d44b76:2:assistant' }
+}

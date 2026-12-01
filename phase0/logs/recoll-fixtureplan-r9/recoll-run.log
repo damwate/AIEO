@@ -1,0 +1,11 @@
+[2026-11-28T06:22:15.646Z] 补采实例域: instance=default lock=D:\AIEO\runtime\locks\gpt-session.lockfile cdp=http://127.0.0.1:9222
+[2026-11-28T06:22:15.647Z] 会话锁已获取（fixtureplan-r9 recoll；仅采集不发送）
+[2026-11-28T06:22:15.861Z] [tab-hygiene] 会话页命中 1 个，取末位（最近创建）
+[2026-11-28T06:22:23.643Z] 既有页已 reload（L-018 (b) 变体：发送确认但 DOM 未物化 → 先 reload 再补采）
+[2026-11-28T06:22:23.644Z] 页面就位: https://chatgpt.com/c/6b0a651f-75d8-83ea-8b19-6ba477173f3c
+[2026-11-28T06:22:31.674Z] 静置门通过（6 units）；滚动到底+额外静置 30000ms
+[2026-11-28T06:23:11.710Z] 本轮 user 定位成功: 31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user（标记唯一+最后 user；发送双验报告键=fallback-turn-0:0:user 供对照）
+[2026-11-28T06:23:15.817Z] checks={"final_stop_button_not_visible":true,"tail_is_assistant":true,"dil_uuid_present":true,"uuid_stable":true,"stable_unit_read":true,"target_range_materialized":true,"not_prev_reply_sha":true}
+[2026-11-28T06:23:15.823Z] reply 已落盘: D:\AIEO\phase0\logs\recoll-fixtureplan-r9\reply.txt（2601 字节，SHA256=f230f10a5f4a4741…）
+[2026-11-28T06:23:15.824Z] recoll COMPLETED
+[2026-11-28T06:23:15.946Z] 会话锁已释放（fixtureplan-r9 recoll）

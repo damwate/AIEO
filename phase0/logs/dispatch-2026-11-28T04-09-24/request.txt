@@ -1,0 +1,5 @@
+[实施复核R4|b-20261127-bms-production-triage/P1]
+附件配额阻断，材料改走GitHub：仓库=damwate/AIEO 分支=handoff/20261128-bms-prod-triage-p1-r4 完整SHA=1fea4259576d8e0c7a3e31fc65ff4f66da15ed59。按SHA核验版本；路径=basic/tasks/b-20261127-bms-production-triage/evidence/task1-r4-review/（8文件含MANIFEST，另有同名zip）。r3-response.md=逐点说明；不可读判BLOCKED。
+R4-1 finally=awaitWorkersTermination助手：中断路径1s循环等待实际终止（再中断仅记录继续），返回前恢复中断位；助手零断言返回boolean；登记新增非基线token先行，之后才fail——终止与清理状态分离，断言不打断兜底登记。
+R4-2 evidence-deletebyuserid-audit.md：全仓grep仅声明+实现2命中、调用者0；token服务使用点=getById×4+deleteByToken:670；UserServiceImpl登录路径无token删除；方法原样保留。
+test-compile BUILD SUCCESS（仅编译）；业务代码零改动。测试NOT_RUN；未提交未推送；P0热修分支bms-ui task/bms-zero-change-audit-hotfix（98c71c01）已按你R3建议经批准推送远端。申请R4裁定。

@@ -1,0 +1,13 @@
+[2026-11-23T08:57:37.891Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-23T08-57-37
+[2026-11-23T08:57:38.454Z] 会话锁已获取 pid=35328 instance=default lock=gpt-session.lockfile
+[2026-11-23T08:57:38.455Z] === GPT 派单（新建会话，消息 1091 字节）===
+[2026-11-23T08:57:38.456Z] [instance] 实例域就绪: instance=default port=9222 profile=gpt-poc lock=gpt-session.lockfile
+[2026-11-23T08:57:39.921Z] [instance] 清理本实例 Chrome：own=0 foreign(不动)=22 remaining=0
+[2026-11-23T08:57:42.554Z] Chrome 已启动 pid=40652 port=9222
+[2026-11-23T08:57:45.919Z] [tab-hygiene] 选页: 复用既有页#0（既有 1 页）；自建页注册 0 页；既有会话 UUID 0 个
+[2026-11-23T08:57:45.919Z] [tab-hygiene] attach 前页清单 1 页
+[2026-11-23T08:58:41.954Z] 新聊天页面就绪
+[2026-11-23T08:58:47.011Z] [dispatch] 基线尾部: null
+[2026-11-23T08:59:18.612Z] 会话锁已释放
+[2026-11-23T08:59:18.613Z] 致命错误: 发送双验未通过（tailOk=false stopOkAfterTail=false userUnitKey=missing），UNCERTAIN，不重发
+[2026-11-23T08:59:18.614Z] [tab-hygiene] 发送已发生：保留现场不关页（禁重发语义依赖现场）；退出后由人工/补采链按 L-018 处置

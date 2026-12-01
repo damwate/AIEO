@@ -1,0 +1,5 @@
+[实施复核R4|b-20261127-bms-production-triage/P1]
+R3两项修订完成。附件task1-r4-review.zip（SHA256=ad02b949990858fb8ad0481c6573691ade32f1c9f03a813ed41cc32732bdaf9d，8文件含MANIFEST），验SHA解包；不可读判BLOCKED。r3-response.md=逐点说明。
+R4-1 finally=awaitWorkersTermination助手：中断路径1s循环等待实际终止（再中断仅记录继续），返回前恢复中断位；助手零断言返回boolean；登记新增非基线token先行，之后才fail——终止与清理状态分离，断言不打断兜底登记。
+R4-2 evidence-deletebyuserid-audit.md：全仓grep仅声明+实现2命中、调用者0；token服务使用点=getById×4+deleteByToken:670；UserServiceImpl登录路径无token删除；方法原样保留。
+test-compile BUILD SUCCESS（仅编译）；业务代码零改动。测试NOT_RUN；未提交未推送；P0保持HOLD。申请R4裁定。

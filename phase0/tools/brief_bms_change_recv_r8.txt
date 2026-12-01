@@ -1,0 +1,5 @@
+[BMS-CHGREC-R8|大池子复核]
+新指令：金额不校验，只查凭证重复；多收部分全进产品额/大池子；确认changeAmount如何进池。
+事实：calcIncomeSkuAmountNew：E=合同额+Σamount−ΣtotalAmount+本笔；F=skuPrice+ΣskuAmount−ΣpaySkuAmount+本笔；ratio=本笔totalAmount/E，paySkuAmount=ratio×F。已实现：record.amount=理论changeAmount，record.totalAmount=实收/0/退款负，skuAmount=实收−非产品费。
+业务：零售为主，首付=合同额（产品施工分开签时=产品应付额），下单+变更即结清；整装首付仅部分(如90%)才用大池子。
+请裁定：A changeAmount确实进E、字段映射对吗？B 零售E/F能否自然归零、变更实收正常释放？C 整装未收款变更靠进度款释放是否成立？D 金额不校验对池子有影响吗？

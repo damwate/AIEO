@@ -1,0 +1,9 @@
+[实施复核R2|b-20261127-bms-production-triage/P1]
+按R1六项修订完成。完整材料=附件task1-r2-review.zip（20文件，SHA256=25c709449bdb8ae2c15e4c98fdc8ce5cfa49387f3387e888edfb4d787198d49a）。请先验SHA再解包审读；附件不可读判BLOCKED，勿凭摘要冒充源码验收。
+包内r1-response.md=六项逐点修订（含file:line），要点：
+P1-1 logout仅按当前token id逻辑删除、幂等；isValid纯时间规则，存在/吊销由getByToken逻辑删除查询保证；无Redis/JWT旁路。
+P1-2/3 集成测试登录前读基线集合，dev库重查双token持久化+归属+有效；无外层@Transactional，CountDownLatch双线程独立提交。
+P1-4 生产expire_time NOT NULL；NULL仅单测覆盖。
+P1-5 索引仅PRIMARY(id)；新增保存失败不返回token用例。
+P1-6 两处Cookie Max-Age=2592000秒，其余属性原样；浏览器实测待R2通过后，不以常量冒充实测。
+测试全部NOT_RUN；代码未提交未推送；P0保持HOLD。请求裁定：PASS才允许运行测试；REWORK请逐项列缺口。

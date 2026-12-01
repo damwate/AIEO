@@ -1,0 +1,191 @@
+{
+  "at": "2026-11-27T06:55:40.901Z",
+  "instance_id": "bms-erf",
+  "instance_lock_path": "D:\\AIEO\\runtime\\locks\\gpt-session-bms-erf.lockfile",
+  "instance_debug_port": 9303,
+  "instance_profile_dir": "D:\\AIEO\\runtime\\chrome_profiles\\gpt-poc-bms-erf",
+  "message_bytes": 789,
+  "reply": "ChatGPT 说：\n[规划R1|b-20261127-bms-production-triage]\n\n初步裁定：REWORK（有条件通过整体规划方向，不批准进入实施验收）。\n\n三个事项的优先级和风险隔离方向基本正确，但 P0 的修复边界还需要明确，P1 存在认证兼容性风险，P2 的只读原则应当保留。\n\n特别强调：不能把 UI 恢复审核按钮等同于审核流程已经恢复。 必须证明 0 元流程可以正常进入审核、提交审核、完成状态流转，并且不影响非 0 元流程。\n\n本次按以下边界评估：\n\n不发布、不合并 master。\n\n不删除生产数据，不执行生产写操作。\n\n不触碰他人的 WIP。\n\n生产问题与代码修复分开取证。\n\n每项修复必须绑定具体 commit、测试结果和回归证据。\n\n一、P0：5610 元素流程审核按钮消失\n\nREWORK 最高优先级\n\n现有证据链指向一个明确的前端展示问题：\n\n流程：5610\n\ntype=50\n\nstatus=12\n\namount=0\n\n页面版本：1a0742d6\n\n详情 DTO：flowOper=pmAudit\n\nNginx：目前仅确认 GET，没有发现审核 POST。\n\namount=0 时隐藏 receiveCard，而同意、驳回按钮也被包含在这个区域内。\n\n1. 对拟议修复的判断\n\n只修改 HTML、让 0 元情况下仍然显示审核按钮，方向正确，但必须满足三个条件：\n\n审核按钮的显示条件不能再依赖 amount>0。\n\n审核权限必须独立判断，不能因为 flowOper=pmAudit 就无条件显示给所有用户。\n\n0 元流程不能因此生成收款记录、触发金额计算或改变原有状态机。\n\n建议把页面拆成两个独立展示区域：\n\n区域\n\n\t\n\n显示条件\n\n\n\n\n收款信息卡片\n\n\t\n\n有收款金额或有实际收款记录\n\n\n\n\n审核操作区\n\n\t\n\n当前用户有审核权限、流程状态允许审核\n\n特别注意： 如果审核按钮只是恢复显示，而对应 POST 接口在生产环境实际不可达，页面仍然无法完成审核。因此 Nginx 的 GET-only 证据必须进一步核实：\n\nPOST 是否由其他 location、反向代理或网关处理？\n\n页面实际请求的审核 URL 是什么？\n\n后端 Controller 是否存在对应 POST？\n\n是否存在 CSRF、登录态或权限拦截？\n\n不能仅凭 Nginx 当前配置片段认定后端没有审核接口。\n\n2. P0 最小修复边界\n\n允许修改：\n\n目标 HTML 中收款卡片与审核操作区的显示条件。\n\n必要的局部 CSS/JS（前提是仍限定在同一个 HTML 文件）。\n\n暂不允许修改：\n\n后端状态机。\n\n审核接口业务逻辑。\n\n收款数据。\n\n生产数据库。\n\n其他流程类型的展示逻辑。\n\n验收标准：0 元流程可以审核，非 0 元流程保持原行为，未授权用户不能审核。\n\n二、P1：ACL 多端登录与 Token 生命周期\nREWORK\n\n取消登录时批量删除 user_id + app_id 旧 Token，方向正确。\n\n原逻辑的风险是：同一用户在另一台设备、浏览器或业务端登录，可能导致此前的有效会话被批量清除。这与多端并存的预期不符。\n\n但拟议方案还需要补齐几个容易遗漏的地方。\n\n1. 最小修复方案\n\n操作\n\n\t\n\n建议规则\n\n\n\n\nuserLogin\n\n\t\n\n只签发新 Token，不批量删除旧 Token\n\n\n\n\nqywxLogin\n\n\t\n\n只签发新 Token，不批量删除旧 Token\n\n\n\n\n双端登录\n\n\t\n\n两个 Token 可以同时有效\n\n\n\n\nToken 过期\n\n\t\n\n根据 expire_time 判定无效\n\n\n\n\nlogout\n\n\t\n\n只吊销当前请求对应的 Token\n\n\n\n\n重复 logout\n\n\t\n\n幂等处理，不影响其他 Token\n\n\n\n\n认证失败\n\n\t\n\n过期、吊销、无效 Token 均拒绝\n\n2. 必须特别检查的风险\n\nP1-1：logout 如何识别当前 Token？\n\n必须使用当前认证上下文中的 Token 标识，或者对当前 Token 做可靠的反向定位。\n\n不能通过 user_id + app_id 查找并删除，否则会重新引入批量退出问题。\n\nP1-2：过期时间是否真正参与认证？\n\n只在登录时写入 expire_time 不够。\n\n每次认证都必须确认：\n\nToken 存在。\n\nToken 未被吊销。\n\n当前时间早于 expire_time。\n\n用户和 app 归属关系正确。\n\n如果存在 Redis 缓存、JWT 本地验证或其他认证旁路，还要检查这些路径是否会绕过数据库的过期和吊销状态。\n\nP1-3：登录并发问题\n\n同一用户快速双登录，不能出现：\n\n后一次登录使前一次 Token 失效。\n\n两次登录互相覆盖。\n\nToken 记录插入成功，但缓存状态不一致。\n\nP1-4：认证兼容性\n\n不能只验证普通 userLogin。\n\n还要覆盖企业微信登录、原有 Token、不同 app_id、已有登录拦截器、用户退出及重新登录。\n\n3. P1 测试矩阵\n\n编号\n\n\t\n\n测试场景\n\n\t\n\n预期结果\n\n\n\n\nT1\n\n\t\n\n设备 A 登录\n\n\t\n\nToken A 有效\n\n\n\n\nT2\n\n\t\n\n设备 B 再登录\n\n\t\n\nA、B 同时有效\n\n\n\n\nT3\n\n\t\n\nA 请求业务接口\n\n\t\n\n正常\n\n\n\n\nT4\n\n\t\n\nB 请求业务接口\n\n\t\n\n正常\n\n\n\n\nT5\n\n\t\n\nA logout\n\n\t\n\nA 失效，B 仍有效\n\n\n\n\nT6\n\n\t\n\nB logout\n\n\t\n\nB 失效\n\n\n\n\nT7\n\n\t\n\n使用过期 Token\n\n\t\n\n拒绝认证\n\n\n\n\nT8\n\n\t\n\n重复 logout\n\n\t\n\n不报业务异常，不影响其他会话\n\n\n\n\nT9\n\n\t\n\n不同 app_id 登录\n\n\t\n\n互不误删\n\n\n\n\nT10\n\n\t\n\nuserLogin 与 qywxLogin\n\n\t\n\n原认证兼容\n\n\n\n\nT11\n\n\t\n\n并发双登录\n\n\t\n\n两个 Token 均可正常使用\n\n\n\n\nT12\n\n\t\n\n已吊销 Token 命中缓存\n\n\t\n\n仍然拒绝认证\n\n额外要求： 测试必须验证 Token 数据库记录和实际接口认证结果，不能只检查登录接口返回了两个不同的 Token。\n\n三、P2：小店、聚水潭、BMS 价格差异\nPASS WITH CONSTRAINTS\n\n这个阶段应该保持纯只读，不应急于修改 BMS 价格或历史订单。\n\n你提出的时间口径是合理的：\n\n2026 年及以后：优先以聚水潭 JST 为核对基准。\n\n旧数据：逐笔核实来源，不能直接套用新口径。\n\n尚未完成差异分析：不允许写回价格、不允许批量修正。\n\n1. 建议最小核查范围\n\n建立统一的订单核查表：\n\n字段\n\n\t\n\n来源\n\n\n\n\n订单号\n\n\t\n\n小店 / JST / BMS\n\n\n\n\n商品 SKU\n\n\t\n\n三方核对\n\n\n\n\n商品数量\n\n\t\n\n三方核对\n\n\n\n\n小店成交价\n\n\t\n\n小店\n\n\n\n\nJST 商品价格\n\n\t\n\n聚水潭\n\n\n\n\nJST 实际优惠\n\n\t\n\n聚水潭\n\n\n\n\nBMS 产品金额\n\n\t\n\nBMS\n\n\n\n\n退款金额\n\n\t\n\n售后数据\n\n\n\n\n运费\n\n\t\n\n独立核对\n\n\n\n\n差异金额\n\n\t\n\n计算\n\n\n\n\n差异原因\n\n\t\n\n人工确认\n\n\n\n\n证据\n\n\t\n\n原始记录或接口响应\n\n2. 差异必须分类\n\n不能只用一个差额字段。\n\n建议区分：\n\n商品原价差异。\n\n商品成交价差异。\n\n平台优惠承担差异。\n\n商家优惠差异。\n\n退款与部分退款差异。\n\n运费差异。\n\nSKU 映射错误。\n\n订单时间或数据同步延迟。\n\n历史数据口径差异。\n\n特别要防止将平台优惠、商家优惠、退款重复扣减。\n\n3. P2 验收要求\n\n原始数据只读导出。\n\n每笔订单保留三方原始金额。\n\n订单号、SKU、数量可追溯。\n\n差异金额能够复算。\n\n无法解释的差异标记待核实。\n\n不修改原订单，不写入 BMS，不批量补数据。\n\n建议先抽样，再扩大到完整订单范围。抽样不能替代最终全量对账。\n\n四、综合测试与验收矩阵\n\n优先级\n\n\t\n\n验收项目\n\n\t\n\nPASS 条件\n\n\t\n\n失败处理\n\n\n\n\nP0\n\n\t\n\n0 元待审核流程\n\n\t\n\n显示同意、驳回\n\n\t\n\nREWORK\n\n\n\n\nP0\n\n\t\n\n0 元同意\n\n\t\n\n状态正确流转，无虚假收款\n\n\t\n\nREWORK\n\n\n\n\nP0\n\n\t\n\n0 元驳回\n\n\t\n\n状态正确流转，保留原业务数据\n\n\t\n\nREWORK\n\n\n\n\nP0\n\n\t\n\n非零元流程\n\n\t\n\n原有收款、审核正常\n\n\t\n\nREWORK\n\n\n\n\nP0\n\n\t\n\n无审核权限用户\n\n\t\n\n不显示或不能执行审核\n\n\t\n\nREWORK\n\n\n\n\nP0\n\n\t\n\n审核接口\n\n\t\n\n请求真实可达、鉴权有效\n\n\t\n\nREWORK\n\n\n\n\nP1\n\n\t\n\n双设备登录\n\n\t\n\n两个 Token 同时有效\n\n\t\n\nREWORK\n\n\n\n\nP1\n\n\t\n\n单设备退出\n\n\t\n\n仅当前 Token 失效\n\n\t\n\nREWORK\n\n\n\n\nP1\n\n\t\n\nToken 过期\n\n\t\n\n认证拒绝\n\n\t\n\nREWORK\n\n\n\n\nP1\n\n\t\n\n企业微信兼容\n\n\t\n\n登录及后续业务请求正常\n\n\t\n\nREWORK\n\n\n\n\nP1\n\n\t\n\n并发登录\n\n\t\n\n不发生会话互相覆盖\n\n\t\n\nREWORK\n\n\n\n\nP2\n\n\t\n\n三方价格核对\n\n\t\n\n差异可追溯、可复算\n\n\t\n\nREWORK\n\n\n\n\nP2\n\n\t\n\n历史订单\n\n\t\n\n不误用 2026 年新口径\n\n\t\n\nREWORK\n\n\n\n\nP2\n\n\t\n\n数据安全\n\n\t\n\n全过程零写入\n\n\t\n\nREWORK\n\n五、实施顺序及交付要求\n\n建议按以下顺序推进：\n\nP0：单 HTML 热修\n\n单独分支、单独 commit。先完成页面和接口链路验证，再进行独立验收。\n\nP1：Token 生命周期修复\n\n独立分支，先梳理登录、认证、退出完整调用链，再修改。不能与 P0 混在同一个提交。\n\nP2：只读数据核查\n\n不依赖 P0、P1 的代码发布。形成差异报告，等待业务口径裁定。\n\n每个任务包必须提供：\n\n修改前基线 commit 完整 SHA。\n\n修改文件清单及实际 diff。\n\n修改后 commit 完整 SHA。\n\n测试命令及原始输出。\n\n测试数据及预期结果。\n\n未解决问题。\n\n回滚方案。\n\n六、独立复核中的证据限制\n\n目前有一个必须说明的问题：你提供的 1a0742d6 是短 SHA。我尝试通过 GitHub 获取该提交，但无法解析这个短 SHA，因此没有取得目标 HTML、DTO 和 ACL 源码的完整内容。\n\n所以本次是基于你提供的生产证据进行的方案审查，不能冒充已经完成源码级独立验收。\n\n正式代码复核必须提供：\n\n1a0742d6 对应的完整 40 位 SHA。\n\n生产 HTML 的仓库路径。\n\nACL 中 userLogin、qywxLogin、logout 的源码路径。\n\nToken 实体、认证拦截器及相关缓存实现。\n\n最终裁定\n\nP0：REWORK\n\n待修复验收\n允许按单 HTML 最小修复方向实施，但审核 POST 可达性和 0 元状态流转必须补证。\n\nP1：REWORK\n\n补充认证设计\n取消批量删除原则通过，必须补充当前 Token 精确吊销、过期校验和认证缓存一致性。\n\nP2：PASS WITH CONSTRAINTS\n\n允许只读核查\n保持零写入，先形成可复算的三方差异报告，再讨论业务口径。\n\n我的额外建议： P0 和 P1 不要合并为一个生产修复包。P0 是审核操作入口故障，P1 是全局会话安全与兼容性问题，影响范围完全不同。尤其 P1，不能为了修复多端登录而引入全体用户的认证异常。\n\n目前不批准发布、不批准合并 master，也不批准任何生产数据修正。\n\n拿到完整 SHA 和相关源码后，可以进一步做逐行代码审查，将本次方案裁定升级为真正的源码级 PASS/REWORK。",
+  "user_unit_key": "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+  "start_key_resolved": "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+  "start_resolved_by_marker": true,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "ffbb8847-8c37-4dd8-90b5-e71d5e724d18",
+  "stability": {
+    "stable": true,
+    "interval_ms": 6279,
+    "checks": {
+      "interval_at_least_3000ms": true,
+      "first_range_complete": true,
+      "second_range_complete": true,
+      "unit_key_list_equal": true,
+      "unit_count_equal": true,
+      "unit_text_hashes_equal": true,
+      "assistant_uuid_present": true,
+      "assistant_uuid_stable": true,
+      "next_user_boundary_stable": true,
+      "range_end_reason_stable": true
+    },
+    "first": {
+      "read_started_at": "2026-11-27T06:55:33.947Z",
+      "read_finished_at": "2026-11-27T06:55:37.222Z",
+      "unit_keys": [
+        "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant",
+          "sha256": "51f64fc4343e60f4031897a1c4d5fdafb1975c49478424c874664ed7166c327f",
+          "size_bytes": 10271
+        }
+      ],
+      "assistant_uuid": "ffbb8847-8c37-4dd8-90b5-e71d5e724d18",
+      "next_user_unit_key": null,
+      "start_key_resolved": "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+      "start_resolved_by_marker": true,
+      "range_end_reason": "DOM_BOTTOM"
+    },
+    "second": {
+      "read_started_at": "2026-11-27T06:55:40.226Z",
+      "read_finished_at": "2026-11-27T06:55:40.760Z",
+      "unit_keys": [
+        "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant",
+          "sha256": "51f64fc4343e60f4031897a1c4d5fdafb1975c49478424c874664ed7166c327f",
+          "size_bytes": 10271
+        }
+      ],
+      "assistant_uuid": "ffbb8847-8c37-4dd8-90b5-e71d5e724d18",
+      "next_user_unit_key": null,
+      "start_key_resolved": "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+      "start_resolved_by_marker": true,
+      "range_end_reason": "DOM_BOTTOM"
+    }
+  },
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "6e8579afd1bec5b2744d7ca9cd04da339a7ea7040aeee566f685ad49a019adb2",
+          "51f64fc4343e60f4031897a1c4d5fdafb1975c49478424c874664ed7166c327f"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "6e8579afd1bec5b2744d7ca9cd04da339a7ea7040aeee566f685ad49a019adb2",
+          "51f64fc4343e60f4031897a1c4d5fdafb1975c49478424c874664ed7166c327f"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+      "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant"
+        ],
+        "overlap_keys": [
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:0:user",
+          "0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "json_schema_binding": {
+    "status": "NOT_REQUESTED",
+    "json": {
+      "status": "NOT_REQUESTED"
+    },
+    "schema": {
+      "status": "NOT_REQUESTED"
+    },
+    "binding": {
+      "status": "NOT_REQUESTED",
+      "task_id": "NOT_REQUESTED",
+      "execution_id": "NOT_REQUESTED",
+      "correlation_id": "NOT_REQUESTED"
+    }
+  },
+  "m1_registration": {
+    "status": "NOT_REQUESTED",
+    "reason": "三 ID 均未提供且未显式请求 M1；本次为通用非登记派单",
+    "adapter_scope": "MINIMAL_LOCAL_M1_NOT_FULL_PLATFORM"
+  },
+  "artifact_sha256": "51f64fc4343e60f4031897a1c4d5fdafb1975c49478424c874664ed7166c327f",
+  "size_bytes": 10271,
+  "reply_path": "D:\\AIEO\\phase0\\logs\\dispatch-2026-11-27T06-51-44\\reply.txt",
+  "reply_readback_sha256": "51f64fc4343e60f4031897a1c4d5fdafb1975c49478424c874664ed7166c327f",
+  "raw_units_path": "D:\\AIEO\\phase0\\logs\\dispatch-2026-11-27T06-51-44\\raw-units.json",
+  "raw_units_sha256": "ddc28bf4aabf22d9211b7d249ade3d06db2ce12a9d2d67b4da11c3abf51f5924",
+  "raw_units_size_bytes": 14379,
+  "raw_units_readback_sha256": "ddc28bf4aabf22d9211b7d249ade3d06db2ce12a9d2d67b4da11c3abf51f5924",
+  "session_id": "6b0928b8-6454-83ec-a62c-eb7ff2e8e8cb",
+  "conversation_url": "https://chatgpt.com/c/6b0928b8-6454-83ec-a62c-eb7ff2e8e8cb",
+  "completion_checks": {
+    "generation_observed": true,
+    "generation_ended": true,
+    "final_stop_button_not_visible": true,
+    "tail_is_assistant": true,
+    "dil_uuid_present": true,
+    "uuid_stable": true,
+    "target_tail_matches_overall": true,
+    "stable_unit_read": true,
+    "target_range_materialized": true,
+    "composer_empty": true,
+    "raw_units_artifact_readback": true,
+    "reply_artifact_readback": true,
+    "json_schema_binding": true,
+    "m1_registration": true
+  }
+}

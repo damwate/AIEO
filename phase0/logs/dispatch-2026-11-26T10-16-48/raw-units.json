@@ -1,0 +1,110 @@
+{
+  "format_version": "1.1",
+  "extracted_at": "2026-11-26T10:19:30.195Z",
+  "user_unit_key": "2782b243-93d3-5a0a-a265-94cd3bd7f93e:0:user",
+  "start_key_resolved": "2782b243-93d3-5a0a-a265-94cd3bd7f93e:0:user",
+  "start_resolved_by_marker": true,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "2782b243-93d3-5a0a-a265-94cd3bd7f93e:2:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "7d32b0f8-f0fa-4ad3-934b-fc3fef84b5b9",
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "2782b243-93d3-5a0a-a265-94cd3bd7f93e:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "32509420-4e66-5185-bd30-370a66d4944c:0:user",
+          "32509420-4e66-5185-bd30-370a66d4944c:2:assistant",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:0:user",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "e9de0e28292495b85edb18d3db3a89a1b0ae743b984028110769eb0af944de03",
+          "bcc7c399610de40d35c9c1caf7cefca6fbc575231143bc793b633b5d19a8988e",
+          "8c81e1af940f668c3152f72d63f1fcb1128a9d941ef66c6822ef38bf7703355c",
+          "7ea5f57d75ddaf8b39b06c78fe5912d6ee8db80cd28965ae4e8f1f460ae53605"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "32509420-4e66-5185-bd30-370a66d4944c:0:user",
+          "32509420-4e66-5185-bd30-370a66d4944c:2:assistant",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:0:user",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "e9de0e28292495b85edb18d3db3a89a1b0ae743b984028110769eb0af944de03",
+          "bcc7c399610de40d35c9c1caf7cefca6fbc575231143bc793b633b5d19a8988e",
+          "8c81e1af940f668c3152f72d63f1fcb1128a9d941ef66c6822ef38bf7703355c",
+          "7ea5f57d75ddaf8b39b06c78fe5912d6ee8db80cd28965ae4e8f1f460ae53605"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "32509420-4e66-5185-bd30-370a66d4944c:0:user",
+          "32509420-4e66-5185-bd30-370a66d4944c:2:assistant",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:0:user",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:2:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "2782b243-93d3-5a0a-a265-94cd3bd7f93e:0:user",
+      "2782b243-93d3-5a0a-a265-94cd3bd7f93e:2:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "32509420-4e66-5185-bd30-370a66d4944c:0:user",
+          "32509420-4e66-5185-bd30-370a66d4944c:2:assistant",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:0:user",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:2:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "32509420-4e66-5185-bd30-370a66d4944c:0:user",
+          "32509420-4e66-5185-bd30-370a66d4944c:2:assistant",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:0:user",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:2:assistant"
+        ],
+        "overlap_keys": [
+          "32509420-4e66-5185-bd30-370a66d4944c:0:user",
+          "32509420-4e66-5185-bd30-370a66d4944c:2:assistant",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:0:user",
+          "2782b243-93d3-5a0a-a265-94cd3bd7f93e:2:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "units": [
+    {
+      "key": "2782b243-93d3-5a0a-a265-94cd3bd7f93e:2:assistant",
+      "role": "assistant",
+      "text": "ChatGPT 说：\n\n[BMS-CHGREC-R7|简化实施清单]\n\n本轮按用户定稿收敛，不新增库表、不做进度款归属追踪、不引入复杂退款状态机。\n\n实施目标只有三个：\n\n修正收款变更的产品金额计算。\n\n增加退款产品金额累计上限。\n\n保留现有强收规则，但确保当前变更单实收时不能被错误拦截（block）。\n\n一、最小改动文件清单\n\n根据目前已提供的代码位置，先限定以下文件，不扩散改造：\n\n文件\n\n\t\n\n修改内容\n\n\t\n\n优先级\n\n\n\n\nChangeOrderServiceImpl.java\n\n\t\n\n收款/不收款分支计算、强收校验、退款上限\n\n\t\n\nP0\n\n\n\n\nreceivables.html\n\n\t\n\n收款状态选择器联动、默认状态与金额校验\n\n\t\n\nP0\n\n\n\n\n对应 Mapper XML\n\n\t\n\n仅当现有退款累计查询需要调整时修改\n\n\t\n\nP0\n\n\n\n\n对应 Controller / DTO\n\n\t\n\n仅当现有退款金额字段传递不完整时修改\n\n\t\n\nP1\n\n\n\n\n对应单元测试\n\n\t\n\n覆盖金额计算、退款上限、强收边界\n\n\t\n\nP0\n\n已知证据位置：\n\nChangeOrderServiceImpl.java:412-438：强收后端校验。\n\nreceivables.html:481-490：前端收款状态选择器。\n\n暂时不建议修改数据库结构。\n\n二、金额字段：统一按三条分支写入\n\n沿用 R4 已确认的字段语义：\n\namount：变更业务金额，继续使用 changeAmount，不改成现金收付金额。\n\ntotalAmount：本次实际现金流金额。\n\nskuAmount：本次折后产品金额，沿用现有 pay_sku_amount 口径。\n\n1. FULL_PAYMENT：本次已收款\n\n字段\n\n\t\n\n写入值\n\n\n\n\namount\n\n\t\n\nchangeAmount\n\n\n\n\ntotalAmount\n\n\t\n\nverifiedPaidAmount\n\n\n\n\nskuAmount\n\n\t\n\nverifiedPaidAmount - nonProductAmount\n\n后端校验：\n\n𝑣\n𝑒\n𝑟\n𝑖\n𝑓\n𝑖\n𝑒\n𝑑\n𝑃\n𝑎\n𝑖\n𝑑\n𝐴\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\n≥\n𝑐\nℎ\n𝑎\n𝑛\n𝑔\n𝑒\n𝑆\n𝑘\n𝑢\n𝐴\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\nverifiedPaidAmount≥changeSkuAmount\n\n这里 changeSkuAmount 是原折扣理论产品额。\n\n注意：不能再要求 verifiedPaidAmount == changeAmount，因为变更业务金额与实际收款金额不是同一个口径。\n\n2. NO_PAYMENT：本次未收款\n\n字段\n\n\t\n\n写入值\n\n\n\n\namount\n\n\t\n\nchangeAmount\n\n\n\n\ntotalAmount\n\n\t\n\n0\n\n\n\n\nskuAmount\n\n\t\n\nchangeSkuAmount\n\n保持原逻辑：\n\n不产生本次实收。\n\n不修改原来的产品额计算。\n\n后续由项目列表「收进度款」处理。\n\n不因本次变更单未收款而提前将理论金额记为实际现金流。\n\n3. REFUND：本次退款\n\n退款产品金额：\n\n𝑟\n𝑒\n𝑓\n𝑢\n𝑛\n𝑑\n𝑆\n𝑘\n𝑢\n=\n𝑟\n𝑒\n𝑓\n𝑢\n𝑛\n𝑑\n𝑇\n𝑜\n𝑡\n𝑎\n𝑙\n−\n𝑟\n𝑒\n𝑓\n𝑢\n𝑛\n𝑑\n𝑁\n𝑜\n𝑛\n𝑃\n𝑟\n𝑜\n𝑑\n𝑢\n𝑐\n𝑡\n𝐴\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\nrefundSku=refundTotal−refundNonProductAmount\n\n字段\n\n\t\n\n写入值\n\n\n\n\namount\n\n\t\n\nchangeAmount（保持原变更业务金额）\n\n\n\n\ntotalAmount\n\n\t\n\n-refundTotal\n\n\n\n\nskuAmount\n\n\t\n\n-refundSku\n\n例如退款总额1,200元，非产品费用退款200元：\n\n字段\n\n\t\n\n金额\n\n\n\n\namount\n\n\t\n\n原变更业务金额\n\n\n\n\ntotalAmount\n\n\t\n\n-1,200\n\n\n\n\nskuAmount\n\n\t\n\n-1,000\n\n退款产品金额的累计上限：\n\n∑\n𝑟\n𝑒\n𝑓\n𝑢\n𝑛\n𝑑\n𝑆\n𝑘\n𝑢\n≤\n𝑎\n×\n𝑟\n∑refundSku≤a×r\n\n其中：\n\na：产品原价。\n\nr：签约折扣。\n\nrefundSku：本次实际退款产品金额，使用正数参与上限比较。\n\n这里不再要求退款产品额达到理论变更额。\n\n三、最小文件修改清单\nP0：ChangeOrderServiceImpl.java\n\n这是主要修改文件。\n\n修改1：收款金额校验\n\n找到现有实收金额与变更金额比较的旧校验。\n\n放宽：\n\n删除 verifiedPaidAmount == changeAmount 这种等额限制。\n\n改为 verifiedPaidAmount >= changeSkuAmount。\n\n产品金额仍按实收减非产品费用。\n\n不除以 skuRate。\n\n修改2：强收规则\n\n保留原有两条拦截条件：\n\n条件\n\n\t\n\nNO_PAYMENT\n\n\t\n\nFULL_PAYMENT\n\n\n\n\n理论额绝对值超过合同额10%\n\n\t\n\nblock\n\n\t\n\n放行\n\n\n\n\n购销全款合同且变更额非零\n\n\t\n\nblock\n\n\t\n\n放行\n\n\n\n\n售后单\n\n\t\n\n原例外\n\n\t\n\n原例外\n\n关键要求\n\n后端强收判断必须限定在 payType=none 分支。\n\n不能出现强收校验对当前变更单实收也执行 block 的情况。\n\n修改3：退款累计上限\n\n使用现有退款记录查询累计退款产品金额：\n\nJava\nBigDecimal refundProductLimit =\n    productOriginalPrice.multiply(signingDiscount);\n\nBigDecimal refundedProductAmount =\n    queryExistingRefundProductAmount(...);\n\nBigDecimal currentRefundProductAmount =\n    refundTotal.subtract(refundNonProductAmount);\n\nif (refundedProductAmount.add(currentRefundProductAmount)\n        .compareTo(refundProductLimit) > 0) {\n    throw new BusinessException(\"累计退款产品金额超过原购买产品金额\");\n}\n\n注意：\n\n历史退款金额统一取正数累计。\n\n当前退款金额也取正数参与比较。\n\n写入 skuAmount 时再转成负数。\n\n只统计已经成功生效的退款记录。\n\n不允许把当前待保存记录重复计入历史累计。\n\n不增加退款专用新表。\n\nP0：receivables.html\n\n修改 481-490 附近的选择器联动。\n\n要求：\n\n大额变更隐藏未收款选项。\n\n购销全款合同隐藏未收款选项。\n\n售后单保留原例外。\n\n正常变更保留已收款、未收款选择。\n\n选择已收款时，必须录入真实收款金额。\n\n默认 checked 不能替代真实收款金额校验。\n\n前端隐藏仅负责交互，后端仍然执行强收校验。\n\nP0：现有 Mapper XML\n\n仅修改退款累计查询所需的 SQL。\n\n优先复用现有变更单、退款记录及 pay_sku_amount。\n\n要求按原购买产品维度累计成功退款的产品金额，不能把普通收款记录或未成功退款的记录混入。\n\n如果现有数据无法区分退款记录，应先核实现有业务标识，不要擅自将普通负数变更当成退款。\n\nP1：Controller / DTO\n\n仅检查以下字段是否已经传递：\n\n产品原价 a\n\n签约折扣 r\n\n本次退款总额\n\n本次退款非产品费用\n\n如果现有对象已经包含，不修改接口。\n\n四、旧校验放宽清单\n\n旧规则\n\n\t\n\nR7处理\n\n\n\n\n实收必须等于 changeAmount\n\n\t\n\n删除等额限制\n\n\n\n\n实收必须大于等于理论产品额\n\n\t\n\n保留，理论额使用 changeSkuAmount\n\n\n\n\n不收款时按实收计算产品额\n\n\t\n\n恢复原理论额逻辑\n\n\n\n\n大额变更禁止未收款\n\n\t\n\n保留\n\n\n\n\n全款合同禁止未收款\n\n\t\n\n保留\n\n\n\n\n售后单强收例外\n\n\t\n\n保留\n\n\n\n\n退款必须达到理论变更产品额\n\n\t\n\n废除\n\n\n\n\n退款累计不得超过原购买产品额\n\n\t\n\n新增\n\n\n\n\n当前变更单 FULL_PAYMENT 被强收规则拦截\n\n\t\n\n必须修复\n\n五、必测回归清单\n建议作为开发验收标准\n\n回归验收进度\n\n0/17\n\n1. 正向收款：实收等于理论额\n\nFULL_PAYMENT正常保存，skuAmount正确\n\n2. 正向收款：实收大于理论额\n\n允许保存，按实收计算产品额\n\n3. 正向收款：实收小于理论额\n\n后端拒绝\n\n4. 普通变更：未收款\n\nNO_PAYMENT正常保存，totalAmount=0\n\n5. 大额变更：未收款\n\n后端拒绝\n\n6. 大额变更：已收款\n\n正常保存，不得block\n\n7. 购销全款：未收款\n\n后端拒绝\n\n8. 购销全款：已收款\n\n正常保存，不得block\n\n9. 售后单\n\n保持原例外行为\n\n10. 退款：首次部分退款\n\n正常保存，负数记账\n\n11. 退款：多次部分退款\n\n累计不超过a×r时允许\n\n12. 退款：累计恰好达到a×r\n\n允许\n\n13. 退款：累计超过a×r\n\n后端拒绝\n\n14. 退款：非产品费用\n\ntotalAmount与skuAmount拆分正确\n\n15. 公司承担：理论产品额为零\n\n不产生虚假产品收款\n\n16. 重复提交退款\n\n不得重复累计或超额退款\n\n17. 历史普通变更记录\n\n不能误计入退款累计\n\n六、最终交付要求\n\n开发完成后，要求提供：\n\n修改文件清单及 Git commit SHA。\n\n修改前后金额计算对照。\n\n旧校验删除、放宽、保留的逐项证据。\n\n以上回归测试结果。\n\n确认 FULL_PAYMENT 不再被强收规则误拦截。\n\n明确不做：\n\n不新增数据库表。\n\n不做进度款与变更单的分摊追踪。\n\n不新增复杂退款状态机。\n\n不重构现有项目大池子。\n\n不修改与本次规则无关的提成、审批及订单流程。\n\nR7 最终实施原则：收款按实收、未收款按理论额、退款按原购买折后产品金额累计封顶。强收只拦截不收款，不拦截当前变更单正常实收。\n\n以上是实施规格，不是已完成代码核验；具体退款历史查询必须以现有数据标识为准。",
+      "text_sha256": "7ea5f57d75ddaf8b39b06c78fe5912d6ee8db80cd28965ae4e8f1f460ae53605",
+      "size_bytes": 8453,
+      "assistant_uuid": "7d32b0f8-f0fa-4ad3-934b-fc3fef84b5b9"
+    }
+  ]
+}

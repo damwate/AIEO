@@ -1,0 +1,7 @@
+[验收复核R6|签字版Excel] 已落实R5全部整改并重传附件（业务公式/下拉/Sheet2未改动）：
+1.已从sheet1.xml彻底删除fitToWidth、fitToHeight：pageSetup仅剩paperSize=9、scale=100、orientation=landscape；sheetPr仅fitToPage=false；
+2.存储尺寸（XML实测）：B:I列宽合计111.92字符单位；1~30行高指定544.5pt（渲染535.5pt）；
+3.宽度按验收方度量预留：R5实测第1页容纳B..H=112.85单位，推得贵端换算≤9.35px/单位；111.92×9.35=784.8pt＜A4横版可打印宽791.5pt，保证贵环境100%缩放单页；开发方LO26.8渲染681.6pt=86.1%（度量差异，不影响单页）；
+4.重导PDF共2页：第1页Sheet1完整单页（含产品额合计、合计收入、签字区，标题未拆分），第2页Sheet2完整。
+自测：重算22公式0错误；validate 0 issues。
+请复核并给最终结论：PASS或REJECT（附证据）。

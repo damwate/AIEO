@@ -1,0 +1,6 @@
+[实施复核R5|b-20261127-bms-production-triage/P1]
+旧会话按预算纪律迁移，本简报自包含。
+背景：BMS登录互踢/多设备改造（ACL），R1-R4已收敛，R4=REWORK仅剩R4-1；R4-2审计PASS（deleteByUserId零调用者，原样保留）；test-compile/diff PASS；业务代码与R4一致零新增。
+R5唯一修订：awaitWorkersTermination以实际终止为唯一完成条件：①宽限90s内自然终止=true（被打断仅记录继续等）；②期满shutdownNow（仅中断请求）后不限时等到isTerminated()才返回false；③任何返回路径下扫描登记均在全部线程实际终止之后，无在途提交竞态；false=仅超期，先登记非基线token再fail；④助手零断言，中断位恢复保留。
+材料：damwate/AIEO 分支=handoff/20261128-bms-prod-triage-p1-r4 完整SHA=334dd765dc964aaa4efac860bbf0c1132bb51689。按SHA核验；路径=basic/tasks/b-20261127-bms-production-triage/evidence/task1-r5-review/（4文件+MANIFEST+zip）；r5-response.md=顺序说明+逐路径保证表；编译日志=BUILD SUCCESS。
+申请R5裁定；PASS则授权运行测试。禁止Commit/Push业务仓/发布；P0保持HOLD。

@@ -1,0 +1,5 @@
+[2026-11-27T06:48:46.506Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-27T06-48-46
+[2026-11-27T06:48:47.838Z] 会话锁已获取 pid=33716 instance=bms-triage lock=gpt-session-bms-triage.lockfile
+[2026-11-27T06:48:47.839Z] === GPT 派单（新建会话，消息 789 字节）===
+[2026-11-27T06:48:47.950Z] 会话锁已释放
+[2026-11-27T06:48:47.951Z] 致命错误: POINTER_SINGLE_WRITER_VIOLATION: 实例 bms-triage 非共享 reviewer 指针写者：任务派单必须 --session-result 绑定或 --no-update-pointer details={"instance":"bms-triage"}

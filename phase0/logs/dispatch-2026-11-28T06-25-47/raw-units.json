@@ -1,0 +1,94 @@
+{
+  "format_version": "1.1",
+  "extracted_at": "2026-11-28T06:28:45.798Z",
+  "user_unit_key": "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:0:user",
+  "start_key_resolved": "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:0:user",
+  "start_resolved_by_marker": true,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:2:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "8523dab8-9aac-46b9-a77e-15aa099eb8ce",
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:0:user",
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "ff6d1c43037e7a485896a2775e3e580853255c667f70edf219551d7a73def874",
+          "7ca5ce962a0aff7e0e645718f3ccd86069568ac63d8e2c82f2600ea54cce0e20"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:0:user",
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "ff6d1c43037e7a485896a2775e3e580853255c667f70edf219551d7a73def874",
+          "7ca5ce962a0aff7e0e645718f3ccd86069568ac63d8e2c82f2600ea54cce0e20"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:0:user",
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:2:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:0:user",
+      "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:2:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:0:user",
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:2:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:0:user",
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:2:assistant"
+        ],
+        "overlap_keys": [
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:0:user",
+          "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:2:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "units": [
+    {
+      "key": "cafe4ab6-9c6e-5b0e-b6d7-a59de65f4a3b:2:assistant",
+      "role": "assistant",
+      "text": "ChatGPT 说：\n实施授权裁定｜qywx fixture 自建自清｜P1\n\n授权通过 附实施验收约束\n\n裁定：批准实施。\n\nR1→R9 方案审查已经收敛，R9 终审 PASS。现在用户已另行提出明确的实施授权申请，满足方案终审提出的授权前置条件。\n\n本次授权不是重新设计方案，而是将已经冻结的 B 方案转入实施阶段。\n\n授权基线：\n\n仓库：damwate/AIEO\n\n分支：handoff/20261128-bms-prod-triage-p1-r4\n\n完整 SHA：5f1bfe817ae74824352339d9f6f081dcb99b3cb0\n\n方案：fixture-plan.md\n\n方案终审：R9 PASS，reply SHA256=f230f10a5f4a47419bae421899b4add1a4127a439bb3764408e540eb782408b0\n\n授权范围严格限定为：\n\n修改 worktree 中的 MultiDeviceLoginIntegrationTest.java。\n\n按冻结方案实施双锁、锁连接 L、严格前缀预检和异常安全清理。\n\n重跑测试。\n\n收集证据并完成实施验收。\n\n一、不可突破的实施边界\n\n项目\n\n\t\n\n裁定\n\n\n\n\n修改范围\n\n\t\n\n仅 MultiDeviceLoginIntegrationTest.java\n\n\n\n\n业务代码\n\n\t\n\n禁止修改\n\n\n\n\n生产配置\n\n\t\n\n禁止修改\n\n\n\n\n业务断言\n\n\t\n\n原样保留\n\n\n\n\n数据删除\n\n\t\n\n禁止物理 DELETE\n\n\n\n\n1062 冲突\n\n\t\n\n原样失败，不重试、不换身份\n\n\n\n\n双锁机制\n\n\t\n\n必须按冻结方案实现\n\n\n\n\nmain 合并\n\n\t\n\n不授权\n\n\n\n\n生产发布\n\n\t\n\n不授权\n\n二、实施过程中必须重点核验\n\n双锁生命周期：文件锁以 user.home 为锚点，MySQL GET_LOCK 由独立连接 L 持有；任何获取失败均 fail-closed。\n\n破坏性操作：测试自有 INSERT、残留清理、token 吊销、用户逻辑删除和验证均使用锁连接 L。\n\n异步线程终止：必须检查实际 awaitWorkersTermination 代码。shutdownNow() 不代表线程已经终止，必须等到 isTerminated()，否则不得释放文件锁。\n\n异常清理：部分初始化、测试失败、清理失败、释锁失败均必须留下独立证据，不允许吞异常。\n\n清理语义：用户和 token 均逻辑删除，必须验证数据库实际状态。\n\n三、最终验收标准\n必须全部满足\n\n验收项目\n\n\t\n\n通过条件\n\n\n\n\n集成测试\n\n\t\n\n5/5 PASS\n\n\n\n\n单元测试\n\n\t\n\nUserTokenTest PASS\n\n\n\n\nToken\n\n\t\n\n本轮产生的 token 全部吊销\n\n\n\n\nFixture\n\n\t\n\n用户存在且 is_deleted=1\n\n\n\n\n原有数据\n\n\t\n\n无非预期变化\n\n\n\n\n锁机制\n\n\t\n\n全生命周期有效，正常释锁\n\n\n\n\n异步线程\n\n\t\n\n所有工作线程实际终止\n\n\n\n\n清理验证\n\n\t\n\n全部通过，无未解释残留\n\n任何一项失败，整体不得判定 PASS。\n\n四、实施完成后的交付要求\n\n要求实施方提供：\n\n修改前后文件及 SHA256。\n\n完整 diff，证明仅修改授权文件。\n\n双锁获取、持有、释放证据。\n\n异步线程终止证据。\n\n测试运行完整日志和退出码。\n\n数据库 pre/post 对账。\n\nFixture、Token 清理结果。\n\n最终实施验收结论。\n\n最终裁定：批准实施，状态为 AUTHORIZED。\n\n本次只授予实施、测试重跑和验收权限。实施完成后必须另行提交验收材料，由我独立复核；验收通过也不自动获得 main 合并或生产发布权限。\n\n方案 R9 的冻结设计不再重开。实施过程中发现冻结设计与实际代码不一致，立即停止并申请裁定，不得自行变更设计。",
+      "text_sha256": "7ca5ce962a0aff7e0e645718f3ccd86069568ac63d8e2c82f2600ea54cce0e20",
+      "size_bytes": 3259,
+      "assistant_uuid": "8523dab8-9aac-46b9-a77e-15aa099eb8ce"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "recollection": true,
+  "driver": "recoll_fixtureplan_r1.mjs (derived from recoll_cdrive_r1.mjs, L-018 三参数核对)",
+  "remediation": "归属校验型定位（标记文本唯一+最后user断言+前轮reply SHA排除），reload 先行，未重发任何消息",
+  "reference_failed_dispatch_dir": "D:/AIEO/phase0/logs/dispatch-2026-11-28T05-29-11",
+  "conversation_url": "https://chatgpt.com/c/6b0a651f-75d8-83ea-8b19-6ba477173f3c",
+  "sent_user_unit_key_reported": "fallback-turn-0:0:user",
+  "located_user_unit_key": "5d35147a-a632-5d6e-8bd9-a3200ccce04c:0:user",
+  "assistant_uuid": "96c1af86-cbd8-4657-b497-8ac7d1e7e36d",
+  "unit_keys": [
+    "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant"
+  ],
+  "unit_count": 1,
+  "reply_bytes": 3753,
+  "reply_sha256": "39f80914258570d2137efc92775a314c774c8647f60d47075d0ff8a5b2784ece",
+  "checks": {
+    "final_stop_button_not_visible": true,
+    "tail_is_assistant": true,
+    "dil_uuid_present": true,
+    "uuid_stable": true,
+    "stable_unit_read": true,
+    "target_range_materialized": true,
+    "not_prev_reply_sha": true
+  },
+  "stability": {
+    "stable": true,
+    "interval_ms": 3551,
+    "checks": {
+      "interval_at_least_3000ms": true,
+      "first_range_complete": true,
+      "second_range_complete": true,
+      "unit_key_list_equal": true,
+      "unit_count_equal": true,
+      "unit_text_hashes_equal": true,
+      "assistant_uuid_present": true,
+      "assistant_uuid_stable": true,
+      "next_user_boundary_stable": true,
+      "range_end_reason_stable": true
+    },
+    "first": {
+      "read_started_at": "2026-11-28T05:32:42.116Z",
+      "read_finished_at": "2026-11-28T05:32:42.660Z",
+      "unit_keys": [
+        "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant",
+          "sha256": "39f80914258570d2137efc92775a314c774c8647f60d47075d0ff8a5b2784ece",
+          "size_bytes": 3753
+        }
+      ],
+      "assistant_uuid": "96c1af86-cbd8-4657-b497-8ac7d1e7e36d",
+      "next_user_unit_key": null,
+      "start_key_resolved": "5d35147a-a632-5d6e-8bd9-a3200ccce04c:0:user",
+      "start_resolved_by_marker": false,
+      "range_end_reason": "DOM_BOTTOM"
+    },
+    "second": {
+      "read_started_at": "2026-11-28T05:32:45.667Z",
+      "read_finished_at": "2026-11-28T05:32:46.200Z",
+      "unit_keys": [
+        "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant",
+          "sha256": "39f80914258570d2137efc92775a314c774c8647f60d47075d0ff8a5b2784ece",
+          "size_bytes": 3753
+        }
+      ],
+      "assistant_uuid": "96c1af86-cbd8-4657-b497-8ac7d1e7e36d",
+      "next_user_unit_key": null,
+      "start_key_resolved": "5d35147a-a632-5d6e-8bd9-a3200ccce04c:0:user",
+      "start_resolved_by_marker": false,
+      "range_end_reason": "DOM_BOTTOM"
+    }
+  },
+  "extracted_at": "2026-11-28T05:32:46.203Z",
+  "artifacts": {
+    "reply": "D:\\AIEO\\phase0\\logs\\recoll-fixtureplan-r2\\reply.txt",
+    "raw_units": "D:\\AIEO\\phase0\\logs\\recoll-fixtureplan-r2\\raw-units.json"
+  }
+}

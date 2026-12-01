@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-29T09:26:31.494Z",
+  "outcome": "failure_created_pages_closed",
+  "before": [
+    {
+      "id": "F36A1FC4F3A43386B39C6F99F3B5FCD7",
+      "url": "https://chatgpt.com/"
+    }
+  ],
+  "exit_before_disposal": [
+    {
+      "id": "F36A1FC4F3A43386B39C6F99F3B5FCD7",
+      "url": "https://chatgpt.com/c/6b0bd3b4-6a10-83ee-a7ad-e69a02aecf15"
+    }
+  ],
+  "exit_after_disposal": [
+    {
+      "id": "F36A1FC4F3A43386B39C6F99F3B5FCD7",
+      "url": "https://chatgpt.com/c/6b0bd3b4-6a10-83ee-a7ad-e69a02aecf15"
+    }
+  ],
+  "created_pages": 0,
+  "disposal": "发送前失败：仅关闭本次自建页；既有页零触碰（exit_before/exit_after 对照=值守页零关闭证明）",
+  "error": "附件挂载未验证（form 内未见文件名 chip），STOP"
+}

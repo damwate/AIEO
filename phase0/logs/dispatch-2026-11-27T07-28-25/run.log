@@ -1,0 +1,13 @@
+[2026-11-27T07:28:25.097Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-27T07-28-25
+[2026-11-27T07:28:26.007Z] 会话锁已获取 pid=36916 instance=bms-erf lock=gpt-session-bms-erf.lockfile
+[2026-11-27T07:28:26.007Z] === GPT 派单（已有会话，消息 676 字节）===
+[2026-11-27T07:28:26.414Z] [instance] 端口沿用注册表登记: instance=bms-erf port=9303
+[2026-11-27T07:28:26.530Z] [instance] 实例域就绪: instance=bms-erf port=9303 profile=gpt-poc-bms-erf lock=gpt-session-bms-erf.lockfile
+[2026-11-27T07:28:27.573Z] [instance] 清理本实例 Chrome：own=0 foreign(不动)=19 remaining=0
+[2026-11-27T07:28:30.122Z] Chrome 已启动 pid=40840 port=9303
+[2026-11-27T07:28:31.108Z] [tab-hygiene] 选页: 复用既有页#0（既有 1 页）；自建页注册 0 页；既有会话 UUID 0 个
+[2026-11-27T07:28:31.109Z] [tab-hygiene] attach 前页清单 1 页
+[2026-11-27T07:28:34.304Z] 会话就绪: https://chatgpt.com/c/6b0928b8-6454-83ec-a62c-eb7ff2e8e8cb
+[2026-11-27T07:28:39.339Z] [dispatch] 基线尾部: {"role":"assistant","key":"24b1cd95-2b24-5757-9c2d-6de137b44271:2:assistant","assistantUuid":"7591718b-2e2b-4ad2-820b-5b0d0389535c"}
+[2026-11-27T07:28:39.495Z] 会话锁已释放
+[2026-11-27T07:28:39.495Z] 致命错误: Composer 非空，STOP

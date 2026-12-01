@@ -1,0 +1,6 @@
+[BMS-CHGREC-R3|产品额方向纠错]
+R2已收。关键冲突：SchemeServiceImpl:437中changeSkuAmount=报价原价×skuRate+discountPrice；skuRate=合同折后产品额/报价原价（ProjectController:806-811，<1），故现有产品额已是折后额，doc03/pay_sku_amount也按折后。R1/R2用(实收−非产品费)/skuRate反算得原价额，实收变少反而产品额变大。
+请裁定：
+A "等价产品额"应=实收−非产品费（折后口径），还是(实收−非产品费)/skuRate（原价口径）？
+B 若取原价，与skuAmount/pay_sku_amount口径如何兼容、避免提成虚高？是否必须新字段隔离？
+C 若取折后，skuRateSnapshot是否仅作核对不参与计算？

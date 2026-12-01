@@ -1,0 +1,94 @@
+{
+  "format_version": "1.1",
+  "extracted_at": "2026-11-27T18:34:08.154Z",
+  "user_unit_key": "bde49abe-cab5-5265-8467-d57af8b4d50b:0:user",
+  "start_key_resolved": "bde49abe-cab5-5265-8467-d57af8b4d50b:0:user",
+  "start_resolved_by_marker": false,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "bde49abe-cab5-5265-8467-d57af8b4d50b:2:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "adb9cf18-3df9-4c2a-b51b-bdfe4cc6901a",
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "bde49abe-cab5-5265-8467-d57af8b4d50b:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:0:user",
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "997d34b808d44ad6591b88401bf0161e3903a9f87a8ded26aa055a6b15660084",
+          "9dc2f4df2f5189765f284b215d9d5de47e1aa05a6293f5da7125e77a62e887ab"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:0:user",
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "997d34b808d44ad6591b88401bf0161e3903a9f87a8ded26aa055a6b15660084",
+          "9dc2f4df2f5189765f284b215d9d5de47e1aa05a6293f5da7125e77a62e887ab"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:0:user",
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:2:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "bde49abe-cab5-5265-8467-d57af8b4d50b:0:user",
+      "bde49abe-cab5-5265-8467-d57af8b4d50b:2:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:0:user",
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:2:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:0:user",
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:2:assistant"
+        ],
+        "overlap_keys": [
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:0:user",
+          "bde49abe-cab5-5265-8467-d57af8b4d50b:2:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "units": [
+    {
+      "key": "bde49abe-cab5-5265-8467-d57af8b4d50b:2:assistant",
+      "role": "assistant",
+      "text": "ChatGPT 说：\nWin11 C盘清理决策方案\n\n先给结论：不建议通过卸载 WSL、删除软件目录或强行压缩分页文件来换空间。优先处理可恢复空间、系统休眠文件、分页文件位置，以及软件数据迁移。\n\n你目前的情况：\n\nC盘总容量\n\n149 GB\n\n剩余空间\n\n4.3 GB\n\n已使用\n\n145 GB\n\n已用比例\n\n97.1%\n\n当前属于需要立即处理的低剩余空间状态。\n\n我的目标建议：\n\n第一阶段：恢复到至少 20GB 可用空间。\n\n第二阶段：争取恢复到 30～40GB。\n\n第三阶段：把长期增长的数据从 C 盘迁移到 D 盘。\n\n一、六项问题的决策总表\n\n项目\n\n\t\n\n我的建议\n\n\t\n\n风险\n\n\n\n\nWSL 6.4GB\n\n\t\n\n保留，先清理 Linux 内部，再 compact\n\n\t\n\n低\n\n\n\n\nhiberfil 6.4GB\n\n\t\n\n不用休眠就关闭\n\n\t\n\n低至中\n\n\n\n\npagefile 18.5GB\n\n\t\n\n优先迁移 D 盘，不建议直接限 8GB\n\n\t\n\n中\n\n\n\n\nWPS 双版本\n\n\t\n\n官方卸载旧版，再清残留\n\n\t\n\n中\n\n\n\n\n微信 QQ 8.6GB\n\n\t\n\n通过软件设置迁移 D 盘\n\n\t\n\n中\n\n\n\n\n零风险清单\n\n\t\n\n分批清理，先检查再删除\n\n\t\n\n低\n\n特别提醒：你现在 C 盘只剩 4.3GB，暂时不要同时执行多个系统级操作。先恢复空间，再做迁移。\n\n二、WSL Ubuntu-24.04：6.4GB，保留还是卸载？\n建议保留并压缩\n\n不要直接 unregister。\n\nwsl --unregister Ubuntu-24.04 会注销发行版并删除它的 Linux 文件系统，包括：\n\nLinux 安装的软件包；\n\n/home 下的代码、项目和配置；\n\nDocker/开发环境相关数据（如果存放在该发行版）；\n\n数据库、SSH 密钥等。\n\n这不是压缩命令，而是删除整个发行版。\n\n推荐方案：清理 Linux + 压缩 VHDX\n\n第一步，在 PowerShell 中检查：\n\npowershell\nwsl -l -v\nwsl -d Ubuntu-24.04\n\n进入 Ubuntu 后执行：\n\nBash\ndf -h\nsudo apt clean\nsudo apt autoremove --purge -y\nsudo fstrim -av\n\n说明：\n\napt clean：清理下载的软件包缓存。\n\nautoremove：清理不再需要的依赖。\n\nfstrim：向虚拟磁盘报告可释放的块。\n\n不要直接删除 /var、/usr、/home 下不认识的目录。\n\n第二步，退出 Linux，关闭 WSL：\n\npowershell\nwsl --shutdown\n\n第三步，找到真实 VHDX 路径：\n\npowershell\n$base = (Get-ChildItem HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Lxss |\n    Where-Object {\n        $_.GetValue(\"DistributionName\") -eq \"Ubuntu-24.04\"\n    }).GetValue(\"BasePath\")\n\n$vhd = Join-Path $base \"ext4.vhdx\"\n\n$vhd\nGet-Item $vhd | Select-Object FullName, Length\n\n第四步，先备份，再压缩。\n\n建议把 VHDX 备份到 D 盘，确保有足够空间。然后在管理员 PowerShell 中执行：\n\npowershell\nOptimize-VHD -Path $vhd -Mode Full\n\n前提是安装了 Hyper-V PowerShell 模块，并且 VHDX 已经完全卸载。Optimize-VHD 的 Full 模式用于回收未使用块。\nMicrosoft Learn\n+1\n\n如果提示找不到 Optimize-VHD，不要随意安装第三方磁盘工具，可以使用 Windows 自带 DiskPart 的 compact vdisk 方案。\n\n纯文本\ndiskpart\nselect vdisk file=\"C:\\实际路径\\ext4.vhdx\"\ncompact vdisk\nexit\n\n执行前必须确认 VHDX 已关闭、未挂载。\n\n我的判断： 6.4GB 不算特别大的文件。压缩收益取决于 Linux 内部真实使用量，不保证能回收全部 6.4GB。先检查 df -h，再决定是否值得折腾。\n\n三、hiberfil.sys：6.4GB，是否关闭？\n建议优先处理\n\n如果你平时不使用 Windows 休眠，建议关闭。\n\n管理员 CMD：\n\ncmd\npowercfg /h off\n\n预计回收约 6.4GB。\n\n关闭后的影响\n\n功能\n\n\t\n\n影响\n\n\n\n\n普通睡眠\n\n\t\n\n通常不受影响\n\n\n\n\n休眠\n\n\t\n\n不可用\n\n\n\n\n混合睡眠\n\n\t\n\n不可用\n\n\n\n\n快速启动\n\n\t\n\n不可用\n\n\n\n\n正常关机\n\n\t\n\n不受影响\n\n\n\n\n正常重启\n\n\t\n\n不受影响\n\n其中最值得注意的是快速启动。关闭休眠会同时关闭依赖休眠文件的快速启动功能。\n\n如果你希望保留快速启动，可以先尝试缩小休眠文件：\n\ncmd\npowercfg /h /type reduced\n\nReduced 模式只保留快速启动，不支持完整休眠，默认文件规模约为物理内存的 20%，而 Full 模式默认约为 40%。\nMicrosoft Learn\n+1\n\n查看当前状态：\n\ncmd\npowercfg /a\n我的建议\n\n台式机、平时只关机或睡眠：直接 /h off。\n\n笔记本、依赖快速启动：先用 reduced。\n\n经常需要休眠恢复工作现场：保留 Full。\n\n如果不确定，先使用 Reduced，观察一段时间再决定。\n\n四、pagefile.sys：18.5GB，迁移还是限 8GB？\n不建议直接限 8GB\n\n我倾向于：迁移到 D 盘，采用系统管理大小，而不是直接限制为 8GB。\n\n原因是 pagefile 不仅是内存不足时的后备空间，也参与系统提交内存管理和崩溃转储。\n\nWindows 会根据内存提交量、物理内存和崩溃转储设置动态调整分页文件。直接限 8GB，可能造成内存提交上限不足，甚至影响故障转储。\nMicrosoft Learn\n+1\n\n推荐配置\n\n位置\n\n\t\n\n建议\n\n\n\n\nC盘\n\n\t\n\n1～2GB 固定，仅在确认转储配置允许后采用\n\n\n\n\nD盘\n\n\t\n\n系统管理的大小\n\n\n\n\n8GB 固定上限\n\n\t\n\n不推荐\n\n\n\n\n完全关闭分页文件\n\n\t\n\n不推荐\n\n如果需要完整内存转储，C 盘分页文件还需要满足完整转储的容量要求，因此不能直接照搬上述 1～2GB 配置。\n\n操作步骤\n\nWin + R\n\n输入：\n\n纯文本\nsysdm.cpl\n\n高级 → 性能 → 设置\n\n高级 → 虚拟内存 → 更改\n\n取消勾选「自动管理所有驱动器的分页文件大小」\n\n选择 D 盘 → 系统管理的大小 → 设置\n\n选择 C 盘，按实际崩溃转储要求设置。\n\n确认后重启。\n\n重启后检查：\n\npowershell\nGet-CimInstance Win32_PageFileUsage |\n    Select-Object Name, AllocatedBaseSize, CurrentUsage, PeakUsage\n\n另外检查：\n\npowershell\nGet-CimInstance Win32_ComputerSystem |\n    Select-Object TotalPhysicalMemory, AutomaticManagedPagefile\n\n特别提醒： D 盘剩余 110GB，足够作为分页文件的主要位置，但要确认 D 盘是本地固定磁盘，不是移动硬盘、网络盘或经常断开的分区。\n\n五、WPS 双版本约 6GB：旧版怎么清干净？\n先卸载，后清残留\n\n不建议直接删除 WPS 安装目录，也不要直接删除整个 AppData 下的 Kingsoft 文件夹。\n\n因为 WPS 的程序文件、用户模板、个人配置、云同步缓存可能混在一起。\n\n第一步：确认安装版本\n\n管理员 PowerShell：\n\npowershell\n$keys = @(\n \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*\",\n \"HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*\",\n \"HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*\"\n)\n\nGet-ItemProperty $keys -ErrorAction SilentlyContinue |\nWhere-Object {\n    $_.DisplayName -match \"WPS|Kingsoft\"\n} |\nSelect-Object DisplayName, DisplayVersion, InstallLocation, UninstallString\n\n记录两个版本的安装路径、版本号。\n\n第二步：卸载旧版\n\n优先：\n\n纯文本\nWin + R\nappwiz.cpl\n\n找到旧版本 WPS，使用系统卸载程序卸载。\n\n如果新旧版本共用一个卸载入口，不要贸然卸载，先确认卸载入口对应的实际版本。\n\n第三步：清理残留\n\n先检查以下目录：\n\n纯文本\nC:\\Program Files\\Kingsoft\nC:\\Program Files (x86)\\Kingsoft\nC:\\ProgramData\\Kingsoft\n%LOCALAPPDATA%\\Kingsoft\n%APPDATA%\\Kingsoft\n\n注意：\n\n安装目录：确认属于旧版后才删除。\n\nProgramData：可能有新旧版本共享组件。\n\nAppData：可能有用户配置、模板、自动恢复文档、登录状态。\n\n不要删除仍被新版使用的公共组件。\n\n建议保留用户模板、个人词典、自定义配置和未同步文档。\n\n我的判断\n\n先通过卸载程序解决旧版，重启后再检查磁盘空间。\n\n如果旧版卸载后还剩 1～2GB，可以逐目录核实。不要为了回收空间使用来历不明的 WPS 清理工具。\n\n六、微信 QQ 记录 8.6GB：迁移 D 盘\n值得迁移，长期收益较高\n\n这是我认为最应该做的长期优化之一。\n\n腾讯软件的数据会持续增长，尤其是图片、视频、文件和聊天附件。\n\n1. 微信\n\n优先使用微信自身的存储管理功能。\n\n大致路径：\n\n纯文本\n微信 PC版\n→ 左下角菜单\n→ 设置\n→ 文件管理\n→ 更改\n\n把文件保存位置设置为：\n\n纯文本\nD:\\TencentData\\WeChat\n\n具体菜单名称可能随微信版本变化。\n\n推荐步骤：\n\n确认聊天记录已经同步或完成备份。\n\n修改文件存储位置。\n\n退出微信。\n\n按微信自身迁移提示迁移文件。\n\n重新启动微信。\n\n检查历史图片、文件能否正常打开。\n\n确认新目录持续增长后，再清理旧缓存。\n\n注意：微信文件存储位置和聊天记录数据库并不一定是同一目录。\n\n不要直接剪切整个 WeChat Files 文件夹后建立符号链接，也不要删除旧目录来测试。数据库、索引、文件引用可能因此失效。\n\n2. QQ\n\nQQ 同样建议通过软件设置修改文件保存位置。\n\n例如：\n\n纯文本\nD:\\TencentData\\QQ\n\n重点检查：\n\n文件接收目录；\n\n图片、视频缓存；\n\n聊天记录保存位置；\n\n下载目录。\n\n不同版本 QQ 的配置入口可能不同。\n\n3. 迁移后的目录规划\n\nD盘建议目录结构\n\nD:\\TencentData\n\nWeChat\n\nQQ\n\nBackup\n\n不要把聊天记录备份和日常运行目录混在一起。\n\n迁移完成后，建议额外做一次重要聊天记录备份。\n\n七、你已确定的零风险清理清单：逐项复核\n\n这里我稍微调整一下分类：有些操作属于低风险，但并非绝对零风险。尤其是 updater pending 和企业微信旧版文件。\n\n项目\n\n\t\n\n预计空间\n\n\t\n\n风险判断\n\n\t\n\n建议\n\n\n\n\n回收站\n\n\t\n\n1.7GB\n\n\t\n\n低，但不可恢复\n\n\t\n\n第一优先\n\n\n\n\nTemp\n\n\t\n\n1.5GB\n\n\t\n\n低\n\n\t\n\n只删未占用文件\n\n\n\n\nnpm 缓存\n\n\t\n\n1.8GB\n\n\t\n\n低\n\n\t\n\n可清理\n\n\n\n\nupdater pending\n\n\t\n\n0.8GB\n\n\t\n\n中\n\n\t\n\n核实安装状态\n\n\n\n\nCodeBuddy 日志\n\n\t\n\n0.5GB\n\n\t\n\n低至中\n\n\t\n\n只删历史日志\n\n\n\n\n企微旧版 cef\n\n\t\n\n0.9GB\n\n\t\n\n中\n\n\t\n\n确认新版本不引用\n\n\n\n\nVSCode VSIX 缓存\n\n\t\n\n未单列\n\n\t\n\n低\n\n\t\n\n清理缓存，不删已安装扩展\n\n1. 回收站\n\n确认没有需要恢复的文件后：\n\npowershell\nClear-RecycleBin -DriveLetter C -Force\n2. Temp\n\n打开：\n\n纯文本\nWin + R\n%TEMP%\n\n全选删除，遇到文件占用就跳过。\n\n再检查：\n\n纯文本\nC:\\Windows\\Temp\n\n同样只删除允许删除的文件，不要强行终止相关进程。\n\n3. npm 缓存\n\n执行：\n\npowershell\nnpm cache verify\nnpm cache clean --force\n\n不会删除项目的 node_modules，但下次安装依赖可能需要重新下载。\n\n4. updater pending\n\n这是我认为需要重点谨慎的项目。\n\n先确认：\n\n是否正在安装更新；\n\n是否有未完成的软件升级；\n\n是否属于安装失败后的残留；\n\n是否还被更新程序引用。\n\n不要直接删除整个 updater 目录。\n\n5. CodeBuddy 日志\n\n如果确定是历史日志，程序已退出，可以清理日志文件。\n\n不要删除整个 CodeBuddy 用户配置目录，否则可能连带丢失工作区、插件配置或会话记录。\n\n6. 企业微信旧版 cef\n\nCEF 是 Chromium Embedded Framework 相关组件。\n\n先确认：\n\n新旧版本是否并存；\n\n新版本实际引用哪个 cef 目录；\n\n是否还有旧版进程；\n\n新版是否已稳定运行。\n\n建议卸载旧版后再处理残留，而不是直接删除 cef 文件夹。\n\n7. VSCode VSIX 缓存\n\n不要删除：\n\n纯文本\n%USERPROFILE%\\.vscode\\extensions\n\n这里是已安装扩展。\n\n只考虑清理下载缓存、安装包缓存。清理后，未来安装扩展可能需要重新下载。\n\n八、清理执行顺序：我建议分三轮\n第一轮不改系统配置\n\n顺序\n\n\t\n\n操作\n\n\t\n\n预计回收\n\n\n\n\n1\n\n\t\n\n回收站\n\n\t\n\n1.7GB\n\n\n\n\n2\n\n\t\n\nTemp\n\n\t\n\n1.5GB\n\n\n\n\n3\n\n\t\n\nnpm 缓存\n\n\t\n\n1.8GB\n\n\n\n\n4\n\n\t\n\nCodeBuddy 历史日志\n\n\t\n\n0.5GB\n\n\n\n\n5\n\n\t\n\nVSCode VSIX 缓存\n\n\t\n\n待确认\n\n\n\n\n6\n\n\t\n\nupdater pending\n\n\t\n\n0.8GB，确认后\n\n按你提供的数据，前四项约 5.5GB，连同 updater pending 约 6.3GB，尚未计算 VSCode 缓存。\n\n执行完先重启一次，确认 C 盘实际空间。\n\n第二轮系统级调整\n\n顺序\n\n\t\n\n操作\n\n\t\n\n预计回收\n\n\n\n\n1\n\n\t\n\n关闭休眠或改 Reduced\n\n\t\n\n最多约6.4GB\n\n\n\n\n2\n\n\t\n\npagefile 迁移 D 盘\n\n\t\n\n取决于最终配置\n\n\n\n\n3\n\n\t\n\nWSL 清理及压缩\n\n\t\n\n取决于可回收块\n\n建议先处理休眠，再处理分页文件，最后处理 WSL。\n\n第三轮长期优化\n\nWPS 旧版本卸载。\n\n微信数据迁移。\n\nQQ 数据迁移。\n\n企业微信旧版本清理。\n\nEdge 多版本目录排查。\n\nEdge 的 2.5GB 多目录副本暂时不要直接删除。浏览器更新目录可能包含当前版本、更新回滚文件或正在使用的组件，先通过 Windows 应用和浏览器更新机制处理。\n\n九、预计最终能释放多少空间？\n\n按照你提供的数据做保守估算：\n\n来源\n\n\t\n\n预计回收\n\n\n\n\n第一轮清理\n\n\t\n\n5.5～6.3GB\n\n\n\n\n休眠文件关闭\n\n\t\n\n约6.4GB\n\n\n\n\n分页文件迁移\n\n\t\n\n视配置，可能回收大部分18.5GB\n\n\n\n\nWSL 压缩\n\n\t\n\n不确定\n\n\n\n\nWPS 旧版残留\n\n\t\n\n视实际可卸载空间\n\n\n\n\n微信、QQ 迁移\n\n\t\n\n最多释放接近8.6GB\n\n理想情况下的空间改善\n\n30～40GB\n\n这是优化目标，不是保证值。尤其分页文件、WSL 和聊天记录的可回收空间需要实测。\n\n十、我建议额外做的两项检查\n1. 检查实际分页文件占用和内存情况\npowershell\nGet-CimInstance Win32_OperatingSystem |\nSelect-Object TotalVisibleMemorySize,\n              FreePhysicalMemory,\n              TotalVirtualMemorySize,\n              FreeVirtualMemory\npowershell\nGet-CimInstance Win32_PageFileUsage |\nFormat-Table Name,AllocatedBaseSize,CurrentUsage,PeakUsage\n\n这样可以判断 18.5GB 是实际使用需求，还是系统管理分页文件预留的空间。\n\n2. 检查清理后 C 盘实际情况\npowershell\nGet-PSDrive C,D |\nSelect-Object Name,\n@{N=\"UsedGB\";E={[math]::Round($_.Used/1GB,2)}},\n@{N=\"FreeGB\";E={[math]::Round($_.Free/1GB,2)}}\n\n微软官方也建议使用 Windows 存储设置、清理建议和存储感知进行空间管理，而不是直接手工删除系统目录。\nMicrosoft Support\n+1\n\n十一、最终决策\n\n如果这是我的电脑，我会这样决定：\n\n项目\n\n\t\n\n最终决定\n\n\n\n\nWSL Ubuntu\n\n\t\n\n保留，清理后压缩\n\n\n\n\n休眠文件\n\n\t\n\n关闭，前提是不需要休眠\n\n\n\n\n分页文件\n\n\t\n\nD盘系统管理，C盘根据转储要求保留必要空间\n\n\n\n\nWPS\n\n\t\n\n卸载旧版本，保留用户数据\n\n\n\n\n微信 QQ\n\n\t\n\n官方设置迁移 D 盘\n\n\n\n\n企业微信\n\n\t\n\n卸载旧版本后清理残留\n\n\n\n\nEdge\n\n\t\n\n暂不手工删除目录\n\n\n\n\nnpm、Temp、日志\n\n\t\n\n清理\n\n\n\n\nupdater pending\n\n\t\n\n验证后再清理\n\n有三个原则不要突破：\n\n不要为了省空间关闭分页文件。\n\n不要为了省空间直接 unregister WSL。\n\n不要通过手工剪切微信、QQ、WPS 的用户数据库来迁移。\n\n我还需要确认一个关键参数\n\n你这台 Win11 电脑的物理内存是多少？这会直接影响分页文件的最终配置。\n\n电脑内存\n\n8GB\n16GB\n32GB\n64GB\n其他\n\n休眠使用习惯\n\n不使用休眠，可以关闭\n需要快速启动，但不需要休眠\n经常使用休眠\n\nD盘类型\n\n本地 SSD\n本地机械硬盘\n其他\n提交配置，确定最终方案\n\n我可以据此把分页文件的 C/D 盘配置具体到初始值、最大值和崩溃转储设置，避免为了腾出空间而影响系统稳定性。",
+      "text_sha256": "9dc2f4df2f5189765f284b215d9d5de47e1aa05a6293f5da7125e77a62e887ab",
+      "size_bytes": 15281,
+      "assistant_uuid": "adb9cf18-3df9-4c2a-b51b-bdfe4cc6901a"
+    }
+  ]
+}

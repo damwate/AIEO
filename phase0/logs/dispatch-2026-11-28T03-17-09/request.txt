@@ -1,0 +1,10 @@
+[实施复核R3|b-20261127-bms-production-triage/P1]
+R2六项已修订。附件task1-r3-review.zip（SHA256=96785ba89d12e45ec6c984deb6760591e4340b6052bdf436c32c02d1bc25cafb，29文件含MANIFEST），验SHA解包；不可读判BLOCKED。r2-response.md=逐点说明。
+R3-1 beforeA移到login前；assertThirtyDays两侧1秒容差。
+R3-2 finally=shutdown+awaitTermination(60s)→未停shutdownNow+30s断言；线程终止后按新增非基线口径兜底清理。
+R3-3 测试内查@@sql_mode含STRICT_TRANS_TABLES；仅认cause链MySQL 1406，其余上抛；须无返回且实际1406；三口径清理+无遗留断言。
+R3-4 evidence-cookie-audit.md：4参重载活跃调用仅FrameController:133主登录Cookie；editCookie无调用者；记密码显式10年未改——选项A。
+R3-5 evidence-logic-delete.md：@TableLogic+yml 1/0+LogicSqlInjector+is_deleted列；logout后assertNull留待运行时。
+R3-6 evidence-baselines.md：ACL基线07fa354；UI基线98c71c01=P0热修，parent=1a0742d6仅生产预检语境。
+test-compile修复测试既有类型错误3处（BUILD SUCCESS），业务代码零改动。
+测试NOT_RUN；未提交未推送；P0保持HOLD。请求R3裁定。

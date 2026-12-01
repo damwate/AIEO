@@ -1,0 +1,207 @@
+{
+  "at": "2026-11-28T02:56:55.333Z",
+  "instance_id": "bms-erf",
+  "instance_lock_path": "D:\\AIEO\\runtime\\locks\\gpt-session-bms-erf.lockfile",
+  "instance_debug_port": 9303,
+  "instance_profile_dir": "D:\\AIEO\\runtime\\chrome_profiles\\gpt-poc-bms-erf",
+  "message_bytes": 1063,
+  "reply": "ChatGPT 说：\n\n[实施复核R2|b-20261127-bms-production-triage/P1]\n\nSHA256 验证通过 REWORK\n\n附件可读取，20 个文件已解包审读。最终结论：REWORK，不批准运行测试。\n\n一、附件完整性验证\n\nZIP SHA256\n\n与用户提供的摘要完全一致\n\n25c709449bdb8ae2c15e4c98fdc8ce5cfa49387f3387e888edfb4d787198d49a\n\nMANIFEST 验证\n\n19 个材料文件逐一计算 SHA256。\n\n19/19 全部匹配。\n\n文件大小 19/19 匹配。\n\nZIP 共 20 个文件，包含 MANIFEST。\n\n解包及文件读取正常。\n\n审读范围包括 ACL 两个登录实现、Controller、AuthInterceptor、Token Service、集成测试、单元测试、两个项目的 diff、BMS Cookie 实现、数据库预检和测试执行器。\n\n没有运行 Maven，没有连接数据库，没有执行任何测试。\n\n二、R2 修订内容审查\n\n先说通过的部分，避免把正确工作全部推翻。\n\nR1 要求\n\n\t\n\nR2 源码审查\n\n\n\n\nP1-1 单 Token logout\n\n\t\n\n实现方向正确\n\n\n\n\nP1-2 双登录持久化验证\n\n\t\n\n测试设计基本正确\n\n\n\n\nP1-3 并发事务\n\n\t\n\n设计正确，但清理存在缺口\n\n\n\n\nP1-4 NULL 边界\n\n\t\n\nPASS\n\n\n\n\nP1-5 UUID 与 30 天\n\n\t\n\n实现正确，测试有缺陷\n\n\n\n\nP1-6 Cookie 生命周期\n\n\t\n\n实现方向正确，调用范围需补证\n\n下面列出必须修订的地方。\n\n三、具体 REWORK\nP1-1：logout 和逻辑删除\n实现方向 PASS\n\n审阅了：\n\nacl-UserController.java:664-675\n\nacl-UserTokenServiceImpl.java:50-54\n\nacl-AuthInterceptor.java:65-75\n\n当前实现：\n\nJava\nWrapper<UserToken> wrapper = new EntityWrapper();\nwrapper.eq(\"id\", id);\nreturn this.delete(wrapper);\n\n这一点符合要求：\n\n只按 Token 主键删除。\n\n不按 user_id、app_id 批量删除。\n\n重复删除不会恢复或影响其他 Token。\n\n查询与认证均检查有效期。\n\n但有一个证据缺口：\n\nUserTokenServiceImpl.getById() 使用 selectOne(wrapper)，其对逻辑删除记录的过滤依赖 MyBatis-Plus 的实体及全局逻辑删除配置。\n\n本包没有提供 BaseEntity 和对应逻辑删除配置，尚不能独立确认这一环节。\n\n要求： 补充 BaseEntity 中逻辑删除字段定义及 MyBatis-Plus 逻辑删除配置，或者用实际数据库集成测试证明吊销后查询不到记录。\n\nP1-2：账号登录 30 天断言存在确定性错误\n必须修复\n\n位置：acl-MultiDeviceLoginIntegrationTest.java，账号双登录测试。\n\n当前代码：\n\nJava\nUserLoginDTO loginA = loginAccount(username, password);\nlong beforeA = System.currentTimeMillis();\nString tokenA = register(loginA.getAccessToken());\nlong afterA = System.currentTimeMillis();\n\nassertThirtyDays(tokenA, beforeA, afterA);\n\n这里存在时间顺序错误。\n\nToken 的过期时间是在 loginAccount() 内部生成的。\n\n但 beforeA 是登录完成之后才取得的。\n\n因此：\n\n𝑒\n𝑥\n𝑝\n𝑖\n𝑟\n𝑒\n𝑇\n𝑖\n𝑚\n𝑒\n<\n𝑏\n𝑒\n𝑓\n𝑜\n𝑟\n𝑒\n𝐴\n+\n30\n天\nexpireTime<beforeA+30天\n\n而 assertThirtyDays() 要求：\n\nJava\nassertTrue(actual >= start + THIRTY_DAYS_MS);\n\n这个断言会失败。\n\n修订要求：\n\n在调用登录接口之前取得开始时间：\n\nJava\nlong beforeA = System.currentTimeMillis();\nUserLoginDTO loginA = loginAccount(username, password);\nlong afterA = System.currentTimeMillis();\n\n另外，数据库 DATETIME 可能存在秒级精度截断，不能直接假设数据库保存的毫秒值与 Java 时间戳完全一致。\n\n建议根据实际字段精度设置合理的时间容差。\n\n企微 OAuth 的时间记录顺序正确，但同样需要考虑数据库时间精度。\n\nP1-3：并发测试主体正确，异常清理不完整\n需要修订\n\n位置：concurrentQywxLoginsKeepTwoDistinctValidTokens()。\n\n这部分我认可：\n\n无外层 @Transactional。\n\n两个独立线程。\n\nCountDownLatch 同步启动。\n\nSpring 事务代理执行登录。\n\nFuture 等待结果。\n\n主线程查询持久化结果。\n\n没有发现此前 R1 指出的外层事务假阳性问题。\n\n但是当前 finally：\n\nJava\nfinally {\n    start.countDown();\n    executor.shutdownNow();\n}\n\n存在一个测试清理竞态：\n\n如果 future.get() 超时，或者某个 Future 抛出异常，shutdownNow() 只是发出中断请求，并不保证数据库操作立即结束。\n\nJUnit 随后可能执行 @After，此时另一个线程仍可能完成 Token 插入。\n\n结果就是：\n\n测试结束后，dev 数据库可能遗留测试 Token。\n\n要求：\n\nfinally 中关闭 Executor。\n\n等待线程实际终止，使用 awaitTermination。\n\n超时后继续处理未完成任务，不能直接假定线程已停止。\n\n清理必须在所有工作线程结束之后进行。\n\n确保任何已经提交的 Token 都能被识别和清理。\n\n这不是并发登录算法问题，而是测试环境的数据安全问题。\n\nP1-4：NULL 边界\nPASS\n\n生产字段：\n\nSQL\nexpire_time datetime NOT NULL\n\n测试采用固定时间验证：\n\nNULL\n\nnow 为 NULL\n\n到期前\n\n恰好到期\n\n到期后\n\n逻辑正确。\n\n没有强行向生产兼容数据库写 NULL，这一点处理得很好。\n\nP1-5：数据库保存失败测试不能证明它声称的结论\n必须修订\n\n位置：persistenceFailureNeverReturnsAnUnusableToken()。\n\n当前：\n\nJava\ntry {\n    result = userService.qywxLogin(\n        boundUser, oversizedAppId, 3600\n    );\n} catch (RuntimeException expected) {\n    // Real dev database rejects the oversized key\n}\nassertNull(result);\n\n这个测试存在明显的假阳性可能。\n\n它把所有 RuntimeException 都当作预期的数据库拒绝。\n\n例如：\n\n参数处理异常。\n\n其他业务逻辑异常。\n\n数据源异常。\n\n其他运行时错误。\n\n都可能让 result 保持 null，最终测试通过。\n\n但这并不代表数据库确实拒绝了 Token 持久化。\n\n此外，app_id 超长测试依赖数据库严格模式。当前材料没有提供 dev 数据库的 SQL_MODE 证据。\n\n如果数据库采用非严格模式，可能发生字段截断，而不是插入失败。\n\n还有一个清理问题：\n\nJava\nfinally {\n    for (UserToken token : activeTokensByApp(oversizedAppId)) {\n        register(token.getId());\n    }\n}\n\n如果数据库截断了 app_id，使用原始超长 appId 查询未必能找到插入记录。\n\n要求修改：\n\n明确数据库实际 SQL_MODE。\n\n断言具体预期的数据库持久化失败，而不是捕获任意 RuntimeException。\n\n证明失败后没有留下 Token 记录。\n\n如果测试意外成功生成 Token，也必须能够取得 Token ID 并清理。\n\n不得将普通业务异常当作数据库持久化失败。\n\n这项是我认为 R2 最需要加强的测试。\n\nP1-6：Cookie 修改有潜在影响范围扩大问题\n需要补证\n\n审阅：\n\nui-FrameCookieUtils.java:16-18, 95-97\n\n当前修改：\n\nJava\npublic static void addCookie(\n    HttpServletResponse response,\n    String cookieName,\n    String cookieValue,\n    String domain\n) {\n    addCookie(\n        response,\n        cookieName,\n        cookieValue,\n        domain,\n        true,\n        LOGIN_COOKIE_MAX_AGE_SECONDS,\n        \"/\",\n        false\n    );\n}\n\n问题在于：\n\n你修改的是一个通用 Cookie 工具方法的默认寿命。\n\n而不是某个明确命名的主登录 Cookie 方法。\n\n如果其他业务也使用这个重载，它们的 Cookie 生命周期也会从原来的 10 小时变成 30 天。\n\nR2 材料只证明了账密登录的一处调用，没有证明这个方法全部调用者都是主登录 Cookie。\n\n要求：\n\n提供整个 bms-ui 仓库中该方法所有调用位置。\n\n标明 Cookie 名称、业务用途和原有寿命。\n\n如果存在非登录 Cookie 调用，不能让它们无意间变成 30 天。\n\n优先考虑只在主登录 Cookie 的明确调用位置修改寿命。\n\n另外，两个 OAuth 显式调用的 Max-Age=2592000 修改方向正确。\n\n浏览器实测可以留到后续测试阶段，不要求现在冒充已经完成。\n\n四、额外发现：基线版本存在不一致\n\n这是材料管理问题，需要在下一轮一起解决。\n\nR1 请求提供的 bms-ui 基线：\n\n98c71c017acde67eaafbc5f61d8607ecdb610d19\n\n但是 R2 包内：\n\ntask1-bms-cookie-preflight.md\n\n写的是：\n\n1a0742d6caa1471473dd8c917543df43e282f1b5\n\n两者不同。\n\n不排除这是因为 P0 热修期间主分支发生了变化，但目前没有材料说明：\n\nUI diff 实际基于哪个 commit。\n\n哪些 P0 修改已经包含在基线中。\n\n这次未提交 diff 是否混入其他变更。\n\n请按完整 SHA 明确 ACL、UI 各自的 diff 基线，并说明两个版本之间的关系。\n\n我不接受仅用「相关文件相同」代替基线确认。\n\n五、R2 最终裁定\n\nR2 审查结论\n\nREWORK\n\n项目\n\n\t\n\n结论\n\n\n\n\nZIP / MANIFEST\n\n\t\n\nPASS\n\n\n\n\nToken 随机生成\n\n\t\n\nPASS\n\n\n\n\n30 天签发实现\n\n\t\n\nPASS\n\n\n\n\n单 Token logout\n\n\t\n\n方向 PASS\n\n\n\n\n双登录测试逻辑\n\n\t\n\nREWORK\n\n\n\n\n并发事务设计\n\n\t\n\nPASS\n\n\n\n\n并发异常清理\n\n\t\n\nREWORK\n\n\n\n\nNULL 边界\n\n\t\n\nPASS\n\n\n\n\n保存失败测试\n\n\t\n\nREWORK\n\n\n\n\nCookie 实现\n\n\t\n\nREWORK\n\n\n\n\nGit 基线证据\n\n\t\n\nREWORK\n\n执行权限\n\n测试运行\n\n禁止\n\nGit Commit\n\n禁止\n\nPush\n\n禁止\n\n发布\n\n禁止\n\nP0\n\n继续 HOLD\n六、可以直接交给智谱的修订指令\n写作\n\n[实施复核R3要求|b-20261127-bms-production-triage/P1]\n\nR2结论：REWORK。\n\n附件task1-r2-review.zip已通过SHA256及MANIFEST完整性验证，源码和测试材料已实际审读。不是摘要审查。\n\n请只针对以下问题修订，不要扩大P1范围：\n\n修复MultiDeviceLoginIntegrationTest账号登录30天断言的时间顺序错误；同时处理MySQL DATETIME秒级精度容差。\n\n修复并发测试Executor异常退出后的清理竞态，确保所有线程结束后再执行@After清理，不能遗留已提交Token。\n\n重写persistenceFailureNeverReturnsAnUnusableToken：不得捕获任意RuntimeException后直接视为PASS；必须证明具体数据库持久化失败、没有遗留Token，并验证dev数据库SQL_MODE。考虑app_id超长被截断的可能。\n\n审计FrameCookieUtils.addCookie(response,name,value,domain)的整个仓库调用范围。当前通用重载修改可能扩大其他Cookie的寿命，必须证明所有调用均属于主登录Cookie，或者改为仅修改明确的登录Cookie调用。\n\n补充BaseEntity及MyBatis-Plus逻辑删除配置证据，证明deleteByToken之后getById无法查询吊销记录。\n\n解决UI基线不一致：R1基线98c71c017acde67eaafbc5f61d8607ecdb610d19，R2预检材料写1a0742d6caa1471473dd8c917543df43e282f1b5。提供实际diff基线完整SHA及差异说明。\n\n修订后重新提供完整diff、修改后的测试源码、相关配置、调用位置审计和Git基线证据，重新申请R3复核。\n\n本轮仍然禁止运行测试、提交、推送和发布。P0继续HOLD。\n\n不需要重新设计已经通过的Token随机生成、30天签发、双Token并存和单Token logout方案。\n\n最后的判断： R2 的主体实现比 R1 明显完整，尤其并发测试已经采用了正确的事务隔离思路。现在的问题集中在测试能否真实证明预期、测试失败后是否会污染数据库，以及 Cookie 修改是否扩大影响范围。\n\n我不建议再大改 ACL 业务代码。把上述问题收敛修复，R3 通过后再授权运行测试。",
+  "user_unit_key": "07651337-6a01-5380-8c09-9185afa39866:0:user",
+  "start_key_resolved": "07651337-6a01-5380-8c09-9185afa39866:0:user",
+  "start_resolved_by_marker": true,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "07651337-6a01-5380-8c09-9185afa39866:2:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "8c78b5ef-9c43-4bbd-aa0e-8a659e93a199",
+  "stability": {
+    "stable": true,
+    "interval_ms": 7798,
+    "checks": {
+      "interval_at_least_3000ms": true,
+      "first_range_complete": true,
+      "second_range_complete": true,
+      "unit_key_list_equal": true,
+      "unit_count_equal": true,
+      "unit_text_hashes_equal": true,
+      "assistant_uuid_present": true,
+      "assistant_uuid_stable": true,
+      "next_user_boundary_stable": true,
+      "range_end_reason_stable": true
+    },
+    "first": {
+      "read_started_at": "2026-11-28T02:56:46.748Z",
+      "read_finished_at": "2026-11-28T02:56:51.535Z",
+      "unit_keys": [
+        "07651337-6a01-5380-8c09-9185afa39866:2:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "07651337-6a01-5380-8c09-9185afa39866:2:assistant",
+          "sha256": "09032b433a05fc7d74c72e1b1558152498c3e783c1b4f781b786f904bf36f7b9",
+          "size_bytes": 11185
+        }
+      ],
+      "assistant_uuid": "8c78b5ef-9c43-4bbd-aa0e-8a659e93a199",
+      "next_user_unit_key": null,
+      "start_key_resolved": "07651337-6a01-5380-8c09-9185afa39866:0:user",
+      "start_resolved_by_marker": true,
+      "range_end_reason": "DOM_BOTTOM"
+    },
+    "second": {
+      "read_started_at": "2026-11-28T02:56:54.546Z",
+      "read_finished_at": "2026-11-28T02:56:55.089Z",
+      "unit_keys": [
+        "07651337-6a01-5380-8c09-9185afa39866:2:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "07651337-6a01-5380-8c09-9185afa39866:2:assistant",
+          "sha256": "09032b433a05fc7d74c72e1b1558152498c3e783c1b4f781b786f904bf36f7b9",
+          "size_bytes": 11185
+        }
+      ],
+      "assistant_uuid": "8c78b5ef-9c43-4bbd-aa0e-8a659e93a199",
+      "next_user_unit_key": null,
+      "start_key_resolved": "07651337-6a01-5380-8c09-9185afa39866:0:user",
+      "start_resolved_by_marker": true,
+      "range_end_reason": "DOM_BOTTOM"
+    }
+  },
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "07651337-6a01-5380-8c09-9185afa39866:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:0:user",
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:2:assistant",
+          "07651337-6a01-5380-8c09-9185afa39866:0:user",
+          "07651337-6a01-5380-8c09-9185afa39866:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "455b1baccb5e569ba2e77e4d033fe5788df444a0fddf381d824496a8181a529d",
+          "a5a7bf48e8c7234de295f348a53f3d76c458bec3e736c6ca4e17b3326dce19c0",
+          "0e6076baf33784490729a85cba66be827f5f7c36500ee148b699417bab56c3e3",
+          "09032b433a05fc7d74c72e1b1558152498c3e783c1b4f781b786f904bf36f7b9"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:0:user",
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:2:assistant",
+          "07651337-6a01-5380-8c09-9185afa39866:0:user",
+          "07651337-6a01-5380-8c09-9185afa39866:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "455b1baccb5e569ba2e77e4d033fe5788df444a0fddf381d824496a8181a529d",
+          "a5a7bf48e8c7234de295f348a53f3d76c458bec3e736c6ca4e17b3326dce19c0",
+          "0e6076baf33784490729a85cba66be827f5f7c36500ee148b699417bab56c3e3",
+          "09032b433a05fc7d74c72e1b1558152498c3e783c1b4f781b786f904bf36f7b9"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:0:user",
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:2:assistant",
+          "07651337-6a01-5380-8c09-9185afa39866:0:user",
+          "07651337-6a01-5380-8c09-9185afa39866:2:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "07651337-6a01-5380-8c09-9185afa39866:0:user",
+      "07651337-6a01-5380-8c09-9185afa39866:2:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:0:user",
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:2:assistant",
+          "07651337-6a01-5380-8c09-9185afa39866:0:user",
+          "07651337-6a01-5380-8c09-9185afa39866:2:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:0:user",
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:2:assistant",
+          "07651337-6a01-5380-8c09-9185afa39866:0:user",
+          "07651337-6a01-5380-8c09-9185afa39866:2:assistant"
+        ],
+        "overlap_keys": [
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:0:user",
+          "6cd91842-7044-57da-a7aa-2cb42bfa225f:2:assistant",
+          "07651337-6a01-5380-8c09-9185afa39866:0:user",
+          "07651337-6a01-5380-8c09-9185afa39866:2:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "json_schema_binding": {
+    "status": "NOT_REQUESTED",
+    "json": {
+      "status": "NOT_REQUESTED"
+    },
+    "schema": {
+      "status": "NOT_REQUESTED"
+    },
+    "binding": {
+      "status": "NOT_REQUESTED",
+      "task_id": "NOT_REQUESTED",
+      "execution_id": "NOT_REQUESTED",
+      "correlation_id": "NOT_REQUESTED"
+    }
+  },
+  "m1_registration": {
+    "status": "NOT_REQUESTED",
+    "reason": "三 ID 均未提供且未显式请求 M1；本次为通用非登记派单",
+    "adapter_scope": "MINIMAL_LOCAL_M1_NOT_FULL_PLATFORM"
+  },
+  "artifact_sha256": "09032b433a05fc7d74c72e1b1558152498c3e783c1b4f781b786f904bf36f7b9",
+  "size_bytes": 11185,
+  "reply_path": "D:\\AIEO\\phase0\\logs\\dispatch-2026-11-28T02-50-56\\reply.txt",
+  "reply_readback_sha256": "09032b433a05fc7d74c72e1b1558152498c3e783c1b4f781b786f904bf36f7b9",
+  "raw_units_path": "D:\\AIEO\\phase0\\logs\\dispatch-2026-11-28T02-50-56\\raw-units.json",
+  "raw_units_sha256": "8a14a6ac870a7c1b62468d5a5cfeed359303dcf02bd9a40dd1cdc7d83d6ac686",
+  "raw_units_size_bytes": 15937,
+  "raw_units_readback_sha256": "8a14a6ac870a7c1b62468d5a5cfeed359303dcf02bd9a40dd1cdc7d83d6ac686",
+  "session_id": "6b093fa6-b4bc-83ec-83da-4f284d068df3",
+  "conversation_url": "https://chatgpt.com/c/6b093fa6-b4bc-83ec-83da-4f284d068df3",
+  "completion_checks": {
+    "generation_observed": true,
+    "generation_ended": true,
+    "final_stop_button_not_visible": true,
+    "tail_is_assistant": true,
+    "dil_uuid_present": true,
+    "uuid_stable": true,
+    "target_tail_matches_overall": true,
+    "stable_unit_read": true,
+    "target_range_materialized": true,
+    "composer_empty": true,
+    "raw_units_artifact_readback": true,
+    "reply_artifact_readback": true,
+    "json_schema_binding": true,
+    "m1_registration": true
+  }
+}

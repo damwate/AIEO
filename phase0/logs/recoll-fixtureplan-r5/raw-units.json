@@ -1,0 +1,126 @@
+{
+  "format_version": "1.1",
+  "extracted_at": "2026-11-28T05:46:20.469Z",
+  "user_unit_key": "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:0:user",
+  "start_key_resolved": "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:0:user",
+  "start_resolved_by_marker": false,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:2:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "99998fb4-d63b-49ad-9e57-f8a7fb0fdc82",
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "aa7f8553-417b-5d14-bde5-27940e61a966:0:user",
+          "aa7f8553-417b-5d14-bde5-27940e61a966:2:assistant",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:0:user",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:0:user",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "3c701496a0d8089cd672c378df87298d48d2ac8b143fc6708db4f867117f7ea6",
+          "2cb4fc175a5a9dbfefc0f3183822e048b7b4e683a0155fa22e8b5fc31106ea60",
+          "fe528e29d82d43f70bed9763c3be588ec7a053ff0948d84745a71ebeffbc748b",
+          "39f80914258570d2137efc92775a314c774c8647f60d47075d0ff8a5b2784ece",
+          "cd1db9ad6b33d0d98c6fc4c03aa8946bf0234643fdb07a985d0450f49c1cded1",
+          "3bfde7d4cd6f2ec74a7e0fc5dad1bc2e3fc949b4043a5e185bdf935acd2e208e"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "aa7f8553-417b-5d14-bde5-27940e61a966:0:user",
+          "aa7f8553-417b-5d14-bde5-27940e61a966:2:assistant",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:0:user",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:0:user",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "3c701496a0d8089cd672c378df87298d48d2ac8b143fc6708db4f867117f7ea6",
+          "2cb4fc175a5a9dbfefc0f3183822e048b7b4e683a0155fa22e8b5fc31106ea60",
+          "fe528e29d82d43f70bed9763c3be588ec7a053ff0948d84745a71ebeffbc748b",
+          "39f80914258570d2137efc92775a314c774c8647f60d47075d0ff8a5b2784ece",
+          "cd1db9ad6b33d0d98c6fc4c03aa8946bf0234643fdb07a985d0450f49c1cded1",
+          "3bfde7d4cd6f2ec74a7e0fc5dad1bc2e3fc949b4043a5e185bdf935acd2e208e"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "aa7f8553-417b-5d14-bde5-27940e61a966:0:user",
+          "aa7f8553-417b-5d14-bde5-27940e61a966:2:assistant",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:0:user",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:0:user",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:2:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:0:user",
+      "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:2:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "aa7f8553-417b-5d14-bde5-27940e61a966:0:user",
+          "aa7f8553-417b-5d14-bde5-27940e61a966:2:assistant",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:0:user",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:0:user",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:2:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "aa7f8553-417b-5d14-bde5-27940e61a966:0:user",
+          "aa7f8553-417b-5d14-bde5-27940e61a966:2:assistant",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:0:user",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:0:user",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:2:assistant"
+        ],
+        "overlap_keys": [
+          "aa7f8553-417b-5d14-bde5-27940e61a966:0:user",
+          "aa7f8553-417b-5d14-bde5-27940e61a966:2:assistant",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:0:user",
+          "5d35147a-a632-5d6e-8bd9-a3200ccce04c:2:assistant",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:0:user",
+          "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:2:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "units": [
+    {
+      "key": "be1470da-a399-5b0d-ad8f-77fe3fb8c8ec:2:assistant",
+      "role": "assistant",
+      "text": "ChatGPT 说：\n\nR5 的方向比 R4 前进了一步：它不再试图靠“操作前再次核验”消除 TOCTOU，而是把锁与受保护的 SQL 放到同一数据库会话，并用进程级文件锁阻止同机第二个测试进程进入生命周期。\n\n但终审关键不在论证措辞，而在保护边界是否完整：凡是可能影响 fixture 或其 token 的破坏性 SQL，都必须确实由锁连接 L 执行；不能只把测试自有的 INSERT/清理迁过去，却遗漏仍通过应用连接执行的吊销、逻辑删除或验证副作用。我会按你给定的完整 SHA 核对 §8 和实际调用边界。\n\n我已按指定 SHA 读取方案正文。R5 的“同会话绑定”论证对确实由 L 执行的 SQL成立：MySQL 会话断开后，该会话不能继续执行语句；这比 R4 的前置核验可靠得多。\n\n不过，方案正文同时明确写了“被测业务流（login/logout/qywxOAuthLogin）仍走应用层”。这意味着保护对象并非全部都在 L 上：业务流可能经 Spring/MyBatis 连接池执行数据库写入。文件锁能否覆盖这些写入，取决于所有测试进程是否必然争用同一个锁文件，以及业务流是否可能在 L 失效后继续执行。仅声明“单机”还不足以证明这两个条件。\n\nR5 终审裁定\n\nREWORK 方案仍不授权实施。\n\n基线：damwate/AIEO，commit 0c8f0175c2248a4410d8da40ea0302f237d3b123，文件 fixture-plan.md，blob SHA a188e33dae763c18e1f8fb223b81a04fc25aca59。\n\n逐项裁定\n\n审查项\n\n\t\n\n裁定\n\n\t\n\n说明\n\n\n\n\nL 会话执行测试自有 INSERT、逻辑清理、token 吊销\n\n\t\n\nPASS_WITH_CONSTRAINTS\n\n\t\n\n对实际在 L 上执行的 SQL，同会话绑定可以消除 R4 所述 TOCTOU\n\n\n\n\n文件锁作为外层互斥\n\n\t\n\nREWORK\n\n\t\n\ntarget/acl-it-fixture-mutex.lock 不是单机全局锁文件\n\n\n\n\n被测业务流仍走应用层\n\n\t\n\nREWORK\n\n\t\n\n这些写入不受 L 会话绑定保护，必须证明文件锁完整覆盖其执行期\n\n\n\n\n失锁后 fail-closed\n\n\t\n\nPASS_WITH_CONSTRAINTS\n\n\t\n\n对 L 上的后续操作成立；应用连接上的操作不能仅靠 L 失效检测阻止\n\n\n\n\n历史归档与单文件范围\n\n\t\n\nPASS\n\n\t\n\n本轮没有发现新的归档或范围问题\n\nP1-1：文件锁路径不足以证明单机互斥\n\n方案使用：\n\n测试模块 target/acl-it-fixture-mutex.lock\n\n但同一台机器上可以有多个仓库克隆、worktree 或不同工作目录。它们各自的 target/ 路径不同，操作系统会把它们视为不同文件，也就能分别获得 FileLock。\n\n因此下面这个场景仍然成立：\n\nA 在工作目录甲启动，获得文件锁和 MySQL 命名锁。\n\nA 的 L 会话断开，MySQL 自动释放命名锁，但 A 进程仍存活。\n\nB 在工作目录乙启动，取得另一个路径上的文件锁，并成功获得 MySQL 命名锁。\n\nA 的被测业务流仍可能通过应用连接池执行数据库操作。\n\n这时 A、B 就可能同时对测试相关数据产生写入。“同一台机器”不等于“所有进程争用同一个文件锁”。\n\nP1-2：被测业务流写入没有被证明纳入保护\n\n方案明确保留：\n\n被测业务流（login/logout/qywxOAuthLogin）仍走应用层。\n\n这本身可以接受，但需要明确区分：\n\n测试自有 fixture/token 清理写入：由 L 执行，受 MySQL 会话锁保护。\n\n被测业务流产生的写入：由应用连接池执行，不受 L 会话锁直接保护。\n\n第二类写入只能依靠外层文件锁防止其他测试进程并发进入。\n\n所以，文件锁必须在整个被测生命周期内有效，并且必须覆盖所有可能启动该测试的进程。还需要证明 @AfterClass 释放文件锁之前，被测业务流及其异步工作已经全部结束，不会出现释放锁后仍有旧任务继续写入的情况。\n\n要求 R6 只补这两个问题\n\n请智谱不要再改已经通过的 fixture 字段、前缀匹配、清理顺序、异常分离和历史归档。\n\n统一文件锁位置：给出同一台机器上不同 checkout/worktree、不同 runner 工作目录仍必然竞争同一把锁的方案。不能只把路径从 target/ 改成另一个仍随工作目录变化的位置。获取失败、超时、路径不可用均必须 fail-closed。\n\n补全应用层写入的生命周期证明：列出 login/logout/qywxOAuthLogin 可能触发的数据库写入，说明这些操作为何始终处于文件锁保护期内；并证明释放文件锁之前所有同步、异步测试任务均已结束。若做不到，必须明确指出保护边界和约束冲突，不得宣称全部破坏性操作都由 L 保护。\n\n不要再增加操作前核验次数来替代这两项证明。 这不是 R4 的旧问题重现，而是 R5 引入双层锁后，外层互斥覆盖范围尚未闭合。\n\n授权状态\n\nR5：仅方案论证，REWORK。\n\n代码修改：未授权。\n\n数据库 INSERT、清理、测试重跑：未授权。\n\nR6 原有端到端 PASS 证据继续有效；4 项 qywx 测试仍未完成，不能计入 PASS。\n\nR6 只需针对上述两项补证。若最终证明单文件范围内无法可靠覆盖所有并发执行路径，应如实报告，不要为了得到 PASS 而降低安全要求。",
+      "text_sha256": "3bfde7d4cd6f2ec74a7e0fc5dad1bc2e3fc949b4043a5e185bdf935acd2e208e",
+      "size_bytes": 5169,
+      "assistant_uuid": "99998fb4-d63b-49ad-9e57-f8a7fb0fdc82"
+    }
+  ]
+}

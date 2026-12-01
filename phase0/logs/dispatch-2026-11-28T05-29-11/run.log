@@ -1,0 +1,16 @@
+[2026-11-28T05:29:11.821Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-28T05-29-11
+[2026-11-28T05:29:12.514Z] 会话锁已获取 pid=20772 instance=default lock=gpt-session.lockfile
+[2026-11-28T05:29:12.517Z] === GPT 派单（已有会话，消息 1104 字节）===
+[2026-11-28T05:29:12.519Z] [instance] 实例域就绪: instance=default port=9222 profile=gpt-poc lock=gpt-session.lockfile
+[2026-11-28T05:29:14.096Z] [instance] 清理本实例 Chrome：own=0 foreign(不动)=22 remaining=0
+[2026-11-28T05:29:16.648Z] Chrome 已启动 pid=19924 port=9222
+[2026-11-28T05:29:18.311Z] [tab-hygiene] 选页: 复用既有页#0（既有 1 页）；自建页注册 0 页；既有会话 UUID 0 个
+[2026-11-28T05:29:18.312Z] [tab-hygiene] attach 前页清单 1 页
+[2026-11-28T05:29:25.900Z] 会话就绪: https://chatgpt.com/c/6b0a651f-75d8-83ea-8b19-6ba477173f3c
+[2026-11-28T05:29:30.931Z] [dispatch] 基线尾部: {"role":"assistant","key":"aa7f8553-417b-5d14-bde5-27940e61a966:2:assistant","assistantUuid":"23a477b0-af3d-4311-93d1-1badda72633e"}
+[2026-11-28T05:29:31.889Z] [ctx-budget] turn+in_bytes=1104B → 6b0a651f-75d8-83ea-8b19-6ba477173f3c
+[2026-11-28T05:29:31.890Z] [dispatch] 发送双验通过（polls=1，user_unit_key=fallback-turn-0:0:user，tail 后观察）
+[2026-11-28T05:29:32.874Z] 截图: sent-dispatch.png
+[2026-11-28T05:31:31.286Z] 会话锁已释放
+[2026-11-28T05:31:31.287Z] 致命错误: INBOUND_START_UNIT_MISSING: 连续向上搜索到顶部仍未找到可分段读取的 fallback-turn-0:0:user (marker=[R6-B最后终审|b-20261127-bms-production-triage/P1])
+[2026-11-28T05:31:31.288Z] [tab-hygiene] 发送已发生：保留现场不关页（禁重发语义依赖现场）；退出后由人工/补采链按 L-018 处置

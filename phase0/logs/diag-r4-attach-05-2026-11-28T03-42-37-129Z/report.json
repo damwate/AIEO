@@ -1,0 +1,67 @@
+{
+  "conv_uuid": "6b093fa6-b4bc-83ec-83da-4f284d068df3",
+  "marker": "[R4ATTACH-DIAG5-20261128]",
+  "steps": [
+    {
+      "step": 0,
+      "name": "input_inventory",
+      "inventory": [
+        {
+          "label": "拍照",
+          "disabled": true,
+          "hidden": true,
+          "inForm": true,
+          "id": "_r_t_"
+        },
+        {
+          "label": "附加照片或视频",
+          "disabled": true,
+          "hidden": true,
+          "inForm": true,
+          "id": "_r_v_"
+        },
+        {
+          "label": "添加照片",
+          "disabled": true,
+          "hidden": true,
+          "inForm": true,
+          "id": "_r_u_"
+        },
+        {
+          "label": "附加文件",
+          "disabled": true,
+          "hidden": true,
+          "inForm": true,
+          "id": "_r_s_"
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "name": "same_node_inject",
+      "inject": {
+        "setLen": 0
+      }
+    },
+    {
+      "step": 2,
+      "poll": 0,
+      "chip": false,
+      "formHead": "\n\n\n思考"
+    },
+    {
+      "step": 2,
+      "poll": 5,
+      "chip": false,
+      "formHead": "\n\n\n思考"
+    },
+    {
+      "step": 2,
+      "poll": 10,
+      "chip": false,
+      "formHead": "\n\n\n思考"
+    }
+  ],
+  "chip_ok": false,
+  "cleaned": "escape+reloaded"
+}

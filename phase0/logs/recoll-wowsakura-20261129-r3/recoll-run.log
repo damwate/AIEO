@@ -1,0 +1,10 @@
+[2026-11-28T19:32:27.753Z] 补采实例域: instance=default lock=D:\AIEO\runtime\locks\gpt-session.lockfile cdp=http://127.0.0.1:9222
+[2026-11-28T19:32:27.756Z] 会话锁已获取（review-leg 补采；仅采集不发送）
+[2026-11-28T19:32:28.046Z] [tab-hygiene] 会话页命中 1 个，取末位（最近创建）
+[2026-11-28T19:32:28.046Z] 页面就位: https://chatgpt.com/c/6b0b2b33-125c-83ec-9753-2f43eb458dea
+[2026-11-28T19:32:36.061Z] 静置门通过（2 units）；滚动到底+额外静置 30000ms
+[2026-11-28T19:33:16.122Z] 本轮 user 定位成功: 01b7a597-d286-5a87-9774-2abbfaf8de9b:0:user（标记唯一+最后 user；发送双验报告键=fallback-turn-0:0:user 供对照）
+[2026-11-28T19:33:25.057Z] checks={"final_stop_button_not_visible":true,"tail_is_assistant":true,"dil_uuid_present":true,"uuid_stable":true,"stable_unit_read":true,"target_range_materialized":true,"not_prev_reply_sha":true}
+[2026-11-28T19:33:25.064Z] reply 已落盘: phase0\logs\recoll-wowsakura-20261129-r3\reply.txt（15253 字节，SHA256=3d555e87124ae74c…）
+[2026-11-28T19:33:25.065Z] recoll COMPLETED
+[2026-11-28T19:33:25.190Z] 会话锁已释放（review-leg 补采）

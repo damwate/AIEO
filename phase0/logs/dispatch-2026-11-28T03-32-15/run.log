@@ -1,0 +1,14 @@
+[2026-11-28T03:32:15.378Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-28T03-32-15
+[2026-11-28T03:32:18.312Z] 会话锁已获取 pid=13996 instance=bms-erf lock=gpt-session-bms-erf.lockfile
+[2026-11-28T03:32:18.313Z] === GPT 派单（已有会话，消息 903 字节）===
+[2026-11-28T03:32:19.838Z] [instance] 端口沿用注册表登记: instance=bms-erf port=9303
+[2026-11-28T03:32:19.955Z] [instance] 实例域就绪: instance=bms-erf port=9303 profile=gpt-poc-bms-erf lock=gpt-session-bms-erf.lockfile
+[2026-11-28T03:32:22.609Z] [instance] 清理本实例 Chrome：own=0 foreign(不动)=10 remaining=0
+[2026-11-28T03:32:26.319Z] Chrome 已启动 pid=7824 port=9303
+[2026-11-28T03:32:27.305Z] [tab-hygiene] 选页: 复用既有页#0（既有 1 页）；自建页注册 0 页；既有会话 UUID 0 个
+[2026-11-28T03:32:27.308Z] [tab-hygiene] attach 前页清单 1 页
+[2026-11-28T03:32:37.152Z] 会话就绪: https://chatgpt.com/c/6b093fa6-b4bc-83ec-83da-4f284d068df3
+[2026-11-28T03:32:42.339Z] [ctx-budget] WARN: 累计 31584B（WARN≥24576/HARD≥49152）
+[2026-11-28T03:32:44.094Z] [dispatch] 基线尾部: {"role":"assistant","key":"2c4585ac-031a-5896-b8f2-7321ee201820:2:assistant","assistantUuid":"8e2465fc-b160-4602-b9c1-072b1fd0c006"}
+[2026-11-28T03:33:01.053Z] 会话锁已释放
+[2026-11-28T03:33:01.054Z] 致命错误: 附件挂载未验证（form 内未见文件名 chip），STOP

@@ -1,0 +1,24 @@
+[2026-11-27T07:06:12.863Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-27T07-06-12
+[2026-11-27T07:06:13.328Z] 会话锁已获取 pid=13232 instance=bms-erf lock=gpt-session-bms-erf.lockfile
+[2026-11-27T07:06:13.330Z] === GPT 派单（已有会话，消息 1200 字节）===
+[2026-11-27T07:06:13.858Z] [instance] 端口沿用注册表登记: instance=bms-erf port=9303
+[2026-11-27T07:06:13.976Z] [instance] 实例域就绪: instance=bms-erf port=9303 profile=gpt-poc-bms-erf lock=gpt-session-bms-erf.lockfile
+[2026-11-27T07:06:14.908Z] [instance] 清理本实例 Chrome：own=0 foreign(不动)=26 remaining=0
+[2026-11-27T07:06:17.433Z] Chrome 已启动 pid=4232 port=9303
+[2026-11-27T07:06:18.404Z] [tab-hygiene] 选页: 复用既有页#0（既有 1 页）；自建页注册 0 页；既有会话 UUID 0 个
+[2026-11-27T07:06:18.405Z] [tab-hygiene] attach 前页清单 1 页
+[2026-11-27T07:06:21.641Z] 会话就绪: https://chatgpt.com/c/6b0928b8-6454-83ec-a62c-eb7ff2e8e8cb
+[2026-11-27T07:06:26.682Z] [dispatch] 基线尾部: {"role":"assistant","key":"0df8572d-00f5-5b1f-9aba-94acf0ec13ea:2:assistant","assistantUuid":"ffbb8847-8c37-4dd8-90b5-e71d5e724d18"}
+[2026-11-27T07:06:27.813Z] [ctx-budget] turn+in_bytes=1200B → 6b0928b8-6454-83ec-a62c-eb7ff2e8e8cb
+[2026-11-27T07:06:27.814Z] [dispatch] 发送双验通过（polls=1，user_unit_key=fallback-turn-0:0:user，tail 后观察）
+[2026-11-27T07:06:28.246Z] 截图: sent-dispatch.png
+[2026-11-27T07:08:34.122Z] [dispatch] COMPLETED，1 个 assistant unit，回复 8461 UTF-8 字节，区间窗口 2 个
+[2026-11-27T07:08:34.268Z] 截图: reply-dispatch.png
+[2026-11-27T07:08:34.269Z] 会话 URL 已取得且归属校验 PASS，跳过 reviewer 指针写盘: https://chatgpt.com/c/6b0928b8-6454-83ec-a62c-eb7ff2e8e8cb
+[2026-11-27T07:08:34.273Z] JSON/Schema/绑定校验: NOT_REQUESTED
+[2026-11-27T07:08:34.290Z] [ctx-budget] turn+out_bytes=8461B → 6b0928b8-6454-83ec-a62c-eb7ff2e8e8cb
+[2026-11-27T07:08:34.291Z] M1 本地登记: NOT_REQUESTED（三 ID 均未提供，通用非登记派单）
+[2026-11-27T07:08:35.631Z] [instance] 清理本实例 Chrome：own=9 foreign(不动)=25 remaining=0
+[2026-11-27T07:08:35.633Z] [tab-hygiene] 成功退出：浏览器连接已关+实例 bms-erf Chrome 已清理（精确归属，他实例不动；含本次自建页 0 页）；本实例 tab 清零
+[2026-11-27T07:08:35.634Z] === 派单完成，artifact_sha256=bed87ad6b96ec246cbff8357cfda69cb65ae9ac3dab6e51a2ced24c461af84e6 size_bytes=8461 ===
+[2026-11-27T07:08:35.740Z] 会话锁已释放

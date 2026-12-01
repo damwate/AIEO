@@ -1,0 +1,5 @@
+继续设计一键启动器，请审查：
+【需求】SakuraCat客户端/WoW.exe/wow_proxy启动器三者启动顺序任意；重启电脑后零配置，双击启动器即让wow流量走SakuraCat，全程不需要AI或人工配置介入。
+【已知】SakuraCat1.5.2每次启动重写config.json，本地端口动态（4509→2415实测），无UI端口设置项；ProxyBridge CLI加载.pbprofile做WinDivert进程级转发需管理员权限，UDP ASSOCIATE可用。
+【我的设计】wow_proxy.bat：①轮询等待SakuraCat进程出现且config.json端口处于监听（容忍任意启动顺序，上限10分钟）②无BOM改写.pbprofile端口字段③schtasks /run触发预注册的最高权限计划任务（仅注册时一次UAC，日常运行免UAC）：杀旧CLI→带新profile重启CLI④检测wow.exe若已运行（此时其连接为直连）则taskkill后重启WoW.exe，使连接全部重建被拦截。
+【请回答】1)该设计有无漏洞或更优替代 2)计划任务免UAC的schtasks参数要点与风险 3)重启wow有无更优雅方式 4)CLI运行日志留痕便于自查的方法。

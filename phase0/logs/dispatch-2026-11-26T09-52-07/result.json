@@ -1,0 +1,207 @@
+{
+  "at": "2026-11-26T09:54:35.067Z",
+  "instance_id": "default",
+  "instance_lock_path": "D:\\AIEO\\runtime\\locks\\gpt-session.lockfile",
+  "instance_debug_port": 9222,
+  "instance_profile_dir": "D:\\AIEO\\runtime\\chrome_profiles\\gpt-poc",
+  "message_bytes": 874,
+  "reply": "ChatGPT 说：\n\n[BMS-CHGREC-R4|用户规则裁定]\n\nBMS 变更收款实收口径 R4 字段级裁定\n裁定：支持一次性完整改造\n\n这次用户拍板后，业务规则已经明确，R3 的折后产品额算法继续成立，但需要增加一个重要约束：\n\n变更单只有两种状态：按理论应收金额全额收款，或者本次不收款。不存在部分收款。\n\n并且，无收款变更与收款变更走两条不同的大池子路径，不能混用。\n\n一、A：收款分支三个字段怎么写？\n收款分支裁定\n\n假设：\n\n理论变更应收金额：10,000\n\n理论折后产品额：8,000\n\n非产品费用：2,000\n\n实际实收：10,000\n\n根据 R3：\n\n等价产品额\n=\n实收\n−\n非产品费用\n等价产品额=实收−非产品费用\n=\n10000\n−\n2000\n=\n8000\n=10000−2000=8000\n\n建议字段定义：\n\n字段\n\n\t\n\n收款分支写入值\n\n\t\n\n业务含义\n\n\n\n\namount\n\n\t\n\n理论变更应收金额\n\n\t\n\n本次变更形成的应收\n\n\n\n\ntotalAmount\n\n\t\n\n本次确认实收金额\n\n\t\n\n本次实际收款对应的大池子释放基数\n\n\n\n\nskuAmount\n\n\t\n\n实际折后产品额\n\n\t\n\n本次实收形成的产品额\n\n即：\n\n纯文本\namount      = changeAmount\ntotalAmount = verifiedPaidAmount\nskuAmount   = verifiedPaidAmount - nonProductAmount\n\n这里有一个必须强调的判断：\n\ntotalAmount 写实收，会不会与进度款双重释放？\n\n有可能，但不是必然。关键是项目列表的「收进度款」是否也会将同一笔实收计入 totalAmount。\n\n按照你提供的公式：\n\n𝐸\n=\n合同额\n+\n∑\n𝑎\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\n−\n∑\n𝑡\n𝑜\n𝑡\n𝑎\n𝑙\n𝐴\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\nE=合同额+∑amount−∑totalAmount\n𝐹\n=\n𝑠\n𝑘\n𝑢\n𝑃\n𝑟\n𝑖\n𝑐\n𝑒\n+\n∑\n𝑠\n𝑘\n𝑢\n𝐴\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\n−\n∑\n𝑝\n𝑎\n𝑦\n𝑆\n𝑘\n𝑢\n𝐴\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\nF=skuPrice+∑skuAmount−∑paySkuAmount\n\n当变更单的 totalAmount 写入实收后，本笔会参与大池子释放。\n\n如果同一笔款项后续又通过「收进度款」进入大池子，可能发生重复释放。\n\n因此必须建立以下约束：\n\n变更单收款与项目进度款收款是两个独立收款事件，同一笔实际收款只能进入大池子一次。\n\n建议使用收款事件唯一标识或业务来源标识，避免重复记账。\n\n二、B：无收款分支怎么处理？\n无收款分支保持原逻辑\n\n用户明确要求无收款变更仍然进入原有大池子逻辑。\n\n因此：\n\n字段\n\n\t\n\n无收款分支写入值\n\n\n\n\namount\n\n\t\n\n理论变更应收金额\n\n\n\n\ntotalAmount\n\n\t\n\n0\n\n\n\n\nskuAmount\n\n\t\n\n理论折后产品额\n\n即：\n\n纯文本\namount      = changeAmount\ntotalAmount = 0\nskuAmount   = changeSkuAmount\n\n这与当前 ProjectServiceImpl:1660-1669 的设计保持一致。\n\n为什么这样处理？\n\n无收款变更：\n\n应收金额进入 E。\n\n折后产品额进入 F。\n\n因为 totalAmount=0，本次不释放 paySkuAmount。\n\n后续项目通过「收进度款」形成收款记录，累计释放大池子。\n\n这正好符合用户确认的业务规则。\n\n两条路径对比\n\n路径一：变更时全额收款\n\n产生变更应收\n确认全额实收\n计算实收折后产品额\ntotalAmount 写实收\n进入本次大池子释放\n\n路径二：变更时不收款\n\n产生变更应收\nskuAmount 写理论折后产品额\ntotalAmount 保持 0\n产品额进入大池子待释放\n后续通过项目列表「收进度款」释放\n\n重要：无收款分支不能把 skuAmount 写成 0。 否则项目产品额不会进入 F，后续进度款也无法按照原逻辑释放这笔产品额。\n\n三、C：实收金额校验放在哪里？\n后端强制校验，前端只做提示\n1. 实收金额必须大于等于理论应收\n\n建议：\n\n𝑣\n𝑒\n𝑟\n𝑖\n𝑓\n𝑖\n𝑒\n𝑑\n𝑃\n𝑎\n𝑖\n𝑑\n𝐴\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\n≥\n𝑐\nℎ\n𝑎\n𝑛\n𝑔\n𝑒\n𝐴\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\nverifiedPaidAmount≥changeAmount\n\n并且必须满足金额精度规则，以分为单位比较，避免浮点误差。\n\n前端：\n\n显示理论应收金额。\n\n输入实收金额。\n\n低于理论应收时提示不能提交。\n\n高于理论应收时提示超额部分需要确认。\n\n后端：\n\n重新计算理论应收金额。\n\n重新验证实际收款金额。\n\n不信任前端传入的理论金额。\n\n不信任前端传入的等价产品额。\n\n不允许绕过校验直接保存。\n\n2. 如何与无收款置 0 共存？\n\n这是两个不同的业务分支，不应该用同一套金额校验。\n\n建议引入明确的收款模式：\n\npaymentMode\n\n\t\n\npaidAmount\n\n\t\n\n校验\n\n\n\n\nFULL_PAYMENT\n\n\t\n\n大于等于理论应收\n\n\t\n\n通过\n\n\n\n\nNO_PAYMENT\n\n\t\n\n0\n\n\t\n\n通过\n\n\n\n\n其他模式\n\n\t\n\n其他金额\n\n\t\n\n拒绝\n\n伪代码：\n\nJava\nif (paymentMode == FULL_PAYMENT) {\n    if (paidAmount < changeAmount) {\n        throw new BusinessException(\"实收金额不能低于理论应收金额\");\n    }\n\n    skuAmount = paidAmount - nonProductAmount;\n    totalAmount = paidAmount;\n\n} else if (paymentMode == NO_PAYMENT) {\n    if (paidAmount != 0) {\n        throw new BusinessException(\"无收款模式实收金额必须为0\");\n    }\n\n    skuAmount = changeSkuAmount;\n    totalAmount = 0;\n\n} else {\n    throw new BusinessException(\"不支持的收款模式\");\n}\n\n以上是逻辑示意，具体还需要结合退款、费用拆分和现有收款凭证校验。\n\n3. 一个重要的边界：超额收款\n\n如果允许实收大于理论应收，不能直接把超额部分全部计入产品额。\n\n建议：\n\n纯文本\n理论应收部分 → 按实际非产品费用拆分计算产品额\n超额部分     → 待核实，不直接计入产品额\n\n否则可能出现超额收款导致提成产品额异常增加。\n\n四、D：能否一次改造完成？\n可以，建议一次性完成\n\nR2 建议分两阶段，是因为当时实收规则和大池子释放规则尚未明确。\n\n现在用户已经明确：\n\n变更要么全额收款，要么不收款。\n\n收款变更按实收形成折后产品额。\n\n无收款变更继续按理论产品额进入大池子。\n\n后续进度款负责释放未收款部分。\n\n因此，具备一次性完成改造的业务条件。\n\n但一次改造不意味着直接修改几个字段就上线。必须完成以下联动。\n\n1. 必须修改的范围\n\n模块\n\n\t\n\n改造内容\n\n\n\n\n收款页面\n\n\t\n\n新增收款模式及实收金额\n\n\n\n\n变更金额计算\n\n\t\n\n保留原理论应收和理论产品额\n\n\n\n\nChangeOrderServiceImpl\n\n\t\n\n后端计算实际折后产品额\n\n\n\n\n收款校验\n\n\t\n\n取消实收必须等于理论金额的旧校验，改为全额/不收款校验\n\n\n\n\n变更单落库\n\n\t\n\n按两种模式写入 amount、totalAmount、skuAmount\n\n\n\n\n大池子\n\n\t\n\n验证 E、F、ratio、paySkuAmount\n\n\n\n\n项目进度款\n\n\t\n\n防止与变更单收款重复释放\n\n\n\n\n提成\n\n\t\n\n确认读取折后产品额\n\n\n\n\n审计\n\n\t\n\n保留实收、费用拆分、折扣快照及计算版本\n\n2. 必须完成的回归测试\n\n建议至少覆盖以下场景：\n\n场景\n\n\t\n\n预期结果\n\n\n\n\n变更全额收款\n\n\t\n\ntotalAmount=实收，skuAmount=实收产品部分\n\n\n\n\n变更不收款\n\n\t\n\ntotalAmount=0，skuAmount=理论产品额\n\n\n\n\n实收低于理论应收\n\n\t\n\n后端拒绝\n\n\n\n\n实收等于理论应收\n\n\t\n\n正常通过\n\n\n\n\n实收高于理论应收\n\n\t\n\n按超额处理规则核算\n\n\n\n\n整装变更\n\n\t\n\n正确扣除设计费等\n\n\n\n\n零售变更\n\n\t\n\n正确扣除运费等\n\n\n\n\n同一笔收款重复提交\n\n\t\n\n不重复释放\n\n\n\n\n无收款后收进度款\n\n\t\n\n正常释放\n\n\n\n\n已收款变更再次收进度款\n\n\t\n\n不重复释放\n\n\n\n\n多笔历史变更\n\n\t\n\nE、F 计算正确\n\n\n\n\n提成计算\n\n\t\n\n使用折后产品额\n\n3. 历史差异检查\n\n这次改造必须做新旧数据对比。\n\n重点找出：\n\n已有变更单 totalAmount=0 但实际上已收款的记录。\n\n已有变更单 skuAmount 与实际实收产品额不一致的记录。\n\n已通过进度款释放的变更产品额。\n\n已通过变更单收款释放的产品额。\n\n两条路径可能重复释放的订单。\n\n建议先输出差异表：\n\n项目\n\n\t\n\n旧数据\n\n\t\n\n新规则模拟\n\n\t\n\n差异\n\n\n\n\n变更应收\n\n\t\n\n原值\n\n\t\n\n不变\n\n\t\n\n0\n\n\n\n\n变更实收\n\n\t\n\n原记录\n\n\t\n\n实际确认值\n\n\t\n\n差异\n\n\n\n\nskuAmount\n\n\t\n\n原值\n\n\t\n\n新折后产品额\n\n\t\n\n差异\n\n\n\n\ntotalAmount\n\n\t\n\n原值\n\n\t\n\n新释放基数\n\n\t\n\n差异\n\n\n\n\npaySkuAmount\n\n\t\n\n原值\n\n\t\n\n模拟重算值\n\n\t\n\n差异\n\n\n\n\n提成\n\n\t\n\n原值\n\n\t\n\n模拟新口径\n\n\t\n\n差异\n\n历史数据不能直接批量覆盖，应当先由业务、财务确认差异后再调整。\n\n五、R4 最终字段级裁定\n\n模式一：变更时全额收款\n\nFULL_PAYMENT\n\n字段\n\n\t\n\n写入规则\n\n\n\n\namount\n\n\t\n\nchangeAmount\n\n\n\n\ntotalAmount\n\n\t\n\nverifiedPaidAmount\n\n\n\n\nskuAmount\n\n\t\n\nverifiedPaidAmount − nonProductAmount\n\n模式二：变更时不收款\n\nNO_PAYMENT\n\n字段\n\n\t\n\n写入规则\n\n\n\n\namount\n\n\t\n\nchangeAmount\n\n\n\n\ntotalAmount\n\n\t\n\n0\n\n\n\n\nskuAmount\n\n\t\n\nchangeSkuAmount\n\n其他裁定：\n\nskuRateSnapshot 保留，仅用于审计。\n\n等价产品额不除以 skuRate。\n\n后端重新计算全部金额。\n\n实收低于理论应收禁止提交。\n\n同一笔实收不得同时走变更单和项目进度款释放。\n\n大池子和提成必须在本次改造中完成联动回归。\n\n六、我认为还需要锁定一个关键技术问题\n\n你提供的公式：\n\n𝑟\n𝑎\n𝑡\n𝑖\n𝑜\n=\n本笔\n𝑡\n𝑜\n𝑡\n𝑎\n𝑙\n𝐴\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\n𝐸\nratio=\nE\n本笔totalAmount\n\t​\n\n𝑝\n𝑎\n𝑦\n𝑆\n𝑘\n𝑢\n𝐴\n𝑚\n𝑜\n𝑢\n𝑛\n𝑡\n=\n𝑟\n𝑎\n𝑡\n𝑖\n𝑜\n×\n𝐹\npaySkuAmount=ratio×F\n\n意味着 totalAmount 并不等于 paySkuAmount，而是用于计算本次释放比例的分子。\n\n因此，不能简单认为收款变更写入实收后，只释放本次 skuAmount。它实际释放的是当时整个池子 F 的一个比例。\n\n这点必须作为开发前的重点验证：\n\n收款变更是否应该释放整个项目当前池子的对应比例？\n\n还是只允许释放本次变更新增的产品额？\n\n这两种业务结果完全不同。\n\n如果沿用现有公式，可能同时释放原合同尚未通过进度款收取的产品额。\n\n我建议开发前对一笔已有合同、一次未收款变更、一次全额收款变更做手工账务模拟，验证实际释放结果。\n\n最终裁定：R4 可以批准一次性改造，但批准的是完整的两分支核算改造，不是简单地将 totalAmount 改成实收。必须先验证大池子释放范围及防重复释放机制，才能合并上线。",
+  "user_unit_key": "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+  "start_key_resolved": "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+  "start_resolved_by_marker": true,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "1f2f09c8-f6e1-4563-9db4-a9df151accc2",
+  "stability": {
+    "stable": true,
+    "interval_ms": 6804,
+    "checks": {
+      "interval_at_least_3000ms": true,
+      "first_range_complete": true,
+      "second_range_complete": true,
+      "unit_key_list_equal": true,
+      "unit_count_equal": true,
+      "unit_text_hashes_equal": true,
+      "assistant_uuid_present": true,
+      "assistant_uuid_stable": true,
+      "next_user_boundary_stable": true,
+      "range_end_reason_stable": true
+    },
+    "first": {
+      "read_started_at": "2026-11-26T09:54:27.580Z",
+      "read_finished_at": "2026-11-26T09:54:31.369Z",
+      "unit_keys": [
+        "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant",
+          "sha256": "4b561ea8c4a7e1568915fbdce04def710cd7b3dfc2424d4ce1d033e7131743ec",
+          "size_bytes": 10388
+        }
+      ],
+      "assistant_uuid": "1f2f09c8-f6e1-4563-9db4-a9df151accc2",
+      "next_user_unit_key": null,
+      "start_key_resolved": "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+      "start_resolved_by_marker": true,
+      "range_end_reason": "DOM_BOTTOM"
+    },
+    "second": {
+      "read_started_at": "2026-11-26T09:54:34.383Z",
+      "read_finished_at": "2026-11-26T09:54:34.927Z",
+      "unit_keys": [
+        "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant",
+          "sha256": "4b561ea8c4a7e1568915fbdce04def710cd7b3dfc2424d4ce1d033e7131743ec",
+          "size_bytes": 10388
+        }
+      ],
+      "assistant_uuid": "1f2f09c8-f6e1-4563-9db4-a9df151accc2",
+      "next_user_unit_key": null,
+      "start_key_resolved": "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+      "start_resolved_by_marker": true,
+      "range_end_reason": "DOM_BOTTOM"
+    }
+  },
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:0:user",
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:1:assistant",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant"
+        ],
+        "unit_text_sha256": [
+          "aca878103ac050011ac57fda4c5beed1755adccb55df3c63b0191c69cc634484",
+          "90b8cf943a95959a172da4a6be77727f518fb41c2189332e762f1645e8b048b6",
+          "df8af2e7e48632545dfdefe53dcf835740ead2e0cd98f551901be96b282680d1",
+          "4b561ea8c4a7e1568915fbdce04def710cd7b3dfc2424d4ce1d033e7131743ec"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:0:user",
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:1:assistant",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant"
+        ],
+        "unit_text_sha256": [
+          "aca878103ac050011ac57fda4c5beed1755adccb55df3c63b0191c69cc634484",
+          "90b8cf943a95959a172da4a6be77727f518fb41c2189332e762f1645e8b048b6",
+          "df8af2e7e48632545dfdefe53dcf835740ead2e0cd98f551901be96b282680d1",
+          "4b561ea8c4a7e1568915fbdce04def710cd7b3dfc2424d4ce1d033e7131743ec"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:0:user",
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:1:assistant",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+      "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:0:user",
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:1:assistant",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:0:user",
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:1:assistant",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant"
+        ],
+        "overlap_keys": [
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:0:user",
+          "ed8d175b-6198-5044-b150-7e4e4eb8f281:1:assistant",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:0:user",
+          "2bd0948c-a520-5c33-aa45-55a52fe3f7a7:1:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "json_schema_binding": {
+    "status": "NOT_REQUESTED",
+    "json": {
+      "status": "NOT_REQUESTED"
+    },
+    "schema": {
+      "status": "NOT_REQUESTED"
+    },
+    "binding": {
+      "status": "NOT_REQUESTED",
+      "task_id": "NOT_REQUESTED",
+      "execution_id": "NOT_REQUESTED",
+      "correlation_id": "NOT_REQUESTED"
+    }
+  },
+  "m1_registration": {
+    "status": "NOT_REQUESTED",
+    "reason": "三 ID 均未提供且未显式请求 M1；本次为通用非登记派单",
+    "adapter_scope": "MINIMAL_LOCAL_M1_NOT_FULL_PLATFORM"
+  },
+  "artifact_sha256": "4b561ea8c4a7e1568915fbdce04def710cd7b3dfc2424d4ce1d033e7131743ec",
+  "size_bytes": 10388,
+  "reply_path": "D:\\AIEO\\phase0\\logs\\dispatch-2026-11-26T09-52-07\\reply.txt",
+  "reply_readback_sha256": "4b561ea8c4a7e1568915fbdce04def710cd7b3dfc2424d4ce1d033e7131743ec",
+  "raw_units_path": "D:\\AIEO\\phase0\\logs\\dispatch-2026-11-26T09-52-07\\raw-units.json",
+  "raw_units_sha256": "deecbef54caa56b93128cede454d77c0a8a8f45fc747b022cb90422b88aae398",
+  "raw_units_size_bytes": 15543,
+  "raw_units_readback_sha256": "deecbef54caa56b93128cede454d77c0a8a8f45fc747b022cb90422b88aae398",
+  "session_id": "6b07b3ec-d5b8-83ec-b4b5-8da294984cf3",
+  "conversation_url": "https://chatgpt.com/c/6b07b3ec-d5b8-83ec-b4b5-8da294984cf3",
+  "completion_checks": {
+    "generation_observed": true,
+    "generation_ended": true,
+    "final_stop_button_not_visible": true,
+    "tail_is_assistant": true,
+    "dil_uuid_present": true,
+    "uuid_stable": true,
+    "target_tail_matches_overall": true,
+    "stable_unit_read": true,
+    "target_range_materialized": true,
+    "composer_empty": true,
+    "raw_units_artifact_readback": true,
+    "reply_artifact_readback": true,
+    "json_schema_binding": true,
+    "m1_registration": true
+  }
+}

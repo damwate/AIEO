@@ -1,0 +1,191 @@
+{
+  "at": "2026-11-29T07:29:11.251Z",
+  "instance_id": "default",
+  "instance_lock_path": "D:\\AIEO\\runtime\\locks\\gpt-session.lockfile",
+  "instance_debug_port": 9222,
+  "instance_profile_dir": "D:\\AIEO\\runtime\\chrome_profiles\\gpt-poc",
+  "message_bytes": 1158,
+  "reply": "ChatGPT 说：\n\n1/2 核验结论：发现 1 项问题，暂不通过。\n\n已使用 Python openpyxl 实际读取附件，检查工作表结构、单元格内容、公式、数据验证、数字格式、合并区域及打印设置。\n\n核验结果\n\n核验项目\n\n\t\n\n结果\n\n\t\n\n具体情况\n\n\n\n\n① 工作簿仅两表及顺序\n\n\t\n\n通过\n\n\t\n\n第1表设计师提成签字表；第2表业绩核验明细\n\n\n\n\n标题及预留信息\n\n\t\n\n通过\n\n\t\n\n标题文字准确、居中；姓名、月份、周期均预留\n\n\n\n\n左侧明细表\n\n\t\n\n通过\n\n\t\n\n8列齐全，填写行7～20，共14行\n\n\n\n\n右侧三段核算备注\n\n\t\n\n通过\n\n\t\n\n三段内容齐全，浅色背景，自动换行，文字完整\n\n\n\n\n下方汇总表\n\n\t\n\n通过\n\n\t\n\n8列齐全，线上、线下产品额及施工额有对应公式\n\n\n\n\n签字及日期区域\n\n\t\n\n不通过\n\n\t\n\n核验人签字区域宽度不足\n\n\n\n\n类型下拉选项\n\n\t\n\n通过\n\n\t\n\n仅线上下单、线下订单，允许空值\n\n\n\n\n产品额合计公式\n\n\t\n\n通过\n\n\t\n\nI7:I20 均为整装产品额+零售产品额\n\n\n\n\n末行自动汇总\n\n\t\n\n通过\n\n\t\n\nF21、G21、H21、I21 分别汇总四项\n\n\n\n\n金额两位小数\n\n\t\n\n通过\n\n\t\n\n明细金额、汇总金额均设置 #,##0.00\n\n\n\n\n签字表打印设置\n\n\t\n\n通过\n\n\t\n\n横向打印，1页宽、1页高\n\n问题清单\n\nP1：签字区域空间不够充足。\n\n实际检查发现：\n\n设计师签字区域位于 B 列，列宽约25.47。\n\n核验人签字区域位于 C 列，列宽仅约14.56。\n\n两个签字区域没有横向合并，核验人签字空间尤其狭窄。\n\n虽然第29行高度达到60，且整张签字表设置为一页打印，但高度充足不能弥补横向签字空间不足。\n\n建议整改：\n\n将设计师签字区域扩展至 B:D 列。\n\n将核验人签字区域扩展至 E:G 列。\n\n日期行对应合并或扩展，保证手写签名和日期空间。\n\n保持签字区完整处于第一页，不得分页拆开。\n\n本轮结论：1/2 暂不通过，等待第二条标准及后续整改复核。",
+  "user_unit_key": "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+  "start_key_resolved": "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+  "start_resolved_by_marker": false,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "fad30bc4-7237-4662-82aa-55b265b947b8",
+  "stability": {
+    "stable": true,
+    "interval_ms": 3587,
+    "checks": {
+      "interval_at_least_3000ms": true,
+      "first_range_complete": true,
+      "second_range_complete": true,
+      "unit_key_list_equal": true,
+      "unit_count_equal": true,
+      "unit_text_hashes_equal": true,
+      "assistant_uuid_present": true,
+      "assistant_uuid_stable": true,
+      "next_user_boundary_stable": true,
+      "range_end_reason_stable": true
+    },
+    "first": {
+      "read_started_at": "2026-11-29T07:29:06.937Z",
+      "read_finished_at": "2026-11-29T07:29:07.509Z",
+      "unit_keys": [
+        "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant",
+          "sha256": "5425b242a772f2d4255b7ff9ff9b0151d418932fc22070393679e7d02632ee9a",
+          "size_bytes": 1990
+        }
+      ],
+      "assistant_uuid": "fad30bc4-7237-4662-82aa-55b265b947b8",
+      "next_user_unit_key": null,
+      "start_key_resolved": "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+      "start_resolved_by_marker": false,
+      "range_end_reason": "DOM_BOTTOM"
+    },
+    "second": {
+      "read_started_at": "2026-11-29T07:29:10.523Z",
+      "read_finished_at": "2026-11-29T07:29:11.099Z",
+      "unit_keys": [
+        "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant",
+          "sha256": "5425b242a772f2d4255b7ff9ff9b0151d418932fc22070393679e7d02632ee9a",
+          "size_bytes": 1990
+        }
+      ],
+      "assistant_uuid": "fad30bc4-7237-4662-82aa-55b265b947b8",
+      "next_user_unit_key": null,
+      "start_key_resolved": "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+      "start_resolved_by_marker": false,
+      "range_end_reason": "DOM_BOTTOM"
+    }
+  },
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "e7ca40f9200962f204961200a96745f5217bd1c7a54f89168acf34e6ad6500d0",
+          "5425b242a772f2d4255b7ff9ff9b0151d418932fc22070393679e7d02632ee9a"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "e7ca40f9200962f204961200a96745f5217bd1c7a54f89168acf34e6ad6500d0",
+          "5425b242a772f2d4255b7ff9ff9b0151d418932fc22070393679e7d02632ee9a"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+      "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant"
+        ],
+        "overlap_keys": [
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:0:user",
+          "73ef8b0b-aab3-57b2-94a0-7a703b7fdb6a:2:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "json_schema_binding": {
+    "status": "NOT_REQUESTED",
+    "json": {
+      "status": "NOT_REQUESTED"
+    },
+    "schema": {
+      "status": "NOT_REQUESTED"
+    },
+    "binding": {
+      "status": "NOT_REQUESTED",
+      "task_id": "NOT_REQUESTED",
+      "execution_id": "NOT_REQUESTED",
+      "correlation_id": "NOT_REQUESTED"
+    }
+  },
+  "m1_registration": {
+    "status": "NOT_REQUESTED",
+    "reason": "三 ID 均未提供且未显式请求 M1；本次为通用非登记派单",
+    "adapter_scope": "MINIMAL_LOCAL_M1_NOT_FULL_PLATFORM"
+  },
+  "artifact_sha256": "5425b242a772f2d4255b7ff9ff9b0151d418932fc22070393679e7d02632ee9a",
+  "size_bytes": 1990,
+  "reply_path": "D:\\AIEO\\phase0\\logs\\dispatch-2026-11-29T07-25-49\\reply.txt",
+  "reply_readback_sha256": "5425b242a772f2d4255b7ff9ff9b0151d418932fc22070393679e7d02632ee9a",
+  "raw_units_path": "D:\\AIEO\\phase0\\logs\\dispatch-2026-11-29T07-25-49\\raw-units.json",
+  "raw_units_sha256": "305f4bf9f7f98e918ad9e539c7143483c22edbb7329f33799a4745611aafe23f",
+  "raw_units_size_bytes": 5313,
+  "raw_units_readback_sha256": "305f4bf9f7f98e918ad9e539c7143483c22edbb7329f33799a4745611aafe23f",
+  "session_id": "6b0bd3b4-6a10-83ee-a7ad-e69a02aecf15",
+  "conversation_url": "https://chatgpt.com/c/6b0bd3b4-6a10-83ee-a7ad-e69a02aecf15",
+  "completion_checks": {
+    "generation_observed": true,
+    "generation_ended": true,
+    "final_stop_button_not_visible": true,
+    "tail_is_assistant": true,
+    "dil_uuid_present": true,
+    "uuid_stable": true,
+    "target_tail_matches_overall": true,
+    "stable_unit_read": true,
+    "target_range_materialized": true,
+    "composer_empty": true,
+    "raw_units_artifact_readback": true,
+    "reply_artifact_readback": true,
+    "json_schema_binding": true,
+    "m1_registration": true
+  }
+}

@@ -1,0 +1,11 @@
+[2026-11-27T18:33:04.133Z] 补采实例域: instance=default lock=D:\AIEO\runtime\locks\gpt-session.lockfile cdp=http://127.0.0.1:9222
+[2026-11-27T18:33:04.134Z] 会话锁已获取（cdrive-r1 recoll；仅采集不发送）
+[2026-11-27T18:33:04.552Z] [tab-hygiene] 会话页命中 1 个，取末位（最近创建）
+[2026-11-27T18:33:04.869Z] 既有页已 reload（L-018 (b) 变体：发送确认但 DOM 未物化 → 先 reload 再补采）
+[2026-11-27T18:33:04.870Z] 页面就位: https://chatgpt.com/c/6b09cc08-5460-83ea-a603-bb8c8e5ec5c8?__cf_chl_rt_tk=3EkHUYtS7ZlG1mPhSeK40ta.3pip8M5qq73Ld0guoFo-1795804385-1.0.1.1-xOztiRuyzvBt2B6WiCnVh_w6ckXSDq0w8JhpqrHx5_U
+[2026-11-27T18:33:23.839Z] 静置门通过（2 units）；滚动到底+额外静置 30000ms
+[2026-11-27T18:34:04.059Z] 本轮 user 定位成功: bde49abe-cab5-5265-8467-d57af8b4d50b:0:user（标记唯一+最后 user；发送双验报告键=fallback-turn-0:0:user 供对照）
+[2026-11-27T18:34:08.154Z] checks={"final_stop_button_not_visible":true,"tail_is_assistant":true,"dil_uuid_present":true,"uuid_stable":true,"stable_unit_read":true,"target_range_materialized":true,"not_prev_reply_sha":true}
+[2026-11-27T18:34:08.161Z] reply 已落盘: D:\AIEO\phase0\logs\recoll-cdrive-r1\reply.txt（15281 字节，SHA256=9dc2f4df2f518976…）
+[2026-11-27T18:34:08.162Z] recoll COMPLETED
+[2026-11-27T18:34:08.287Z] 会话锁已释放（cdrive-r1 recoll）

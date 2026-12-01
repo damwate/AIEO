@@ -1,0 +1,94 @@
+{
+  "format_version": "1.1",
+  "extracted_at": "2026-11-28T18:08:46.705Z",
+  "user_unit_key": "2b4d7295-929e-527d-af98-08603a10c16c:0:user",
+  "start_key_resolved": "2b4d7295-929e-527d-af98-08603a10c16c:0:user",
+  "start_resolved_by_marker": false,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "2b4d7295-929e-527d-af98-08603a10c16c:2:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "7168df5c-dc9a-4a08-b2b1-c3613209a862",
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "2b4d7295-929e-527d-af98-08603a10c16c:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "2b4d7295-929e-527d-af98-08603a10c16c:0:user",
+          "2b4d7295-929e-527d-af98-08603a10c16c:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "15a19460a86d971593a9aaf15e01d680f48e01d6f9152ac7a0087d0ccfd6bcef",
+          "b1e11f4c99bfbb253511919e6d2c0e85c919929d93b4f21e8ac8b5d893358460"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "2b4d7295-929e-527d-af98-08603a10c16c:0:user",
+          "2b4d7295-929e-527d-af98-08603a10c16c:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "15a19460a86d971593a9aaf15e01d680f48e01d6f9152ac7a0087d0ccfd6bcef",
+          "b1e11f4c99bfbb253511919e6d2c0e85c919929d93b4f21e8ac8b5d893358460"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "2b4d7295-929e-527d-af98-08603a10c16c:0:user",
+          "2b4d7295-929e-527d-af98-08603a10c16c:2:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "2b4d7295-929e-527d-af98-08603a10c16c:0:user",
+      "2b4d7295-929e-527d-af98-08603a10c16c:2:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "2b4d7295-929e-527d-af98-08603a10c16c:0:user",
+          "2b4d7295-929e-527d-af98-08603a10c16c:2:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "2b4d7295-929e-527d-af98-08603a10c16c:0:user",
+          "2b4d7295-929e-527d-af98-08603a10c16c:2:assistant"
+        ],
+        "overlap_keys": [
+          "2b4d7295-929e-527d-af98-08603a10c16c:0:user",
+          "2b4d7295-929e-527d-af98-08603a10c16c:2:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "units": [
+    {
+      "key": "2b4d7295-929e-527d-af98-08603a10c16c:2:assistant",
+      "role": "assistant",
+      "text": "ChatGPT 说：\n两个独立技术咨询\n\n先给出核心判断：\n\nSakuraCat： inbounds[0].listen_port 是 sing-box 的本地监听端口。固定端口在技术上完全可行，但 SakuraCat 自己每次启动重写配置，意味着直接修改生成的 config.json 很可能只是临时生效。需要区分客户端是否提供持久化设置，以及是否存在官方支持的启动参数。\n\n夸克网盘： 非会员下载慢，首先要区分本地网络瓶颈和服务端账号限速。调整客户端任务数、关闭限速可以优化资源分配，但不能保证突破非会员的服务端速度限制。\n\n下面分别给出操作步骤，并区分已证实的功能和需要实机验证的部分。\n\n一、Windows SakuraCat 固定本地混合代理端口\n1.1 先理解端口的作用\n\n你目前的配置：\n\n纯文本\n%APPDATA%\\sakuracat\\sakuracat\\config.json\n\n其中：\n\nJSON\n{\n  \"inbounds\": [\n    {\n      \"type\": \"mixed\",\n      \"listen\": \"127.0.0.1\",\n      \"listen_port\": 4509\n    }\n  ]\n}\n\n这里的 mixed 是 sing-box 的混合入站，通常同时接受 HTTP 和 SOCKS 代理请求。\n\nlisten_port 就是本机应用连接 SakuraCat 时使用的端口。\n\n例如：\n\n配置\n\n\t\n\n作用\n\n\n\n\n127.0.0.1\n\n\t\n\n只允许本机连接\n\n\n\n\n4509\n\n\t\n\n当前本地代理端口\n\n\n\n\nmixed\n\n\t\n\n混合代理协议\n\nsing-box 官方配置文档明确支持通过 listen_port 指定监听端口。\nsing-box\n+1\n\n1.2 UI 是否可以固定端口？\n尚未证实有此功能\n\nSakuraCat 官方 Windows 使用说明主要介绍：\n\n安装客户端。\n\n登录账号。\n\n选择节点。\n\n连接。\n\n开启系统代理。\n\n公开的官方教程没有明确列出本地 mixed 代理端口的自定义设置项。\nSakuraCat\n+1\n\n建议你先做一次实机检查：\n\n打开 SakuraCat。\n\n进入设置（Settings）。\n\n检查是否存在：\n\n本地代理端口（Local Proxy Port）\n\nHTTP 代理端口\n\nSOCKS 代理端口\n\n混合端口（Mixed Port）\n\n高级设置（Advanced）\n\n如果存在，设置为 2080，保存。\n\n完全退出 SakuraCat，再重新启动。\n\n检查配置文件是否仍然为 2080。\n\n如果没有相关设置，不建议把修改配置文件当成正式解决方案。\n\n1.3 直接修改 config.json 是否有效？\n只能作为临时测试\n\n可以这样验证：\n\n第一步：完全退出客户端\n\n确认 SakuraCat 已退出，包括系统托盘进程。\n\n任务管理器中检查是否还有 SakuraCat 相关进程。\n\n第二步：备份配置\n\n打开 PowerShell：\n\npowershell\n$cfg = \"$env:APPDATA\\sakuracat\\sakuracat\\config.json\"\n\nCopy-Item $cfg \"$cfg.bak\"\n\n第三步：修改端口\n\n将：\n\nJSON\n\"listen_port\": 4509\n\n修改为：\n\nJSON\n\"listen_port\": 2080\n\n注意：如果存在多个 inbound，先确认修改的是实际使用的 mixed 入站。\n\n第四步：启动客户端\n\n重新启动 SakuraCat，检查：\n\npowershell\nGet-NetTCPConnection -State Listen |\nWhere-Object LocalPort -In 2080,4509\n\n再检查配置文件：\n\npowershell\nGet-Content $cfg\n\n如果客户端启动后又变成其他端口，说明配置文件是客户端生成的运行时配置，手动修改无法持久化。\n\n第五步：检查实际监听\n\npowershell\nnetstat -ano | findstr LISTENING\n\n确认 2080 是否由 SakuraCat 对应进程监听。\n\n1.4 有没有命令行参数或环境变量？\n\n这里需要特别谨慎。\n\nsing-box 本身支持通过命令行启动指定配置文件，例如：\n\npowershell\nsing-box.exe run -c config.json\n\n但这不代表 SakuraCat GUI 客户端也支持：\n\n纯文本\n--port 2080\n\n或者：\n\n纯文本\nSAKURACAT_PORT=2080\n\n目前没有找到 SakuraCat 官方公开文档对这些参数或环境变量的支持说明。不能把 sing-box 内核参数直接当成 SakuraCat 客户端参数。\nSakuraCat\n+1\n\n建议不要盲目添加环境变量或修改快捷方式参数。\n\n1.5 我更推荐的解决方案\n\n如果你的目的是让其他软件、脚本或者本机服务始终通过固定端口连接 SakuraCat，我建议优先采用以下顺序：\n\n方案\n\n\t\n\n推荐程度\n\n\t\n\n说明\n\n\n\n\n客户端原生固定端口设置\n\n\t\n\n最高\n\n\t\n\n最稳定\n\n\n\n\n官方支持的配置覆盖机制\n\n\t\n\n高\n\n\t\n\n需要确认客户端是否支持\n\n\n\n\n本地端口转发中间层\n\n\t\n\n中\n\n\t\n\n不修改 SakuraCat 配置\n\n\n\n\n每次启动后自动修改 JSON\n\n\t\n\n低\n\n\t\n\n有启动时序和覆盖风险\n\n\n\n\n修改客户端程序本身\n\n\t\n\n不推荐\n\n\t\n\n更新容易失效\n\n端口转发中间层方案\n\n如果 SakuraCat 每次随机分配端口，可以让一个固定端口作为入口，再转发到实际端口。\n\n例如：\n\n纯文本\n其他应用\n   |\n   v\n127.0.0.1:2080（固定）\n   |\n   v\n127.0.0.1:4509（SakuraCat 当前端口）\n\nWindows 可以用 netsh interface portproxy 实现 TCP 转发。\n\n但有一个重要限制：\n\nportproxy 主要支持 TCP。\n\nmixed 代理还可能需要 UDP。\n\n如果目标端口变化，转发规则也必须同步更新。\n\n所以这不是完整透明的 mixed 代理解决方案。我不建议在尚未确定 UDP 使用需求前直接部署。\n\n我建议你先做一个小验证\n\n打开 PowerShell，执行：\n\npowershell\n$cfg = \"$env:APPDATA\\sakuracat\\sakuracat\\config.json\"\n\nGet-Content $cfg -Raw | ConvertFrom-Json |\nSelect-Object -ExpandProperty inbounds |\nFormat-List type,listen,listen_port\n\n把结果发给我。\n\n另外，告诉我你固定端口主要是给什么使用：\n\nAIEO / Python 脚本\n\n本地其他 AI 工具\n\nWindows 系统代理\n\nDocker / WSL\n\n其他应用\n\n这会决定最合适的实现方式。\n\n二、夸克网盘 Windows 非会员下载提速\n2.1 先说一个现实问题：1000M 宽带不代表网盘能跑满\n非会员服务端限速是重要因素\n\n你需要区分：\n\n本地网络速度：宽带、路由器、网卡、运营商。\n\n夸克服务器给当前账号分配的下载速度。\n\n单个文件的下载链路质量。\n\n即使你的宽带达到 1000Mbps，理论下载速度约为 125MB/s，也不意味着夸克非会员能达到这个速度。\n\n夸克会员协议明确将极速下载列为会员专享权益。\n阿里巴巴条款\n+1\n\n因此，不能指望调整线程数就把几十 KB/s 变成几十 MB/s。\n\n2.2 Windows 客户端设置优化\n建议首先执行\n\n夸克官方帮助中心明确提供下载限速和并行任务数设置，但没有在这份说明中提供单文件下载线程数或 TCP/QUIC 协议切换选项。\n夸克使用手册\n\n具体操作：\n\n第一步：打开夸克网盘客户端\n\n进入：\n\n纯文本\n传输 → 下载 → 右上角传输设置\n\n第二步：关闭下载限速\n\n找到：\n\n纯文本\n下载限速\n\n选择：\n\n纯文本\n不限速 / 关闭限速\n\n这是最直接的客户端优化。\n\n第三步：调整并行任务数\n\n官方说明：\n\n并行任务数少：单个任务能获得更多网络资源。\n\n并行任务数多：可以同时下载多个文件，但任务之间共享带宽。\n\n建议：\n\n下载场景\n\n\t\n\n建议并行任务数\n\n\n\n\n单个大文件\n\n\t\n\n1\n\n\n\n\n2～3 个文件\n\n\t\n\n2\n\n\n\n\n多个小文件\n\n\t\n\n2～3\n\n不要认为并行任务越多，单文件下载就越快。\n\n第四步：重新创建下载任务\n\n修改设置后，暂停当前任务，再重新启动下载。\n\n如果没有效果，可以取消任务后重新创建，避免旧任务沿用之前的配置。\n\n2.3 下载协议应该怎么选择？\n\n这里容易被一些网络教程误导。\n\n目前夸克官方帮助文档公开说明了：\n\n下载限速。\n\n并行任务数。\n\n暂停和继续。\n\nBT / 磁力链任务。\n\n没有公开说明让用户自行切换 HTTP、HTTPS、HTTP/2、QUIC 或 TCP 下载协议的功能。\n夸克使用手册\n\n因此：\n\n不建议通过修改客户端配置强行切换协议。\n\n不建议通过抓包修改下载请求。\n\n不要相信所谓修改一个协议参数就能突破账号限速的教程。\n\n2.4 网页版与 Windows 客户端，哪个更快？\n建议做一次对照测试\n\n不能简单认定网页版一定比客户端快，也不能认定客户端一定更快。\n\n建议使用同一个文件进行测试。\n\n对照测试方法\n\n测试 A\n\nWindows 客户端\n\n使用同一网络。\n\n关闭其他下载任务。\n\n下载同一个大文件。\n\n记录稳定运行 2 分钟后的速度。\n\n测试 B\n\n夸克网页版\n\n使用同一个账号。\n\n打开同一文件。\n\n选择下载。\n\n记录稳定运行 2 分钟后的速度。\n\n测试记录\n\n项目\n\n\t\n\n客户端\n\n\t\n\n网页版\n\n\n\n\n平均速度\n\n\t\n\n待测\n\n\t\n\n待测\n\n\n\n\n峰值速度\n\n\t\n\n待测\n\n\t\n\n待测\n\n\n\n\n是否掉速\n\n\t\n\n待测\n\n\t\n\n待测\n\n\n\n\n是否中断\n\n\t\n\n待测\n\n\t\n\n待测\n\n注意：不要同时下载同一个文件，否则两边会争抢带宽，影响测试结果。\n\n如果网页版明显更快，可以暂时使用网页版；如果两边都维持几十 KB/s，说明更可能是账号权益或服务端链路问题，而不是 Windows 客户端本身的问题。\n\n2.5 合规的官方加速途径\n\n我建议按以下优先级考虑：\n\n方案 A：官方会员权益\n\n夸克会员协议明确将极速下载列入会员服务权益，具体等级和实际权益以购买页面为准。\n阿里巴巴条款\n\n如果你经常下载几十 GB 的文件，这是最直接的官方途径。\n\n方案 B：关注官方活动\n\n可以关注：\n\n夸克网盘会员中心。\n\n官方限时会员活动。\n\n官方新人优惠。\n\n官方赠送的会员体验权益。\n\n不要购买来路不明的低价会员账号。\n\n方案 C：选择合理的下载时间\n\n建议尝试：\n\n时间\n\n\t\n\n建议\n\n\n\n\n凌晨 00:00～06:00\n\n\t\n\n优先测试\n\n\n\n\n上午 09:00～11:00\n\n\t\n\n第二选择\n\n\n\n\n下午 14:00～17:00\n\n\t\n\n第三选择\n\n\n\n\n晚上 19:00～23:00\n\n\t\n\n避开高峰，视情况测试\n\n这只是网络拥堵方面的测试建议，并不是夸克承诺的非会员提速时段。\n\n如果不同时间速度完全一致，基本可以排除单纯的时段拥堵。\n\n2.6 哪些第三方加速工具不建议使用？\n\n下面这些类型尤其需要警惕：\n\n工具类型\n\n\t\n\n风险\n\n\t\n\n建议\n\n\n\n\n破解 SVIP / 会员解锁版\n\n\t\n\n可能盗号、植入木马\n\n\t\n\n不使用\n\n\n\n\n修改客户端 DLL / EXE\n\n\t\n\n破坏程序完整性\n\n\t\n\n不使用\n\n\n\n\n获取真实下载直链的插件\n\n\t\n\n可能涉及规避访问控制\n\n\t\n\n不使用\n\n\n\n\n多线程直链下载器\n\n\t\n\n可能违反服务规则，链接也可能失效\n\n\t\n\n不使用\n\n\n\n\n共享账号加速服务\n\n\t\n\n账号安全和设备限制风险\n\n\t\n\n不使用\n\n\n\n\n不明来源的高速代理\n\n\t\n\n流量劫持、隐私泄露\n\n\t\n\n不使用\n\n\n\n\n声称突破服务端限速的加速器\n\n\t\n\n宣传效果无法验证\n\n\t\n\n不付费尝试\n\n尤其注意，夸克 2026 年 1 月 30 日生效的 PC 端服务协议：\n\n第四条第 4 款第（5）项：禁止修改或伪造程序运行中的指令、数据、数据包，以改变服务内容或运行效果。\n\n第（6）项：禁止干扰服务运行或规避内容保护机制、数据度量工具。\n\n第（7）项：禁止通过第三方软件或技术手段获取下载地址并公开传播。\n阿里巴巴条款\n+1\n\n这并不意味着所有第三方下载管理器都必然违规，但涉及破解会员、伪造请求、提取受保护下载地址的工具，不建议尝试。\n\n2.7 给你一套实际可执行的排查顺序\n\n考虑到你是千兆宽带，建议不要在下载线程上花太多时间。\n\n夸克免费提速执行清单\n\n完成进度\n\n0/9\n\n确认 Windows 客户端更新到官方最新版\n关闭客户端下载限速\n将并行任务数设置为 1\n暂停其他下载及网盘同步任务\n使用网线连接路由器，避免 Wi-Fi 波动\n选择同一个大文件测试 2 分钟\n使用网页版下载同一个文件进行对照\n分别在凌晨和晚间测试速度\n如果客户端与网页端均很慢，咨询官方客服确认账号下载权益\n三、两个问题的最终建议\n\n问题\n\n\t\n\n我的建议\n\n\n\n\nSakuraCat 端口随机变化\n\n\t\n\n优先寻找原生配置入口；不要直接依赖修改生成文件\n\n\n\n\nSakuraCat 无原生端口设置\n\n\t\n\n研究稳定的本地代理转发入口，注意 TCP/UDP 差异\n\n\n\n\n夸克非会员下载慢\n\n\t\n\n关闭限速、单任务测试、对比网页版\n\n\n\n\n夸克仍然只有几十 KB/s\n\n\t\n\n优先判断服务端账号限速，不要继续折腾线程数\n\n\n\n\n是否购买第三方加速器\n\n\t\n\n不建议\n\n官方参考资料：\n\nSakuraCat 官方客户端下载与使用教程\n\nSakuraCat 官方帮助中心\n\nsing-box 监听端口配置文档\n\n夸克官方极速下载帮助\n\n夸克网盘 PC 端服务协议\n\n我建议下一步先解决 SakuraCat。 你把当前 config.json 中完整的 inbounds 数组贴出来（删除敏感信息即可），再提供 SakuraCat 的版本号。我可以据此给你设计一个固定端口方案，尽量不修改客户端本身，也不影响原有节点、系统代理和路由规则。",
+      "text_sha256": "b1e11f4c99bfbb253511919e6d2c0e85c919929d93b4f21e8ac8b5d893358460",
+      "size_bytes": 12678,
+      "assistant_uuid": "7168df5c-dc9a-4a08-b2b1-c3613209a862"
+    }
+  ]
+}

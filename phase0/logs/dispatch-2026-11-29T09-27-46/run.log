@@ -1,0 +1,11 @@
+[2026-11-29T09:27:46.254Z] 证据目录: D:\AIEO\phase0\logs\dispatch-2026-11-29T09-27-46
+[2026-11-29T09:27:48.235Z] 会话锁已获取 pid=15552 instance=default lock=gpt-session.lockfile
+[2026-11-29T09:27:48.237Z] === GPT 派单（已有会话，消息 684 字节）===
+[2026-11-29T09:27:48.239Z] [instance] 实例域就绪: instance=default port=9222 profile=gpt-poc lock=gpt-session.lockfile
+[2026-11-29T09:27:49.331Z] 复用本实例调试端口 9222（归属核验 own=9）
+[2026-11-29T09:27:49.418Z] [tab-hygiene] 选页: 复用既有页#0（既有 1 页）；自建页注册 0 页；既有会话 UUID 1 个
+[2026-11-29T09:27:49.419Z] [tab-hygiene] attach 前页清单 1 页
+[2026-11-29T09:27:55.666Z] 会话就绪: https://chatgpt.com/c/6b0bd3b4-6a10-83ee-a7ad-e69a02aecf15
+[2026-11-29T09:28:00.991Z] [dispatch] 基线尾部: {"role":"assistant","key":"b3f95c6a-b661-5f40-a71f-70bc27fbf2f9:2:assistant","assistantUuid":"368f1ec3-7d11-4428-86e8-e0d67f51c317"}
+[2026-11-29T09:28:16.908Z] 会话锁已释放
+[2026-11-29T09:28:16.909Z] 致命错误: 附件挂载未验证（form 内未见文件名 chip），STOP

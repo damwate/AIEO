@@ -1,0 +1,26 @@
+[
+  {
+    "key": "887a01da-adf3-5c11-91f3-3d9f838e2516:0:user",
+    "role": "user",
+    "visible": true,
+    "text_head": "[BMS-CHGREC-R5|强收规则影响|新会话首派]\n接棒：旧会话6b07b3ec达HARD(49621B)，按L-018迁移，本轮首派非重发。R3/R4结论：等价产品额=实收−非产品费（折后不除skuRate）；FULL_PAYMEN"
+  },
+  {
+    "key": "887a01da-adf3-5c11-91f3-3d9f838e2516:2:assistant",
+    "role": "assistant",
+    "visible": true,
+    "text_head": "ChatGPT 说：\n\n[BMS-CHGREC-R5|强收规则影响|新会话首派]\n\n一、总体裁定\n\n我的建议是：A 原则成立，但必须把「强制收款」与「退款」分成两条业务路径；B 负变更不能套用实收≥理论额；C 前端选择器必须服从后端业务规则"
+  },
+  {
+    "key": "32509420-4e66-5185-bd30-370a66d4944c:0:user",
+    "role": "user",
+    "visible": true,
+    "text_head": "[BMS-CHGREC-R6|退款上限口径]\n用户补充规则：退款金额不允许超过原购买金额。请锁定字段口径：\nA \"原购买金额\"是该变更单实收金额(verifiedPaidAmount)还是理论应收(changeAmount)？若NO_PAY"
+  },
+  {
+    "key": "32509420-4e66-5185-bd30-370a66d4944c:2:assistant",
+    "role": "assistant",
+    "visible": true,
+    "text_head": "ChatGPT 说：\n\n[BMS-CHGREC-R6|退款上限口径]\n\n一、核心裁定\n\n建议锁定一个原则：\n\n退款上限以历史真实发生的客户购买/付款金额为依据，不以理论应收金额代替真实购买金额。\n\n因此，R5 提出的：\n\n退款产品额绝对值 "
+  }
+]

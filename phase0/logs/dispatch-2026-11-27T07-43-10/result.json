@@ -1,0 +1,207 @@
+{
+  "at": "2026-11-27T07:45:24.632Z",
+  "instance_id": "bms-erf",
+  "instance_lock_path": "D:\\AIEO\\runtime\\locks\\gpt-session-bms-erf.lockfile",
+  "instance_debug_port": 9303,
+  "instance_profile_dir": "D:\\AIEO\\runtime\\chrome_profiles\\gpt-poc-bms-erf",
+  "message_bytes": 986,
+  "reply": "ChatGPT 说：\n\n[规划R4|P1统一生命周期|b-20261127-bms-production-triage]\n\n总体裁定：有条件 PASS，允许按本轮方案进入独立实施；以下 REWORK 项必须在编码前明确。\n\nP0 继续 HOLD，不受本次 P1 裁定影响。本次只批准 P1 按限定范围实施，不代表批准推送、合并或生产发布。\n\n一、逐项裁定\n\n项目\n\n\t\n\n裁定\n\n\t\n\n依据与要求\n\n\n\n\n新会话统一 30 天\n\n\t\n\nPASS\n\n\t\n\n2592000 秒，替代此前约 3.17 年的 Cookie 方案\n\n\n\n\n账密 / qywxOAuth 签发 Token\n\n\t\n\nPASS\n\n\t\n\n两条签发路径必须使用同一生命周期规则\n\n\n\n\nBMS 两处主 Cookie\n\n\t\n\nPASS\n\n\t\n\nFrameCookieUtils、MobileOAuthController 与 ACL Token 保持一致\n\n\n\n\n历史 Token\n\n\t\n\nPASS\n\n\t\n\n不改旧 expire、不批量删除，按原有效期自然失效\n\n\n\n\nUserToken.isValid()\n\n\t\n\nREWORK\n\n\t\n\n统一判断方向正确，但需明确时间处理与测试方式\n\n\n\n\n四处统一调用\n\n\t\n\nPASS\n\n\t\n\ngetByToken/menu/config/AuthInterceptor 统一调用，不得各自实现不同判断\n\n\n\n\n去除两处批删\n\n\t\n\nPASS\n\n\t\n\n允许同一用户多会话并存\n\n\n\n\n安全随机 32 位 Token\n\n\t\n\nPASS\n\n\t\n\n使用 UUID.randomUUID().toString().replace(\"-\", \"\") 或等价安全随机实现\n\n\n\n\nlogout 单 Token 吊销\n\n\t\n\nPASS\n\n\t\n\n仅 deleteByToken(id)，不得按 userId 批量删除\n\n\n\n\n修改范围\n\n\t\n\nPASS\n\n\t\n\nACL 与 BMS 限定文件，不碰 P0 HTML\n\n二、必须修订的两个细节\n\nREWORK-1：isValid() 的时间判断必须可测试、无时区歧义。\n\n建议语义固定为：\n\nexpireTime == null：无效。\n\nexpireTime <= 当前时间：无效。\n\nexpireTime > 当前时间：有效。\n\nToken 不存在、已删除、已吊销：无效。\n\nUserToken.isValid() 可以承担统一判断，但建议不要在实体内部散落不可控的系统时间调用。优先使用统一时钟来源（例如统一时间服务或可注入 Clock），确保边界测试可以固定时间。\n\n另外，必须核实 expireTime 的实际类型、存储单位、时区和比较方式。不能将秒、毫秒、数据库时间或 Java 时间类型混用。\n\nREWORK-2：30 天必须是服务端 Token 与浏览器 Cookie 的同一有效期契约。\n\n不能只把 Cookie Max-Age 改成 2592000 秒，就认为服务端也同步了。\n\n必须核实：\n\nACL 两条登录路径实际写入的 expireTime，确实是登录时刻加 30 天。\n\nBMS 两处主 Cookie 的 Max-Age 都是 2592000 秒。\n\nCookie 过期时间不得晚于对应服务端 Token 的有效期。\n\nOAuth 登录及回调路径没有另外设置较长或较短的 Cookie 生命周期。\n\nCookie 原有 Path、Domain、HttpOnly、Secure、SameSite 属性不因本次修改而丢失或改变。\n\n特别注意：Cookie 先到期、Token 仍有效，只会促使用户重新登录，这是可接受的；Cookie 仍有效但服务端 Token 已过期，必须拒绝认证。\n\n三、测试验收矩阵\n\n以下测试全部保留，作为 P1 独立验收的必测项：\n\n编号\n\n\t\n\n测试场景\n\n\t\n\n必须证明的结果\n\n\n\n\nT01\n\n\t\n\n账密登录\n\n\t\n\n签发独立 Token，服务端有效期为 30 天\n\n\n\n\nT02\n\n\t\n\nqywxOAuth 登录\n\n\t\n\n签发独立 Token，生命周期与账密一致\n\n\n\n\nT03\n\n\t\n\n双浏览器 A/B 登录\n\n\t\n\n两个 Token 同时存在，互不覆盖\n\n\n\n\nT04\n\n\t\n\nA、B 同时请求业务接口\n\n\t\n\n两个会话均可正常认证\n\n\n\n\nT05\n\n\t\n\nA 退出\n\n\t\n\n只吊销 A 的 Token\n\n\n\n\nT06\n\n\t\n\nA 退出后 B 请求\n\n\t\n\nB 继续正常使用\n\n\n\n\nT07\n\n\t\n\n过期 Token\n\n\t\n\n业务接口拒绝\n\n\n\n\nT08\n\n\t\n\nNULL expire Token\n\n\t\n\n业务接口拒绝\n\n\n\n\nT09\n\n\t\n\n已吊销 Token\n\n\t\n\n业务接口拒绝\n\n\n\n\nT10\n\n\t\n\nmenu/config\n\n\t\n\n与普通业务接口采用相同有效性规则\n\n\n\n\nT11\n\n\t\n\n并发登录\n\n\t\n\n不批删、不覆盖其他会话\n\n\n\n\nT12\n\n\t\n\nCookie 生命周期\n\n\t\n\n两条路径 Max-Age 均为 2592000 秒\n\n\n\n\nT13\n\n\t\n\nCookie 安全属性\n\n\t\n\n原有安全属性完整保留\n\n\n\n\nT14\n\n\t\n\n多个同名 Cookie\n\n\t\n\n逐个校验，不能因其中一个有效就错误放行另一个无效身份\n\n其中 T03、T05、T06、T11 必须使用真实 dev 环境验证并发和会话隔离，不能只用 Mock 测试代替。\n\n**证据要求：**提交请求与响应、Token 数据库前后状态、Cookie 实际属性及关键日志。文字描述的 PASS 不作为独立验收证据。\n\n四、实施边界\n\nACL：仅 UserServiceImpl、UserToken、UserController、AuthInterceptor 及必要测试。\n\nBMS：仅 FrameCookieUtils、MobileOAuthController 及必要测试。\n\n不修改 P0 HTML。\n\n不修改历史 Token，不删除生产数据。\n\n不碰他人 WIP。\n\nP1 独立提交、独立验收。\n\n不发布、不并 master。\n\n最终结论：P1 方案 PASS（带两项 REWORK 约束），可按此裁定进入实施。 实施完成后仍需按固定 commit SHA 进行独立验收，不能以开发自测结果直接认定 PASS。\n\nP0 维持 HOLD，待用户批准推送及提交脱敏证据包后再恢复完整验收。",
+  "user_unit_key": "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+  "start_key_resolved": "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+  "start_resolved_by_marker": true,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "518bbe2f-ca88-4d59-bfa2-6ef241759ad5",
+  "stability": {
+    "stable": true,
+    "interval_ms": 4389,
+    "checks": {
+      "interval_at_least_3000ms": true,
+      "first_range_complete": true,
+      "second_range_complete": true,
+      "unit_key_list_equal": true,
+      "unit_count_equal": true,
+      "unit_text_hashes_equal": true,
+      "assistant_uuid_present": true,
+      "assistant_uuid_stable": true,
+      "next_user_boundary_stable": true,
+      "range_end_reason_stable": true
+    },
+    "first": {
+      "read_started_at": "2026-11-27T07:45:19.545Z",
+      "read_finished_at": "2026-11-27T07:45:20.929Z",
+      "unit_keys": [
+        "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant",
+          "sha256": "3267b1cea3513ecb77a2a843bb3bd534d5ea88542136e607b84c217df3157f09",
+          "size_bytes": 4903
+        }
+      ],
+      "assistant_uuid": "518bbe2f-ca88-4d59-bfa2-6ef241759ad5",
+      "next_user_unit_key": null,
+      "start_key_resolved": "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+      "start_resolved_by_marker": true,
+      "range_end_reason": "DOM_BOTTOM"
+    },
+    "second": {
+      "read_started_at": "2026-11-27T07:45:23.933Z",
+      "read_finished_at": "2026-11-27T07:45:24.489Z",
+      "unit_keys": [
+        "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant"
+      ],
+      "unit_count": 1,
+      "unit_text_sha256": [
+        {
+          "key": "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant",
+          "sha256": "3267b1cea3513ecb77a2a843bb3bd534d5ea88542136e607b84c217df3157f09",
+          "size_bytes": 4903
+        }
+      ],
+      "assistant_uuid": "518bbe2f-ca88-4d59-bfa2-6ef241759ad5",
+      "next_user_unit_key": null,
+      "start_key_resolved": "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+      "start_resolved_by_marker": true,
+      "range_end_reason": "DOM_BOTTOM"
+    }
+  },
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "bf598d8b-3882-5502-afc5-bbb0af369665:0:user",
+          "bf598d8b-3882-5502-afc5-bbb0af369665:2:assistant",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "61b8edf7d8c8931210a4cb9cd328fd04a5573bcee75e5ee94592a0eb36b28518",
+          "cf2eeb58f5e794002b9d81f8c15d9099d7c1a7c0959e93878f9024fd32d68cde",
+          "903c1661748059a552288bfed1e115b9d69eb90661fdc715663d1c05630cda7c",
+          "3267b1cea3513ecb77a2a843bb3bd534d5ea88542136e607b84c217df3157f09"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "bf598d8b-3882-5502-afc5-bbb0af369665:0:user",
+          "bf598d8b-3882-5502-afc5-bbb0af369665:2:assistant",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "61b8edf7d8c8931210a4cb9cd328fd04a5573bcee75e5ee94592a0eb36b28518",
+          "cf2eeb58f5e794002b9d81f8c15d9099d7c1a7c0959e93878f9024fd32d68cde",
+          "903c1661748059a552288bfed1e115b9d69eb90661fdc715663d1c05630cda7c",
+          "3267b1cea3513ecb77a2a843bb3bd534d5ea88542136e607b84c217df3157f09"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "bf598d8b-3882-5502-afc5-bbb0af369665:0:user",
+          "bf598d8b-3882-5502-afc5-bbb0af369665:2:assistant",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+      "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "bf598d8b-3882-5502-afc5-bbb0af369665:0:user",
+          "bf598d8b-3882-5502-afc5-bbb0af369665:2:assistant",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "bf598d8b-3882-5502-afc5-bbb0af369665:0:user",
+          "bf598d8b-3882-5502-afc5-bbb0af369665:2:assistant",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant"
+        ],
+        "overlap_keys": [
+          "bf598d8b-3882-5502-afc5-bbb0af369665:0:user",
+          "bf598d8b-3882-5502-afc5-bbb0af369665:2:assistant",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:0:user",
+          "b22f531a-0093-57ac-b102-92ff7e22c502:2:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "json_schema_binding": {
+    "status": "NOT_REQUESTED",
+    "json": {
+      "status": "NOT_REQUESTED"
+    },
+    "schema": {
+      "status": "NOT_REQUESTED"
+    },
+    "binding": {
+      "status": "NOT_REQUESTED",
+      "task_id": "NOT_REQUESTED",
+      "execution_id": "NOT_REQUESTED",
+      "correlation_id": "NOT_REQUESTED"
+    }
+  },
+  "m1_registration": {
+    "status": "NOT_REQUESTED",
+    "reason": "三 ID 均未提供且未显式请求 M1；本次为通用非登记派单",
+    "adapter_scope": "MINIMAL_LOCAL_M1_NOT_FULL_PLATFORM"
+  },
+  "artifact_sha256": "3267b1cea3513ecb77a2a843bb3bd534d5ea88542136e607b84c217df3157f09",
+  "size_bytes": 4903,
+  "reply_path": "D:\\AIEO\\phase0\\logs\\dispatch-2026-11-27T07-43-10\\reply.txt",
+  "reply_readback_sha256": "3267b1cea3513ecb77a2a843bb3bd534d5ea88542136e607b84c217df3157f09",
+  "raw_units_path": "D:\\AIEO\\phase0\\logs\\dispatch-2026-11-27T07-43-10\\raw-units.json",
+  "raw_units_sha256": "2983bf726f91e40f29eabe8bf416d4bcb808df013acb0340993777fad891daa3",
+  "raw_units_size_bytes": 9502,
+  "raw_units_readback_sha256": "2983bf726f91e40f29eabe8bf416d4bcb808df013acb0340993777fad891daa3",
+  "session_id": "6b093243-ab18-83ec-887c-527092be4a40",
+  "conversation_url": "https://chatgpt.com/c/6b093243-ab18-83ec-887c-527092be4a40",
+  "completion_checks": {
+    "generation_observed": true,
+    "generation_ended": true,
+    "final_stop_button_not_visible": true,
+    "tail_is_assistant": true,
+    "dil_uuid_present": true,
+    "uuid_stable": true,
+    "target_tail_matches_overall": true,
+    "stable_unit_read": true,
+    "target_range_materialized": true,
+    "composer_empty": true,
+    "raw_units_artifact_readback": true,
+    "reply_artifact_readback": true,
+    "json_schema_binding": true,
+    "m1_registration": true
+  }
+}

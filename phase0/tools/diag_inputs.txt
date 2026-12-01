@@ -1,0 +1,78 @@
+{
+ "inputs": [
+  {
+   "i": 0,
+   "ariaLabel": "拍照",
+   "accept": "image/*",
+   "multiple": false,
+   "id": "_r_t_",
+   "cls": "hidden",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "inForm": true,
+   "parentChain": "div < div < form < div"
+  },
+  {
+   "i": 1,
+   "ariaLabel": "附加照片或视频",
+   "accept": "image/*,video/*",
+   "multiple": true,
+   "id": "_r_v_",
+   "cls": "hidden",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "inForm": true,
+   "parentChain": "div < div < form < div"
+  },
+  {
+   "i": 2,
+   "ariaLabel": "添加照片",
+   "accept": "image/*",
+   "multiple": true,
+   "id": "_r_u_",
+   "cls": "hidden",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "inForm": true,
+   "parentChain": "div < div < form < div"
+  },
+  {
+   "i": 3,
+   "ariaLabel": "附加文件",
+   "accept": "",
+   "multiple": true,
+   "id": "_r_s_",
+   "cls": "hidden",
+   "rect": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "inForm": true,
+   "parentChain": "div < div < form < div"
+  }
+ ],
+ "attachButtons": [
+  {
+   "aria": "添加文件等内容",
+   "rect": {
+    "x": 755,
+    "y": 877
+   },
+   "inForm": true
+  }
+ ]
+}

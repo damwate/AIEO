@@ -1,0 +1,126 @@
+{
+  "format_version": "1.1",
+  "extracted_at": "2026-11-28T06:23:15.818Z",
+  "user_unit_key": "31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user",
+  "start_key_resolved": "31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user",
+  "start_resolved_by_marker": false,
+  "next_user_unit_key": null,
+  "unit_keys": [
+    "31fb1ddb-c94f-502c-bd9c-6da963641a3b:2:assistant"
+  ],
+  "unit_count": 1,
+  "assistant_uuid": "04ac8495-8c13-4bb3-9d28-29a7f007f9aa",
+  "range_proof": {
+    "complete": true,
+    "user_unit_key": "31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user",
+    "next_user_unit_key": null,
+    "end_reason": "DOM_BOTTOM",
+    "windows": [
+      {
+        "index": 0,
+        "unit_keys": [
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:0:user",
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:2:assistant",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:0:user",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:2:assistant",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "a97c7b43d89765c2337a32878d5dee4411ab6a65591bc888a5600039008bed6e",
+          "6f8ab3394f447ce5820b198269e0e0aa639b56e2a5ff4ee10a223f0518571765",
+          "c989c4314b8b68e87bbb289bab92691cc3a79e68c881a7b7aa3a440024ab5762",
+          "cf1f02e39372f220de7b4075cb40a685cae390583f6f96abf72c0e4b3c63b7bf",
+          "27a8c111695a6ea43f31b2c9422ef356c9de20df6b25eb24f79ad73672463916",
+          "f230f10a5f4a47419bae421899b4add1a4127a439bb3764408e540eb782408b0"
+        ],
+        "window_offset": 0,
+        "at_bottom": false,
+        "overlap_keys": []
+      },
+      {
+        "index": 1,
+        "unit_keys": [
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:0:user",
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:2:assistant",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:0:user",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:2:assistant",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:2:assistant"
+        ],
+        "unit_text_sha256": [
+          "a97c7b43d89765c2337a32878d5dee4411ab6a65591bc888a5600039008bed6e",
+          "6f8ab3394f447ce5820b198269e0e0aa639b56e2a5ff4ee10a223f0518571765",
+          "c989c4314b8b68e87bbb289bab92691cc3a79e68c881a7b7aa3a440024ab5762",
+          "cf1f02e39372f220de7b4075cb40a685cae390583f6f96abf72c0e4b3c63b7bf",
+          "27a8c111695a6ea43f31b2c9422ef356c9de20df6b25eb24f79ad73672463916",
+          "f230f10a5f4a47419bae421899b4add1a4127a439bb3764408e540eb782408b0"
+        ],
+        "window_offset": 0,
+        "at_bottom": true,
+        "overlap_keys": [
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:0:user",
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:2:assistant",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:0:user",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:2:assistant",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:2:assistant"
+        ]
+      }
+    ],
+    "materialized_unit_keys": [
+      "31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user",
+      "31fb1ddb-c94f-502c-bd9c-6da963641a3b:2:assistant"
+    ],
+    "window_integrity": {
+      "complete": true,
+      "method": "STABLE_RENDERED_UNIT_SET",
+      "scrollable_window_observed": true,
+      "virtualization_observed": false,
+      "limitation": "仅适用于滚动期间渲染 unit 集合未变化的当前 DOM；不宣称证明持续隐藏 unit 或所有未来虚拟化行为"
+    },
+    "start_search_windows": [
+      {
+        "unit_keys": [
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:0:user",
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:2:assistant",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:0:user",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:2:assistant",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:2:assistant"
+        ],
+        "overlap_keys": []
+      },
+      {
+        "unit_keys": [
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:0:user",
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:2:assistant",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:0:user",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:2:assistant",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:2:assistant"
+        ],
+        "overlap_keys": [
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:0:user",
+          "14c3330a-c1fc-5227-bfb9-4de3704a834f:2:assistant",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:0:user",
+          "b2a782b5-0e31-5ba6-ab0d-691e3f0b8c25:2:assistant",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:0:user",
+          "31fb1ddb-c94f-502c-bd9c-6da963641a3b:2:assistant"
+        ],
+        "relative_offset": 0
+      }
+    ],
+    "window_transitions": 2
+  },
+  "units": [
+    {
+      "key": "31fb1ddb-c94f-502c-bd9c-6da963641a3b:2:assistant",
+      "role": "assistant",
+      "text": "ChatGPT 说：\nR9 方案终审裁定\n\nPASS — P1-2 证据闭环 仅方案终审\n\n基线： damwate/AIEO，完整 SHA：\n\n092beb4673c3cd657c0c0bc551a599ee58d1a2e8\n\n已按该 SHA 核对 R9 commit、方案正文及 acl-userTokenTest-tested-version.java 源码副本。R9 的补证满足 R8 的全部最小要求。\n\n逐项裁定\n\n审查项\n\n\t\n\n结论\n\n\t\n\n依据\n\n\n\n\n源码归档\n\n\t\n\nPASS\n\n\t\n\n已归档完整 32 行源码；commit 变更记录确认新增 32 行\n\n\n\n\n内容完整性\n\n\t\n\nPASS\n\n\t\n\n归档内容与提交中的文件内容一致\n\n\n\n\n数据库及写入风险\n\n\t\n\nPASS\n\n\t\n\n仅构造 UserToken POJO、Date，无 JDBC、Spring、Dao、Service 或持久化操作\n\n\n\n\n测试范围\n\n\t\n\nPASS\n\n\t\n\n仅验证 isValid() 的边界语义，不介入 fixture 创建、清理或业务写入链\n\n\n\n\n单测试文件表述\n\n\t\n\nPASS\n\n\t\n\n已澄清 fixture 改造目标是 MultiDeviceLoginIntegrationTest.java；UserTokenTest 是独立单元测试，不属于 fixture 生命周期改造\n\n源码实际验证了五种情况：\n\nexpireTime == null：无效\n\n过期时间早于当前时间：无效\n\n过期时间恰好等于当前时间：无效\n\n过期时间晚于当前时间：有效\n\nnow == null：无效\n\n这些断言与方案描述一致，没有发现新增数据库副作用或对 fixture 机制的影响。\n\n一个归档标识细节： GitHub commit 元数据给出的 Git blob 对象 SHA-1 是 2026606cd19aaf8cc9b63f3e6f2feb30070a67ef；材料中的 88907d... 是文件内容 SHA256（原始内容与 LF 规范化内容一致），两者是不同类型的摘要，不应混称为 Git blob SHA。这个命名问题不影响源码证据闭环。\n\n最终状态\n\n项目\n\n\t\n\n终审结论\n\n\n\n\nP1-1：user.home 文件锁路径及边界约束\n\n\t\n\nPASS，冻结\n\n\n\n\nP1-2：被测工作区完整变更范围及写入清单\n\n\t\n\nPASS，冻结\n\n\n\n\nR9：UserTokenTest 源码归档及范围澄清\n\n\t\n\nPASS\n\n\n\n\n异步线程终止\n\n\t\n\nPASS_WITH_CONSTRAINTS，冻结实施验收条件\n\n\n\n\n双锁、清理机制及此前通过项\n\n\t\n\n维持冻结，不重开\n\n整体方案 PASS_WITH_CONSTRAINTS\n授权边界\n\n本轮仅通过方案终审，不构成实施授权。\n\n仍然禁止：\n\n修改 BMS 代码；\n\n执行 fixture INSERT 或数据库清理；\n\n重跑 python -I runtime/run_acl_tests.py；\n\n擅自改变已冻结的双锁及清理机制。\n\n后续如需进入实施，必须另行明确授权；实施验收仍须核对实际代码中的异步线程终止、锁释放和清理结果，不能用本轮方案 PASS 替代实施验收。\n\n裁定：R9 PASS，P1-2 正式闭环。方案终审结束，等待单独实施授权。",
+      "text_sha256": "f230f10a5f4a47419bae421899b4add1a4127a439bb3764408e540eb782408b0",
+      "size_bytes": 2601,
+      "assistant_uuid": "04ac8495-8c13-4bb3-9d28-29a7f007f9aa"
+    }
+  ]
+}

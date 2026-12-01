@@ -1,0 +1,8 @@
+[BMS-CHGREC-R1|变更收款实收口径]
+背景：变更金额按签约折扣skuRate算死（SchemeServiceImpl:424-443），后端不信任前端值（ChangeOrderServiceImpl:397-405），收款页changeAmount只读。现用户实收不再按签约折扣。
+需求：收款页可填实收金额，按实收算本次等价产品额（进产品额/提成）。
+请裁定：
+1算法：等价产品额=原changeSkuAmount×(实收/原changeAmount)等比缩放，还是实收先扣设计/运费等非产品费再按skurate反推？整装/零售如何拆？
+2页面：改changeAmount可编辑还是新增"实收金额"字段？企微流水paidAmount冲突以谁为准？未收款/负变更怎么算？
+3后端：权威取前端实收还是企微流水？防篡改与留痕方案？现有paidAmount==changeAmount校验怎么办？
+4下游：skuAmount改后大池子ratio与amount/totalAmount是否联动？历史单回溯否？

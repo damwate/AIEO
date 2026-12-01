@@ -1,0 +1,25 @@
+{
+  "at": "2026-11-28T04:48:03.777Z",
+  "outcome": "failure_created_pages_closed",
+  "before": [
+    {
+      "id": "1D866327EC64966B303FAA5CD97D7428",
+      "url": "https://chatgpt.com/"
+    }
+  ],
+  "exit_before_disposal": [
+    {
+      "id": "1D866327EC64966B303FAA5CD97D7428",
+      "url": "https://chatgpt.com/"
+    }
+  ],
+  "exit_after_disposal": [
+    {
+      "id": "1D866327EC64966B303FAA5CD97D7428",
+      "url": "https://chatgpt.com/"
+    }
+  ],
+  "created_pages": 0,
+  "disposal": "发送前失败：仅关闭本次自建页；既有页零触碰（exit_before/exit_after 对照=值守页零关闭证明）",
+  "error": "ENOENT: no such file or directory, open 'D:\\AIEO\\phase0\\logs\\dispatch-2026-11-28T04-42-25\\result.json'"
+}

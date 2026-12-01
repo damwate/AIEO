@@ -1,0 +1,5 @@
+[R6授权重跑|b-20261127-bms-production-triage/P1]
+授权边界严格执行：仅改注解NONE→MOCK一处，原命令重跑。结果：上下文加载成功；accountTokensCoexistAndLogoutOnlyRevokesCurrentToken端到端PASS；UserTokenTest PASS。4项qywx测试FAIL同一根因=findQywxBoundUser前置断言：dev库180用户qywx绑定数=0——测试数据前置缺失，被测逻辑零执行，非装配/非业务断言失败。
+基线逐项对账：测试用户778→780(+2)、活跃1→1不变；全表2827→2829(+2)、活跃23→23不变。+2行均=12:44:41创建、app101、已吊销(is_deleted=1)——PASS测试两次登录的token，1个logout吊销+1个@After清理；现有行零变化。
+待裁定：A=授权一次性INSERT fixture用户（指定qywx_user_id+最小字段，测试后逻辑删除清理，不物理DELETE）；B=测试自建自清fixture（需新审查轮）。
+材料：damwate/AIEO 分支=handoff/20261128-bms-prod-triage-p1-r4 完整SHA=16e09975562c073df152141b8f6b20cdffc2894c；路径=basic/tasks/b-20261127-bms-production-triage/evidence/task1-test-run2/；run-summary.md=对账与A/B提案。

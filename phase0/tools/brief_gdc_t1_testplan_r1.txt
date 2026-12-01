@@ -1,0 +1,6 @@
+[T2TEST|GDC-T1测试方案|gdc-rca-01/T1|首行原样回显标记]
+T1已实施(b6ac457b,父5c9ba155,worktree未合并)。拟部署8870生产(share.yotin.com.cn:8870)。请审议测试方案可否部署：
+1)已过：全量前端单测217文件/3256通过/0失败+tsc；含sceneReady纯逻辑5例(贴图pending/billboard failed/纯白墙不误判/GLB-only)、billboard 3例、接线锁定2例(isAssetReady逐字GLB-only、门先于capture)。
+2)拟补E2E五场景：冷启动纹理晚于GLB=拦；热启动命中=放；纹理404=拒绝；设计纯白墙=不误判；旧revision缓存不冒充新版本。负例A缓存命中但GLB pending时photo拦；B竞态不自动成功；C超时/D revision/E snapshot属T2-T3本轮不测。
+3)部署门：publish_8870.sh仅从clean HEAD打包需合并dev+push；端口8870(非8868/8869 legacy)；SSH22本机不通(代理只HTTP/SOCKS)但8870直连200。
+问：①测试方案PASS到可部署？②缺E2E实测是否阻断部署(本机无法做浏览器E2E)?③SSH不通如何处置？给PASS/FAIL+条件。
