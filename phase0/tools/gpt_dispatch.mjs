@@ -199,10 +199,12 @@ async function startChromeWithDebugPort() {
   }
   await killProfileChrome();
   await new Promise((r) => setTimeout(r, 1500));
+  const proxyArg = process.env.AIEO_GPT_PROXY
+    ? [`--proxy-server=${process.env.AIEO_GPT_PROXY}`] : [];
   const child = spawn(CHROME, [
     `--remote-debugging-port=${DEBUG_PORT}`, "--remote-allow-origins=*",
     `--user-data-dir=${PROFILE_DIR}`, "--no-first-run", "--no-default-browser-check",
-    "--disable-session-crashed-bubble", "--start-maximized", CHATGPT_HOME,
+    "--disable-session-crashed-bubble", "--start-maximized", ...proxyArg, CHATGPT_HOME,
   ], { detached: true, stdio: "ignore" });
   child.unref();
   for (let i = 0; i < 45; i++) {
