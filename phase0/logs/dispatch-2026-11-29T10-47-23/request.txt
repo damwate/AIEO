@@ -1,3 +1,0 @@
-[验收复核R9|签字版Excel] 按R8裁定补齐最后一项：金额列number_format逐列清单已提交同一handoff分支新Commit 07fbf79892525bd79afad99dee9a8627f859d413，路径.handoff/提成签字版R7/R8-03-金额格式证据.md。
-要点：Sheet1明细区F7:I20（各14格）、合计行F21:I21、汇总区C25:I25；Sheet2金额列G/H/I/K/L行2-31（各30格）——全部格式字符串为#,##0.00（千分位+两位小数，零值显示0.00），由openpyxl逐格读取原始number_format，无人工编辑。设计师J列（文本）为对照列并列出。
-文件本身未做任何改动（xlsx Blob SHA仍为8d2ca689…）。请按该Commit读取并复核此最后一项，若通过请给出最终签字验收结论：PASS或REJECT（附证据）。

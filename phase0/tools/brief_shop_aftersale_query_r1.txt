@@ -1,5 +1,0 @@
-[小店售后查询R1|yiyi-2026-09-10]
-首行原样回显本marker。只讨论只读查询方案，不改BMS代码。
-目标：核实12单（3店）退款及完结时间，status=100≠无退款。
-官方字段：/channels/ec/aftersale/getaftersalelist 仅见create/update时间对（≤24h）+next_key，文档无order_id；/channels/ec/aftersale/getaftersaleorder 按after_sale_order_id查，详情含order_id/type/sub_type/status/refund_info.amount/create_time/update_time/complete_time。现有order/get可查订单，BMS响应无售后字段。
-能否用原订单号直接查退款？逐项给CONFIRM/REJECT/UNKNOWN：①原始order/get是否可能含售后单号，如何只读验证；②是否存在其他按order_id查售后的官方接口，禁猜测；③若无，12单3店最省且不漏单方案（create/update窗口、分页、详情关联）；④哪些status算退款完成，complete_time如何命名；⑤无售后判无退款的完整性条件。给最小临时脚本方案，不改业务系统。

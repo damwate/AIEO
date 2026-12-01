@@ -1,8 +1,0 @@
-[BMS-CHGREC-R5|强收规则影响|新会话首派]
-接棒：旧会话6b07b3ec达HARD(49621B)，按L-018迁移，本轮首派非重发。R3/R4结论：等价产品额=实收−非产品费（折后不除skuRate）；FULL_PAYMENT:totalAmount=实收,skuAmount=实收−非产品费；NO_PAYMENT:totalAmount=0,skuAmount=理论产品额；实收≥理论额后端校验。
-新证据：ChangeOrderServiceImpl:412-438：payType=none且|理论额|>合同额10%（负数取绝对值）或购销全款(首付=合同额,无中/尾款)且额≠0→禁止未收款（售后单除外）；前端receivables.html:481-490同口径隐藏收款状态单选（默认"已收款"checked）。
-请裁定：
-A 是否即"大额/全款变更只允许FULL_PAYMENT"，保留后端拦截？
-B 负变更强制退款时实收≥理论额（负数）失效，退款模式skuAmount/totalAmount怎么记？
-C 新模式选择器如何联动隐藏？公司承担(理论额=0)边界？
-证据：09-52-07/reply.txt SHA 4b561ea8…

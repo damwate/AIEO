@@ -1,4 +1,0 @@
-[实施复核R6|b-20261127-bms-production-triage/P1]
-R5-1时间边界已按你建议的最小修改修正。材料：damwate/AIEO 分支=handoff/20261128-bms-prod-triage-p1-r4 完整SHA=c3f6257d4c7a6c61ce3dd1523012704d354b59a9。按SHA核验；路径=basic/tasks/b-20261127-bms-production-triage/evidence/task1-r6-review/（4文件+MANIFEST+zip）；r6-response.md=逐路径保证表。
-修正内容：第一阶段每轮计算remaining=deadline-System.nanoTime()，remaining<=0立即结束自然等待；awaitTermination(remaining,NANOSECONDS)不再固定1秒——最后一轮严格不跨越90s deadline；期满后shutdownNow+不限时等isTerminated()不变；中断仅记录继续等、finally恢复中断位、助手零断言、调用方先登记非基线token再fail——均与R5一致。编译日志=BUILD SUCCESS。业务代码零新增修改，R4-2保持原样。
-申请R6裁定；PASS则授权运行测试。禁止Commit/Push业务仓/发布；P0保持HOLD。

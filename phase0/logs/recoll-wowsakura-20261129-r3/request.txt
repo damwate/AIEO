@@ -1,4 +1,0 @@
-【新会话·复盘】一键游戏代理启动器重启电脑后失效
-【背景】Win11。SakuraCat(启动即重写config.json,mixed端口动态4509→2415→1080)+WoW.exe(不走系统代理)+一键启动器bat→ps1状态机(等SakuraCat就绪+探针204)→schtasks预注册最高权限任务(注册仅一次UAC)→worker原子生成.pbprofile(BOM-free)+重启ProxyBridge CLI(WinDivert进程级TCP/UDP转发)→result.json握手(run_id对账)→WoW在跑则优雅重启。首装曾验收。
-【重启后故障链】①bat双击闪退:四bat全LF行尾(应CRLF);②旧版wow-proxy.bat与新wow_proxy.bat仅差一横,点错;③诊断精确进程名漏判真名'SakuraCat VPN';④taskkill空进程stderr在EAP=Stop下成终止错误,重启后必现;⑤[IO.File]::Replace三参$null绑定失败;⑥ASCII写盘错误乱码;⑦被杀进程弃锁致单实例误判。均已修。
-【请审查】1)LF-only bat闪退机制+bat其他坑(BOM/chcp/编码)?2)零AI加固:OnLogon延迟任务自动武装(等SakuraCat出现即接管)值得吗?不想代理时如何避免误伤?3)游戏0ms延迟=UDP测量断,排查点?4)单点故障清单与自愈优先级。

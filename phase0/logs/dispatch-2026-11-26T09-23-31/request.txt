@@ -1,7 +1,0 @@
-[BMS-CHGREC-R2|实收口径代码复核]
-R1已收，补证据纠偏：大池子非ratio=skuAmount/Σ。实际ApprovalFlowServiceImpl:1957-1988：E=合同额+Σamount-ΣtotalAmount，F=skuPrice+ΣskuAmount-ΣpaySkuAmount；ratio=本笔totalAmount/E(8位)，paySkuAmount=ratio*F。变更单record.totalAmount写死0、amount=应收（ProjectServiceImpl:1660-1669），未收款只抬池不释放。非产品费有独立字段addition_price/design_price/freight_price/discount_price。
-请据实重裁：
-A 实收非0时totalAmount仍写0还是写实收？写实收会立即释放paySkuAmount，是否预期？
-B 实收≠理论额时非产品费按报价字段等比缩放扣减还是固定？
-C 等价产品额=(实收−非产品费)/skuRate，skuRate用签约还是变更时快照？
-D 最小改造：页面+skuAmount传值（后端重算）能否先上线，大池子联动后置？

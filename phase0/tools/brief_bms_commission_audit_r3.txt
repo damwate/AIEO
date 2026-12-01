@@ -1,4 +1,0 @@
-[提成审计R3|b-20261125-bms-commission-audit]
-首行原样回显本marker。仅作只读证据复核，禁止改码/发布。实际链路已定位：页面designer_month_cost_report→ProjectApprovalFlowController→ApprovalFlowController→ProjectRoyaltyCalculator；主SQL=ProjectApprovalFlow.xml:231-289，动态汇总已完成流程与pay_sku_amount，无交易号去重；类型10月份取sign_date，多码流程仅留最早pay_time；flow_type=5不在10/11/12/50内；企微查询丢refund_list及bill_type=1，project_refund无原交易号；人员取当前project_designer_id，费率取当前cost_detail，全职阶梯在前端JS。
-请逐项CONFIRM/REJECT并说明：A重复完成流程可重复计提；B签约月/最早时间导致错月；C仅flow5会漏算但不能只追加类型5；D缺统一退款事件；E历史人员/费率会漂移。
-再给最小改造顺序（文件/方法层）、必须新增的表与唯一键、可复用project_approval_flow_payment的边界、上线前数据核对和测试门槛。已拍板：退款月直接冲实际退款额，原月不回改；450元收款/150元退款样本在11月冲150。若无源码访问须声明，只能复核证据链。

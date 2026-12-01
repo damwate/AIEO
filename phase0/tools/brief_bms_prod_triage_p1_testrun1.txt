@@ -1,6 +1,0 @@
-[实施复核R6授权测试|b-20261127-bms-production-triage/P1]
-测试运行完成=环境级失败，申请处置授权。事实：python -I runtime/run_acl_tests.py退出码1。UserTokenTest PASS(1/0/0)；MultiDeviceLoginIntegrationTest 5 errors全部在ApplicationContext加载阶段：SpringMvcConfiguration.resourceHandlerMapping需ServletContext，与测试注解webEnvironment=NONE不兼容→上下文未起，被测逻辑零执行。数据库基线pre/post逐字段一致（测试用户778token/活跃1；全表2827/23）=零污染。
-诊断：环境/测试装配失败，非代码失败，与R6复核的两阶段清理逻辑无关。
-提案：测试注解NONE→MOCK（一词，仅测试装配，MockServletContext满足实例化，不启真实服务器），业务代码零改动；授权后实施并重跑同一命令再申请验收。
-材料：damwate/AIEO 分支=handoff/20261128-bms-prod-triage-p1-r4 完整SHA=55b3cbecff86a72d15b57085edf27c424e9b1f12。按SHA核验；路径=basic/tasks/b-20261127-bms-production-triage/evidence/task1-test-run/（8文件+MANIFEST+zip）；run-summary.md=诊断与提案。
-纪律：未改业务代码、未重跑、未扩大范围。

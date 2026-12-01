@@ -1,8 +1,0 @@
-[2026-11-23T09:00:45.967Z] 会话锁已获取（补采 comm-calc-r1）
-[2026-11-23T09:00:46.078Z] 页面就位: https://chatgpt.com/c/6b040048-e494-83ec-8943-cef47a5857ed
-[2026-11-23T09:00:53.300Z] 物化 unit 共 2 个
-[2026-11-23T09:00:53.301Z] 本轮 user 定位成功: f2cf6b19-01bf-595f-9252-31995289723c:0:user（简报标记唯一且为最后一个 user）
-[2026-11-23T09:00:56.325Z] checks={"final_stop_button_not_visible":true,"tail_is_assistant":true,"dil_uuid_present":true,"uuid_stable":true,"stable_unit_read":true,"target_range_materialized":true,"not_brief_echo":true,"reply_nontrivial":true}
-[2026-11-23T09:00:56.341Z] reply 已落盘: D:\AIEO\phase0\logs\recoll-comm-calc-r1\reply.txt（6463 字节，SHA256=c92f8211aa8bf3f8a5432fcdcfe45e969ff24583d321f2714b62a5dbcef61308）
-[2026-11-23T09:00:56.342Z] recoll COMPLETED
-[2026-11-23T09:00:56.819Z] 会话锁已释放（补采 comm-calc-r1）
