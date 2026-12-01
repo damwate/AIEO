@@ -1326,3 +1326,13 @@
 - **bms-acl：** 拉取发现master前进07fa354→`603ca0d`（仅application-prod.yml配置提交，与7任务文件零冲突）；rebase后`0db9b65`→**`0852e5e`**（内容逐字节不变，SHA更新=DEC-155a绑定由本条承接）；`git push -u origin task/bms-multi-device-login`成功（直连）。
 - **bms-ui：** 直连拉取连续失败（Connection reset）→按L-016候选序（注册表ProxyServer无值、仓config无代理）netstat发现0.0.0.0:14979=SakuraCat先例端口，curl实测TLS+HTTP 200验证通过后一次性`-c http.proxy`使用（零配置写入）；拉取证实master又前进342791f9→**`a65603b2`**（进度回单两提交）。UI任务分支原基=98c71c01（P0热修本地提交，不在master，已由既有分支task/bms-zero-change-audit-hotfix保全不混入）；两文件（MobileOAuthController/FrameCookieUtils，cookie统一30天，内容与worktree被测版逐字节一致、编译PASS先例）首次正式提交=**`83309c78`**（基线a65603b2）；`git push -u origin task/bms-multi-device-login-ui`成功（直连）。
 - **边界：** 仅推送两任务分支保留SHA供审查；未合并master、未发布；两worktree干净。
+
+### DEC-156 main 合并执行+交接文档全量清理（用户拍板；ChatGPT 合并裁定落地）（2026-12-01）
+
+- **合并方案裁定（ChatGPT 审查会话 6b0e3ef9，首派 SESSION_TARGET_MISMATCH→诊断 6b0bd3b4 会话不可达[URL 稳定重定向/+unitCount=0+无横幅+composer 可编辑，L-018 增补(a)三件套，非上下文上限]→--new-session 迁移首派即活，简报 927B 自包含）：** ①采用 PR 审查后 FF 合并（PR=审查流程非 --no-ff）；②合并前门禁=Codex 独立审查绑定 HEAD/结论 PASS 无阻断/版本一致/Git 状态/CI 未配置如实登记；③feature/T-P1-908-fixture(0807064)与 feat/standard-task-management(a888d1d)均不纳入；④fixture worktree 合并后清理，handoff 分支合并验收后删除；⑤生产发布不在授权范围。复核修正：ahead=25（远端实际值，非 24）。
+- **审查拍板（DEC-010 用户本人）：** 用户确认"Codex 已经发布过版本，我已经审查"——并发版审查闭环由用户本人确认，门禁通过。
+- **合并执行：** main FF 至 `42bebdc2dffe094244bc1495cb4ba78d4d1483be`（与审查绑定 SHA 逐字一致），check-push 代理 1080 推送成功；CI=仓库未配置（如实登记不冒充 PASS）。
+- **清理执行（用户指令"交接文档都删除吧，暂时没有正在开发的任务"，四项全选）：** ①handoff/20261128-bms-prod-triage-p1-r4 分支本地+远端删除（合并验收后）；②basic/tasks/ 任务目录全删（留 README.md，含 bms-change-recv-erf 内 ignore 的 worktrees 残留）；③派单简报与过程稿全删——phase0/logs 1115 项（仅留 gpt-reviewer/gpt-poc 双活跃指针）、phase0/tools 734 项一次性脚本/简报/场景脚本（留派单基础设施 22 项+测试 12 项+fixture+package）；④runtime/t-p1-908/wt-fixture worktree 移除（工作区干净、0807064 分支保留）。D:\archive 归档包同步删除。
+- **清理验证：** 保留工具全量测试通过（dispatch_options 16+inbound_reply 24+tab_hygiene 1+ctx_budget_hooks 9+git_pointer 24+m1_registry 8+m1_concurrency 3+instance_config 24+schemas 141+schemas_v11 6+browser_virtual_list 6，fail=0）；node_modules 缺失经 npm ci 恢复（playwright 浏览器下载跳过，链路用系统 Chrome CDP）。
+- **误删恢复登记：** 嵌套 phase0/tools/phase0/ 清理时误删两份 11-19 已跟踪证据（diag_release_reply.json、recoll-906s1-r2/reply.txt），当场从 24ffe8e 恢复至 phase0/logs/ 正主位置（42bebdc）；后续 logs 全量清理中随过程稿一并删除（git 历史可溯）。
+- **保留与边界：** feature/T-P1-908-fixture、feat/standard-task-management 两分支本地+远端保留，后续单独审查单独合并；runtime/ 其他 worktree 无；agent-kit 仓库 .git/config 代理 6822 死配置待用户修复（当前注册表活端口 1080）；**未授权生产发布**。
