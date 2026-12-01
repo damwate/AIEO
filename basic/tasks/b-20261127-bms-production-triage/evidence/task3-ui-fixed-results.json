@@ -1,0 +1,24 @@
+{
+  "tested_worktree": "D:/YotinGarden/.worktrees/bms-zero-change-audit-ui",
+  "baseline": "1a0742d6caa1471473dd8c917543df43e282f1b5",
+  "change": "move #divBtnOper outside #receiveCard in one HTML file",
+  "backend": "none; actual HTML/JS with local Layui and deterministic fixtures; no production request",
+  "results": [
+    {"scenario":"nonzero-pm","ready":true,"errors":[],"receiveCardDisplay":"block","buttonAreaDisplay":"block","agreeVisible":true,"rejectVisible":true,"payInfoDisplay":"block","recordType":"202","totalAmount":"100","buttonInsideReceiveCard":false},
+    {"scenario":"zero-completed","ready":true,"errors":[],"receiveCardDisplay":"none","buttonAreaDisplay":"none","agreeVisible":false,"rejectVisible":false,"payInfoDisplay":"none","recordType":"202","totalAmount":"0","buttonInsideReceiveCard":false},
+    {"scenario":"zero-rejected","ready":true,"errors":[],"receiveCardDisplay":"none","buttonAreaDisplay":"none","agreeVisible":false,"rejectVisible":false,"payInfoDisplay":"none","recordType":"202","totalAmount":"0","buttonInsideReceiveCard":false},
+    {"scenario":"negative-pm","ready":true,"errors":[],"receiveCardDisplay":"block","buttonAreaDisplay":"block","agreeVisible":true,"rejectVisible":true,"payInfoDisplay":"block","recordType":"202","totalAmount":"-100","buttonInsideReceiveCard":false},
+    {"scenario":"zero-pm","ready":true,"errors":[],"receiveCardDisplay":"none","buttonAreaDisplay":"block","agreeVisible":true,"rejectVisible":true,"payInfoDisplay":"none","recordType":"202","totalAmount":"0","buttonInsideReceiveCard":false}
+  ],
+  "zero_pm_agree_click": {
+    "type":"POST",
+    "url":"/approval/flow/5610/pmAudit",
+    "data":{"projectId":"1741","recordType":"202","totalAmount":"0","recordDate":"","remark":""}
+  },
+  "zero_pm_reject_click": {
+    "type":"POST",
+    "url":"/approval/flow/5610/reject",
+    "data":{"remark":"LOCAL_REJECT_TEST"}
+  },
+  "result": "PASS_COMPONENT_ONLY"
+}

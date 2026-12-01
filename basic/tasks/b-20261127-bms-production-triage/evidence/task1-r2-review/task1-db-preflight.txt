@@ -1,0 +1,31 @@
+P1 production ACL read-only preflight (2026-11-27)
+
+Access method: existing ACL service process environment on 47.96.67.90; credentials kept in memory, never printed. SQL executed with SET SESSION TRANSACTION READ ONLY. No token values selected.
+
+SHOW INDEX FROM user_token:
+- PRIMARY: Non_unique=0, Seq_in_index=1, Column_name=id, Index_type=BTREE, Visible=YES.
+- No other indexes returned; specifically no UNIQUE(user_id, app_id).
+
+Aggregate expiry counts (no token contents):
+- app_id=app101: total_count=36097, null_expire_count=0, active_null_expire_count=0.
+- app_id=1000: total_count=731, null_expire_count=0, active_null_expire_count=0.
+- Total=36828; NULL expiry=0; active NULL expiry=0.
+
+Implications:
+1. Removing the two user_id+app_id logical-delete calls will not be blocked by an existing user/app unique index.
+2. No historical NULL-expiry migration or compatibility exception is needed for the current production data.
+3. No data deletion or cleanup is authorized/performed.
+4. Token lookup remains by primary key; random 32-character IDs retain the existing ID format length.
+
+Column definitions from SHOW COLUMNS (2026-11-27 follow-up, same read-only service account):
+- id: char(32), NULL=NO, PRIMARY.
+- user_id: int, NULL=NO.
+- app_id: char(6), NULL=NO.
+- expire_time: datetime, NULL=NO.
+- is_deleted: tinyint, NULL=YES.
+
+Therefore NULL-expiry rejection is covered by the fixed-time UserToken unit test only. No integration test attempts to write NULL into the NOT NULL production-compatible column. Real database integration covers expired, revoked, and valid records.
+
+EXPLAIN with a derived existing-ID sample joined back to user_token (no ID value returned):
+- user_token alias=t: select_type=PRIMARY, type=const, possible_keys=PRIMARY, key=PRIMARY, rows=1.
+- This confirms token-ID lookup uses the primary key. The derived sample scan is only the test fixture selecting one existing row, not the production token lookup path.

@@ -1,0 +1,19 @@
+{
+  "scenario": "zero-pm",
+  "tested_baseline": "1a0742d6caa1471473dd8c917543df43e282f1b5",
+  "browser": "ZCode in-app browser",
+  "url": "http://127.0.0.1:18765/fixture?scenario=zero-pm",
+  "backend": "none; local fixture only",
+  "ready": true,
+  "errors": [],
+  "receiveCardDisplay": "none",
+  "agreeVisible": false,
+  "rejectVisible": false,
+  "recordType": "202",
+  "totalAmount": "0",
+  "expected_for_fixed_version": {
+    "agreeVisible": true,
+    "rejectVisible": true
+  },
+  "baseline_result": "DEFECT_REPRODUCED"
+}

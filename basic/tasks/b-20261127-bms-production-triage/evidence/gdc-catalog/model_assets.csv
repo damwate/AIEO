@@ -1,0 +1,23 @@
+product_id,origin_offset_x_mm,origin_offset_y_mm,origin_offset_z_mm,model_slots,textured_slots,source_file,baked_fix
+bench_large_seat,0,0,0,YT_SLOT_PANEL|YT_SLOT_FRAME|YT_SLOT_FOOT_PAD|YT_SLOT_HARDWARE,YT_SLOT_PANEL,👆审计列（运行时不读）,👆审计列（运行时不读）
+bench_large_backpanel,0,0,0,YT_SLOT_FRAME,,大号背板.glb,y := y − 0.85（绝对标高烘焙回局部；装配后 1030..1830）
+bench_large_square_planter,0,0,0,YT_SLOT_FRAME|YT_SLOT_HARDWARE|YT_SLOT_FOOT_PAD|YT_SLOT_LED|YT_SLOT_SOIL,YT_SLOT_FRAME,大号方花箱.glb,无（实测 min≈0，仅断言）；FRAME UV 由 reproject_box_uv.py 重投影为 box（2026-09-17）
+bench_large_long_planter,0,0,0,YT_SLOT_FRAME|YT_SLOT_HARDWARE|YT_SLOT_FOOT_PAD|YT_SLOT_LED|YT_SLOT_SOIL,YT_SLOT_FRAME,大号长花箱.glb,无（实测 min≈0，仅断言）；FRAME UV 由 reproject_box_uv.py 重投影为 box（2026-09-17）
+deck_3030,0,0,0,YT_SLOT_PANEL|YT_SLOT_FOOT_PAD,,设计师直接交付件（SharpGLTF）,绕 Y 轴 +90° 旋转后烘焙
+deck_3060,0,0,0,YT_SLOT_PANEL|YT_SLOT_FOOT_PAD,,设计师直接交付件（SharpGLTF）,绕 Y 轴 +90° 旋转后烘焙
+deck_3090,0,0,0,YT_SLOT_PANEL|YT_SLOT_FOOT_PAD,,设计师直接交付件（SharpGLTF）,绕 Y 轴 +90° 旋转后烘焙
+bench_small_seat,0,0,0,YT_SLOT_PANEL|YT_SLOT_FRAME|YT_SLOT_FOOT_PAD|YT_SLOT_HARDWARE,YT_SLOT_PANEL,,
+bench_small_backpanel,0,0,0,YT_SLOT_FRAME,,,
+bench_small_square_planter,0,0,0,YT_SLOT_FRAME|YT_SLOT_HARDWARE|YT_SLOT_FOOT_PAD|YT_SLOT_LED|YT_SLOT_SOIL,YT_SLOT_FRAME,,FRAME UV 由 reproject_box_uv.py 重投影为 box（2026-09-17）
+bench_small_long_planter,0,0,0,YT_SLOT_FRAME|YT_SLOT_HARDWARE|YT_SLOT_FOOT_PAD|YT_SLOT_LED|YT_SLOT_SOIL,YT_SLOT_FRAME,,FRAME UV 由 reproject_box_uv.py 重投影为 box（2026-09-17）
+furniture_chair_single,0,0,0,YT_SLOT_FRAME|YT_SLOT_PANEL,YT_SLOT_FRAME|YT_SLOT_PANEL,,
+furniture_chair_double,0,0,0,YT_SLOT_FRAME|YT_SLOT_PANEL,,,
+furniture_table_double,0,0,0,YT_SLOT_FRAME|YT_SLOT_PANEL,,,
+furniture_bench_long,0,0,0,YT_SLOT_PANEL|YT_SLOT_FRAME,,,
+water_feature_standard,0,0,0,YT_SLOT_FRAME,,,
+tree_table_large,0,0,0,YT_SLOT_FRAME|YT_SLOT_PANEL,,,
+tree_table_small,0,0,0,YT_SLOT_PANEL|YT_SLOT_FRAME,,,
+free_planter_9090,0,0,0,YT_SLOT_PANEL|YT_SLOT_FRAME|YT_SLOT_SOIL,,,
+free_planter_9060,0,0,0,YT_SLOT_FRAME|YT_SLOT_PANEL|YT_SLOT_SOIL,,,
+free_planter_9060_ext,0,0,0,YT_SLOT_SOIL|YT_SLOT_PANEL|YT_SLOT_FRAME,,,
+artificial_turf,0,0,0,YT_SLOT_FRAME,,,

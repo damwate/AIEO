@@ -1,0 +1,87 @@
+{
+  "generated_at": "2026-11-27T16:45:27.029480",
+  "validation_profile": "FINAL",
+  "validation_passed": [
+    "eligible+excluded=all_rows",
+    "all_eligible_are_2026_plus",
+    "missing_mapping_excluded",
+    "all_conflicts_have_no_price_diffs",
+    "jst_dedup_identity",
+    "decimal_diff_totals_recomputed",
+    "archived_full_input_cardinalities"
+  ],
+  "sources": {
+    "bms": {
+      "rows_total": 2203,
+      "rows_active": 1266,
+      "rows_excluded_logical_delete": 937,
+      "active_unique_codes": 1266
+    },
+    "wechat": {
+      "complete": true,
+      "products": 66,
+      "mapped_skus": 73,
+      "unmapped_skus": 70,
+      "mapped_codes": 73
+    },
+    "jst": {
+      "complete": true,
+      "raw_records": 1950,
+      "unique_codes": 1086,
+      "malformed_rows": 0,
+      "source_record_count": 1950,
+      "deduplicated_count": 1086,
+      "deduplicated_removed": 864,
+      "token_refresh_performed": false,
+      "database_writes": false,
+      "request_count": 169
+    }
+  },
+  "comparison": {
+    "candidate_rows_total": 1541,
+    "eligible_comparison_rows": 157,
+    "excluded_rows": 1384,
+    "eligible_price_diff_rows": 7,
+    "eligible_price_match_rows": 150,
+    "review_issue_rows": 758,
+    "conflict_rows_excluded": 0,
+    "conflict_unique_codes": 0,
+    "category_counts_all_rows": {
+      "JST_MISSING": 382,
+      "MATCH_JST_BMS": 728,
+      "BMS_MISSING": 194,
+      "PRICE_DIFF:JST_BMS": 94,
+      "MATCH_ALL": 55,
+      "PRICE_DIFF:WX_JST+WX_BMS": 4,
+      "BMS_MISSING;WX_CODE_NOT_IN_BMS": 9,
+      "JST_MISSING;WX_CODE_NOT_IN_JST": 1,
+      "PRICE_DIFF:WX_BMS+JST_BMS": 2,
+      "BMS_MISSING;JST_MISSING;WX_CODE_NOT_IN_BMS;WX_CODE_NOT_IN_JST": 2,
+      "MISSING_MAPPING": 70
+    },
+    "category_counts_eligible": {
+      "MATCH_ALL": 38,
+      "MATCH_JST_BMS": 112,
+      "PRICE_DIFF:WX_JST+WX_BMS": 3,
+      "PRICE_DIFF:WX_BMS+JST_BMS": 2,
+      "PRICE_DIFF:JST_BMS": 2
+    },
+    "exclusion_reason_counts": {
+      "OLD_DATA_REVIEW": 1089,
+      "MISSING_REQUIRED_SOURCE": 588,
+      "BMS_TIME_MISSING": 205,
+      "INVALID_PRICE_FIELD": 97,
+      "MISSING_MAPPING": 70
+    },
+    "eligible_diff_jst_minus_bms_total": "137.90",
+    "eligible_diff_wx_minus_bms_total": "-488.10",
+    "eligible_diff_wx_minus_jst_total": "-510"
+  },
+  "coverage_limits": [
+    "小店仅status=5在售商品；下架商品不进入本轮三方现价比较。",
+    "JST已知编码查询覆盖BMS有效编码及小店非空sku_code；2026年另按modified窗口扫描普通+组合商品。",
+    "JST独有且2026年前未修改、又未被BMS/小店引用的历史商品无法由本次查询证明全集，需另行确定最早业务日期后补扫。",
+    "2026年前后分桶使用BMS gmt_create；无BMS时间、老数据、冲突、多版本、缺映射或无效价格均不参与新数据价格差异汇总。",
+    "JST为2026+权威候选不等于自动认定正确，所有同步值仍需业务讨论。"
+  ]
+}

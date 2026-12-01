@@ -1,0 +1,60 @@
+{
+  "base_url": "http://127.0.0.1:8080",
+  "project_id": 1652,
+  "started_at": "20261127-152132",
+  "steps": {
+    "pass_created": {
+      "change_id": 2170,
+      "flow_id": 5198,
+      "change_amount": 0.0,
+      "flow_status": 12,
+      "flow_amount": 0.0,
+      "cost_record_ids_before": [
+        "8180",
+        "8181",
+        "8231",
+        "8233",
+        "8234",
+        "8235",
+        "8236",
+        "8237",
+        "8238"
+      ]
+    },
+    "pass_audited": {
+      "response": {
+        "code": "OK",
+        "msg": "",
+        "data": true,
+        "success": true
+      },
+      "flow_status": 99,
+      "flow_amount": 0.0,
+      "pay_amount": 0.0,
+      "cost_records_unchanged": true
+    },
+    "duplicate_rejected": {
+      "response_code": "BAD_REQUEST",
+      "response_msg": "流程已完成,无法操作.",
+      "flow_status": 99,
+      "cost_records_unchanged": true
+    },
+    "reject_audited": {
+      "change_id": 2171,
+      "flow_id": 5199,
+      "response": {
+        "code": "OK",
+        "msg": "",
+        "data": true,
+        "success": true
+      },
+      "flow_status": -10
+    },
+    "anonymous_rejected": {
+      "http_status": 200,
+      "body_code": "FORBIDDEN",
+      "flow_status": 99
+    }
+  },
+  "result": "PASS_DEV_REAL_BACKEND"
+}
