@@ -11,6 +11,8 @@ chrome_profiles/
 user-data/
 .auth/
 *.cookies.json
+.worktrees/
+.playwright-mcp/
 
 # 敏感信息
 *.env
